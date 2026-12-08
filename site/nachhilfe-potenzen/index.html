@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4fa">
+<title>Potenzen &amp; negative Exponenten · Einfache Nachhilfe · school</title>
+<meta name="description" content="Einfache Nachhilfestunde zu Potenzen (2.1): Basis und Exponent verstehen, die Potenz-Leiter für a⁰ = 1 und a⁻ⁿ = 1/aⁿ entdecken, alle Heftaufgaben 1a–1f nachrechnen und ohne Taschenrechner üben.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f5f4fa;
+  --paper:#ffffff;
+  --paper-soft:#faf9fd;
+  --ink:#201e32;
+  --dim:#525066;
+  --rule:#dedbe9;
+  --rule-strong:#c7c2da;
+  --base:#2459c4;
+  --base-bg:#edf3ff;
+  --base-bd:#c6d8fb;
+  --exp:#b54828;
+  --exp-bg:#fff0e9;
+  --exp-bd:#f4cdb9;
+  --brand:#6244ba;
+  --brand-dark:#4c3298;
+  --brand-bg:#f1edfc;
+  --brand-bd:#d5c8f6;
+  --ok:#176948;
+  --ok-bg:#e9f6ef;
+  --ok-bd:#b8e0ca;
+  --warn:#924c07;
+  --warn-bg:#fff7e6;
+  --warn-bd:#edd092;
+  --err:#a62939;
+  --err-bg:#fdf0f2;
+  --err-bd:#f0bcc3;
+  --max:1040px;
+  color-scheme:light;
+  font:16px/1.6 ui-rounded,"Avenir Next","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,p,figure,ol,ul{margin:0}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button,a,input,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--base);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-90px;z-index:60;background:var(--paper);color:var(--ink);border:2px solid var(--brand);border-radius:8px;padding:10px 14px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{width:min(var(--max),calc(100% - 32px));margin-inline:auto}
+
+/* Sticky Top Bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(249,248,252,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding-block:8px}
+.home-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.94rem;white-space:nowrap;flex-shrink:0}
+.home-link:hover{color:var(--brand)}
+.brand-mark{width:28px;height:28px;border-radius:7px;background:#235849;color:#f8f8f2;display:grid;place-items:center;font:italic 400 21px/1 Georgia,serif;flex-shrink:0}
+.home-link small{font-weight:600;color:var(--dim);font-size:.82rem}
+.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{text-decoration:none;color:var(--dim);font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;background:transparent;border:1px solid transparent;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.topnav a:hover{background:var(--brand-bg);color:var(--brand);border-color:var(--brand-bd)}
+
+/* Hero */
+.hero{padding:38px 0 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,44px);align-items:center}
+.kicker{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(2.05rem,4.5vw,3.15rem);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.06rem;color:var(--dim);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;min-height:42px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-weight:700;font-size:.94rem;text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+.btn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.hero-meta li{font-size:.82rem;font-weight:700;color:var(--dim);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:4px 11px}
+
+/* Heft-Preview Card in Hero */
+.heft-card{background-color:var(--paper);background-image:linear-gradient(#ece9f5 1px,transparent 1px),linear-gradient(90deg,#ece9f5 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--rule);border-radius:18px;padding:22px 24px;box-shadow:0 8px 26px rgba(48,38,75,.06)}
+.heft-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.heft-tag{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--brand);background:var(--brand-bg);padding:4px 10px;border-radius:999px}
+.heft-card-head span:last-child{font-size:.82rem;color:var(--dim);font-weight:700}
+.heft-list{display:grid;gap:10px}
+.heft-row{background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heft-row strong{font-size:1.18rem;font-variant-numeric:tabular-nums}
+.heft-row small{font-size:.82rem;color:var(--dim);text-align:right}
+
+/* Math helpers */
+.math{font-variant-numeric:tabular-nums;font-weight:700}
+.c-base{color:var(--base)}
+.c-exp{color:var(--exp)}
+.c-brand{color:var(--brand)}
+.c-ok{color:var(--ok)}
+.tag-base,.tag-exp,.tag-ok,.tag-warn{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:800;font-size:.9em}
+.tag-base{background:var(--base-bg);color:var(--base)}
+.tag-exp{background:var(--exp-bg);color:var(--exp)}
+.tag-ok{background:var(--ok-bg);color:var(--ok)}
+.tag-warn{background:var(--warn-bg);color:var(--warn)}
+sup{font-size:.7em;line-height:0;vertical-align:super}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin-inline:.12em;text-align:center}
+.frac .num{display:block;border-bottom:1.8px solid currentColor;padding:0 .28em .1em}
+.frac .den{display:block;padding:.1em .28em 0}
+
+/* Sections */
+.block{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,3.2vw,34px);margin-bottom:22px}
+.sec-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--brand);margin-bottom:6px}
+.block>h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.18;letter-spacing:-.03em;margin-bottom:10px}
+.sec-intro{color:var(--dim);max-width:66ch;margin-bottom:20px}
+.block p+p{margin-top:10px}
+.small{font-size:.88rem;color:var(--dim)}
+
+/* Merkbox */
+.merkbox{background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.98rem}
+.merkbox strong{color:var(--ink)}
+
+/* Anatomy Diagram */
+.anatomy-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px;align-items:stretch;margin-bottom:20px}
+.anatomy-panel{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.anatomy-panel svg{max-width:520px;margin-inline:auto}
+.trap-card{background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.trap-card h3{font-size:1rem;color:var(--warn)}
+.trap-compare{display:grid;gap:6px;margin-top:4px;font-size:.94rem}
+.trap-yes{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd);border-radius:9px;padding:7px 11px;font-weight:700}
+.trap-no{background:var(--err-bg);color:var(--err);border:1px solid var(--err-bd);border-radius:9px;padding:7px 11px;font-weight:700}
+
+/* Section 1 Interactive Builder */
+.lab{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.lab-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lab-head h3{font-size:1.08rem}
+.picker-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.picker-group{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.picker-label{display:block;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.pill-btn{min-width:44px;min-height:40px;padding:6px 13px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--paper);font-weight:700;font-size:.95rem;transition:background .15s,border-color .15s,color .15s}
+.pill-btn:hover{border-color:var(--brand)}
+.pill-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill-btn.base-btn[aria-pressed="true"]{background:var(--base);border-color:var(--base);color:#fff}
+.pill-btn.exp-btn[aria-pressed="true"]{background:var(--exp);border-color:var(--exp);color:#fff}
+.pill-btn.zero-btn{border-style:dashed}
+.pill-btn.zero-btn[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff;border-style:solid}
+
+.builder-stage{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px 20px;align-items:center}
+.builder-power{text-align:center;padding-right:16px;border-right:1px solid var(--rule)}
+.builder-power-expr{font-size:clamp(2rem,4vw,2.6rem);font-weight:800;line-height:1.1;white-space:nowrap}
+.builder-spoken{font-size:.84rem;color:var(--dim);margin-top:4px}
+.builder-factors{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.factor-chip{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 10px;border-radius:8px;background:var(--base-bg);border:1px solid var(--base-bd);color:var(--base);font-weight:800;font-size:1.05rem}
+.factor-dot{font-weight:800;color:var(--dim)}
+.factor-count{width:100%;text-align:center;font-size:.82rem;color:var(--exp);font-weight:700;margin-top:4px}
+.builder-result{text-align:right;padding-left:16px;border-left:1px solid var(--rule)}
+.builder-result small{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:800}
+.builder-result strong{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Section 2 Potenz-Leiter */
+.ladder-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 18px;margin-bottom:16px}
+.ladder-base-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ladder-base-wrap>span{font-size:.84rem;font-weight:800;color:var(--dim);margin-right:2px}
+.ladder-step-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+.ladder-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+.ladder-list{display:grid;gap:5px}
+.rung{width:100%;display:grid;grid-template-columns:72px 78px minmax(0,1fr) auto;gap:8px 12px;align-items:center;text-align:left;padding:10px 14px;min-height:48px;border-radius:12px;border:1px solid var(--rule);background:var(--paper);transition:border-color .15s,background .15s,box-shadow .15s}
+.rung:hover{border-color:var(--brand);background:var(--paper-soft)}
+.rung[aria-current="step"]{border-color:var(--brand);background:var(--brand-bg);box-shadow:0 0 0 2px rgba(98,68,186,.16)}
+.rung.is-zero-exp{border-left:4px solid var(--brand)}
+.rung.is-neg-exp{border-left:4px solid var(--exp)}
+.rung.is-pos-exp{border-left:4px solid var(--base)}
+.rung.is-invalid{background:var(--warn-bg);border-color:var(--warn-bd);border-left:4px solid var(--warn)}
+.rung.is-invalid[aria-current="step"]{box-shadow:0 0 0 2px rgba(146,76,7,.22)}
+.rung-pow{font-size:1.12rem;font-weight:800;white-space:nowrap}
+.rung-op{font-size:.76rem;font-weight:800;color:var(--dim);background:var(--paper-soft);border:1px solid var(--rule);border-radius:999px;padding:2px 7px;text-align:center;white-space:nowrap}
+.rung[aria-current="step"] .rung-op{background:var(--paper);color:var(--brand);border-color:var(--brand-bd)}
+.rung-mid{font-size:.9rem;color:var(--dim);overflow-wrap:anywhere}
+.rung-val{font-size:1.05rem;font-weight:800;color:var(--ok);text-align:right;white-space:nowrap}
+.rung.is-invalid .rung-val{color:var(--warn);font-size:.88rem}
+.rung-badge{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:var(--brand);color:#fff;vertical-align:middle}
+
+.spotlight{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px;position:sticky;top:78px}
+.spotlight.is-warn{background:var(--warn-bg);border-color:var(--warn-bd)}
+.spotlight-tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--brand-bg);color:var(--brand);margin-bottom:10px}
+.spotlight.is-warn .spotlight-tag{background:#fff;color:var(--warn)}
+.spotlight-eq{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:800;line-height:1.45;margin-bottom:10px;padding:12px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;text-align:center}
+.spotlight.is-warn .spotlight-eq{border-color:var(--warn-bd);color:var(--warn)}
+.spotlight-note{font-size:.94rem;color:var(--ink)}
+.spotlight-step{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:.88rem;color:var(--dim)}
+.spotlight.is-warn .spotlight-step{border-top-color:var(--warn-bd);color:var(--ink)}
+
+/* Section 3 Rules + Heft-Check */
+.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.rule-card{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rule-card h3{font-size:1.1rem}
+.rule-formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 14px;font-size:1.55rem;font-weight:800}
+.rule-cond{font-size:.84rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.rule-hint{font-size:.9rem;color:var(--dim)}
+
+.heft-check{background:var(--warn-bg);border:1px solid var(--warn-bd);border-left:5px solid var(--warn);border-radius:14px;padding:18px 20px}
+.heft-check-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.heft-check-badge{font-size:.73rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;background:#fff;color:var(--warn);border:1px solid var(--warn-bd);border-radius:999px;padding:3px 9px}
+.heft-check h3{font-size:1.05rem;color:var(--ink)}
+.heft-fix-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;font-weight:800;font-size:1.02rem}
+.heft-wrong{background:var(--err-bg);color:var(--err);border:1px solid var(--err-bd);border-radius:8px;padding:5px 11px;text-decoration:line-through;text-decoration-thickness:2px}
+.heft-right{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd);border-radius:8px;padding:5px 11px}
+
+/* Section 4 Heftaufgaben */
+.stepper-box{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px;margin-bottom:20px}
+.task-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.stepper-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.chain-card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 10px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:opacity .2s,border-color .2s,background .2s}
+.chain-card.is-hidden-step{opacity:.3;border-style:dashed}
+.chain-card.is-current{border-color:var(--brand);background:var(--brand-bg);box-shadow:0 0 0 2px rgba(98,68,186,.14)}
+.chain-step-no{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.chain-card.is-current .chain-step-no{color:var(--brand)}
+.chain-expr{font-size:1.18rem;font-weight:800;min-height:52px;display:flex;align-items:center;justify-content:center}
+.chain-card.is-hidden-step .chain-expr{visibility:hidden}
+.chain-sub{font-size:.78rem;color:var(--dim)}
+.stepper-note{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;font-size:.93rem;min-height:48px}
+.stepper-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.stepper-actions-left{display:flex;flex-wrap:wrap;gap:8px}
+
+.heft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.heft-item{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.heft-item-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.heft-no{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brand)}
+.heft-prompt{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+details{border-top:1px solid var(--rule);margin-top:auto;padding-top:8px}
+summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
+.sol-body{padding-top:8px;font-size:.92rem;display:grid;gap:7px}
+.sol-chain{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;line-height:1.9;font-weight:700;overflow-wrap:anywhere}
+.sol-note{font-size:.84rem;color:var(--dim)}
+
+/* Section 5 Practice */
+.practice-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:12px}
+.practice-bar strong{color:var(--brand)}
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ex-card{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
+.ex-card.is-solved{border-color:var(--ok-bd);background:#f7fcf9}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex-num{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand)}
+.ex-state{font-size:.76rem;font-weight:800;color:var(--ok)}
+.ex-prompt{font-size:1.05rem;font-weight:700}
+.ex-big{display:inline-block;font-size:1.35rem;font-weight:800;margin-left:4px}
+.ex-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-form input{flex:1 1 120px;min-width:0;min-height:42px;padding:8px 12px;border:1px solid var(--rule-strong);border-radius:9px;background:var(--paper);font-weight:700;font-size:1rem}
+.ex-form input:focus{border-color:var(--brand)}
+.ex-choices{display:grid;gap:7px}
+.ex-choice{text-align:left;padding:9px 12px;min-height:42px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--paper);font-weight:700;font-size:.9rem}
+.ex-choice:hover{border-color:var(--brand)}
+.ex-choice[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-bg);color:var(--brand)}
+.ex-choice[data-state="ok"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.ex-choice[data-state="bad"]{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.feedback{font-size:.89rem;font-weight:700;border-radius:9px;padding:9px 12px;line-height:1.45}
+.feedback:empty{display:none}
+.feedback.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.feedback.hint{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+
+/* Section 6 Spickzettel */
+.cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cheat-card{background:var(--paper-soft);border:1px solid var(--rule);border-top:4px solid var(--brand);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.cheat-card.c1{border-top-color:var(--base)}
+.cheat-card.c2{border-top-color:var(--brand)}
+.cheat-card.c3{border-top-color:var(--exp)}
+.cheat-no{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cheat-formula{font-size:1.35rem;font-weight:800;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;text-align:center}
+.cheat-card p{font-size:.9rem;color:var(--dim)}
+.cheat-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+
+/* Footer */
+.page-foot{padding:12px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--dim)}
+
+/* Responsive */
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .anatomy-grid,.ladder-layout,.rules-grid{grid-template-columns:1fr}
+  .spotlight{position:static}
+  .heft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stepper-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cheat-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .topbar-inner{flex-direction:column;align-items:stretch;gap:6px;padding-block:8px 10px}
+  .topnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{background:var(--paper);border-color:var(--rule);font-size:.8rem;padding:5px 10px}
+  .picker-grid,.practice-grid,.heft-grid{grid-template-columns:1fr}
+  .builder-stage{grid-template-columns:1fr;text-align:center;gap:12px}
+  .builder-power{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--rule)}
+  .builder-result{text-align:center;padding:12px 0 0;border-left:0;border-top:1px solid var(--rule)}
+  .rung{grid-template-columns:64px 72px minmax(0,1fr);padding:9px 10px;gap:6px 8px}
+  .rung-val{grid-column:1/-1;text-align:left;padding-top:2px;border-top:1px dashed var(--rule)}
+  .stepper-chain{grid-template-columns:1fr}
+  .block{padding:18px 16px;border-radius:16px}
+  .lab,.stepper-box{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .topbar,.hero-actions,.ladder-controls,.stepper-box,.practice-bar,.ex-form button,.cheat-footer button,.page-foot{display:none!important}
+  .block,.heft-card,.rule-card,.heft-item,.ex-card,.cheat-card{break-inside:avoid;box-shadow:none;background:#fff}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="home-link" href="/" aria-label="Zurück zur Startseite school.logge.top">
+      <span class="brand-mark" aria-hidden="true">s</span>
+      <span>← school.logge.top <small>· Mathe</small></span>
+    </a>
+    <nav class="topnav" aria-label="Abschnitte dieser Nachhilfestunde">
+      <a href="#grundidee">1. Grundidee</a>
+      <a href="#leiter">2. Potenz-Leiter</a>
+      <a href="#regeln">3. Regeln</a>
+      <a href="#heftaufgaben">4. Heft 1a–1f</a>
+      <a href="#uebungen">5. Übungen</a>
+      <a href="#spickzettel">Spickzettel</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Mathematik · 2.1 Potenzen · Einfache Nachhilfe</p>
+      <h1>Potenzen &amp; <em>negative Exponenten</em></h1>
+      <p class="lead">Ganz in Ruhe und ohne Taschenrechner: Was bedeuten Basis und Exponent? Warum ergibt „hoch 0“ immer 1 — und wie wird aus einem Minus im Exponenten ein Bruch?</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#grundidee">Schritt für Schritt starten ↓</a>
+        <a class="btn" href="#heftaufgaben">Direkt zu Heft 1a–1f ↓</a>
+      </div>
+      <ul class="hero-meta" aria-label="Eckdaten dieser Stunde">
+        <li>ca. 45–60 Minuten</li>
+        <li>Ohne Taschenrechner</li>
+        <li>Alle 6 Heftaufgaben 1a–1f</li>
+      </ul>
+    </div>
+
+    <aside class="heft-card" aria-label="Die drei Kernideen im Überblick">
+      <div class="heft-card-head">
+        <span class="heft-tag">Thema 2.1</span>
+        <span>Nur 3 kleine Ideen</span>
+      </div>
+      <div class="heft-list">
+        <div class="heft-row">
+          <strong class="math"><span class="c-base">a</span><sup class="c-exp">4</sup> = a · a · a · a</strong>
+          <small>Kurze Schreibweise</small>
+        </div>
+        <div class="heft-row">
+          <strong class="math"><span class="c-base">a</span><sup class="c-exp">0</sup> = <span class="c-ok">1</span></strong>
+          <small>wenn a ≠ 0</small>
+        </div>
+        <div class="heft-row">
+          <strong class="math"><span class="c-base">a</span><sup class="c-exp">−n</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den"><span class="c-base">a</span><sup class="c-exp">n</sup></span></span></strong>
+          <small>wenn a ≠ 0</small>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- SECTION 1: GRUNDIDEE -->
+  <section class="block" id="grundidee" aria-labelledby="h-grundidee">
+    <p class="sec-label">Schritt 1 · Die Grundidee</p>
+    <h2 id="h-grundidee">Basis und Exponent — kurz geschrieben</h2>
+    <div class="merkbox">
+      <p><strong>Merksatz aus deinem Heft:</strong> Ein <strong>Produkt aus gleichen Faktoren</strong> kann man verkürzt als <strong>Potenz</strong> schreiben. Eine Potenz besteht aus einer <span class="tag-base">Basis</span> und einem <span class="tag-exp">Exponenten</span>. Der Exponent gibt an, wie oft die Basis als Faktor vorkommt.</p>
+    </div>
+
+    <div class="anatomy-grid">
+      <figure class="anatomy-panel">
+        <svg viewBox="0 0 500 176" role="img" aria-labelledby="ana-title ana-desc">
+          <title id="ana-title">Aufbau einer Potenz am Beispiel a hoch 4</title>
+          <desc id="ana-desc">Vier gleiche Faktoren a mal a mal a mal a werden als a hoch 4 geschrieben. Das a unten ist die Basis, die 4 oben ist der Exponent.</desc>
+          <rect x="6" y="6" width="488" height="164" rx="14" fill="#ffffff" stroke="#e4e0ef"/>
+          <!-- Left side: a · a · a · a -->
+          <text x="148" y="88" text-anchor="middle" font-size="34" font-weight="800" fill="#2459c4" font-family="ui-rounded,system-ui,sans-serif">a · a · a · a</text>
+          <path d="M58 102 C58 118, 148 106, 148 122 C148 106, 238 118, 238 102" fill="none" stroke="#525066" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="148" y="146" text-anchor="middle" font-size="16" font-weight="700" fill="#525066" font-family="ui-rounded,system-ui,sans-serif">4 gleiche Faktoren</text>
+          <!-- Equals -->
+          <text x="278" y="88" text-anchor="middle" font-size="34" font-weight="800" fill="#201e32" font-family="ui-rounded,system-ui,sans-serif">=</text>
+          <!-- Right side: a^4 -->
+          <text x="330" y="92" text-anchor="middle" font-size="48" font-weight="800" fill="#2459c4" font-family="ui-rounded,system-ui,sans-serif">a</text>
+          <text x="358" y="62" text-anchor="middle" font-size="28" font-weight="800" fill="#b54828" font-family="ui-rounded,system-ui,sans-serif">4</text>
+          <!-- Exponent arrow & label -->
+          <path d="M402 48 L376 52" fill="none" stroke="#b54828" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M383 46 L374 52 L384 57" fill="none" stroke="#b54828" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="405" y="31" width="80" height="30" rx="8" fill="#fff0e9" stroke="#f4cdb9"/>
+          <text x="445" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#b54828" font-family="ui-rounded,system-ui,sans-serif">Exponent</text>
+          <!-- Basis arrow & label -->
+          <path d="M402 122 L352 98" fill="none" stroke="#2459c4" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M362 96 L351 97 L357 106" fill="none" stroke="#2459c4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="405" y="109" width="80" height="30" rx="8" fill="#edf3ff" stroke="#c6d8fb"/>
+          <text x="445" y="129" text-anchor="middle" font-size="14" font-weight="800" fill="#2459c4" font-family="ui-rounded,system-ui,sans-serif">Basis</text>
+          <!-- Spoken label -->
+          <text x="338" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#6244ba" font-family="ui-rounded,system-ui,sans-serif">„a hoch 4“</text>
+        </svg>
+      </figure>
+
+      <aside class="trap-card" aria-label="Häufige Verwechslung vermeiden">
+        <h3>Nicht verwechseln!</h3>
+        <p class="small" style="color:var(--ink)">Der Exponent sagt <strong>wie oft</strong> multipliziert wird — man rechnet nicht Basis mal Exponent.</p>
+        <div class="trap-compare math">
+          <div class="trap-yes">✓ <span class="c-base">2</span><sup class="c-exp">4</sup> = 2 · 2 · 2 · 2 = 16</div>
+          <div class="trap-no">✗ <span class="c-base">2</span><sup class="c-exp">4</sup> ≠ 2 · 4 = 8</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lab" id="builder-lab">
+      <div class="lab-head">
+        <h3>Ausprobieren: Bau dir eigene Potenzen</h3>
+        <span class="small">Wähle eine Basis und einen Exponenten.</span>
+      </div>
+      <div class="picker-grid">
+        <div class="picker-group">
+          <span class="picker-label c-base" id="lbl-builder-base">Basis wählen</span>
+          <div class="pill-row" role="group" aria-labelledby="lbl-builder-base" id="builder-base-btns">
+            <button type="button" class="pill-btn base-btn" data-base="2" aria-pressed="true">2</button>
+            <button type="button" class="pill-btn base-btn" data-base="3" aria-pressed="false">3</button>
+            <button type="button" class="pill-btn base-btn" data-base="5" aria-pressed="false">5</button>
+            <button type="button" class="pill-btn base-btn" data-base="10" aria-pressed="false">10</button>
+            <button type="button" class="pill-btn base-btn" data-base="0.3" aria-pressed="false">0,3</button>
+          </div>
+        </div>
+        <div class="picker-group">
+          <span class="picker-label c-exp" id="lbl-builder-exp">Exponent wählen</span>
+          <div class="pill-row" role="group" aria-labelledby="lbl-builder-exp" id="builder-exp-btns">
+            <button type="button" class="pill-btn exp-btn" data-exp="1" aria-pressed="false">1</button>
+            <button type="button" class="pill-btn exp-btn" data-exp="2" aria-pressed="false">2</button>
+            <button type="button" class="pill-btn exp-btn" data-exp="3" aria-pressed="false">3</button>
+            <button type="button" class="pill-btn exp-btn" data-exp="4" aria-pressed="true">4</button>
+            <button type="button" class="pill-btn exp-btn" data-exp="5" aria-pressed="false">5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="builder-stage" aria-live="polite" aria-atomic="true">
+        <div class="builder-power">
+          <div class="builder-power-expr math" id="builder-expr"><span class="c-base">2</span><sup class="c-exp">4</sup></div>
+          <div class="builder-spoken" id="builder-spoken">„2 hoch 4“</div>
+        </div>
+        <div class="builder-factors" id="builder-factors">
+          <span class="factor-chip">2</span><span class="factor-dot">·</span>
+          <span class="factor-chip">2</span><span class="factor-dot">·</span>
+          <span class="factor-chip">2</span><span class="factor-dot">·</span>
+          <span class="factor-chip">2</span>
+          <span class="factor-count">4 Faktoren</span>
+        </div>
+        <div class="builder-result">
+          <small>Ergebnis</small>
+          <strong id="builder-result">= 16</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: POTENZ-LEITER -->
+  <section class="block" id="leiter" aria-labelledby="h-leiter">
+    <p class="sec-label">Schritt 2 · Das Herzstück</p>
+    <h2 id="h-leiter">Die Potenz-Leiter: Einfach immer teilen!</h2>
+    <p class="sec-intro">Wie kann ein Exponent <strong>0</strong> oder sogar <strong>negativ</strong> sein? Geh die Leiter von oben nach unten: Jedes Mal, wenn der Exponent um 1 kleiner wird, teilst du den Wert einfach <strong>durch die Basis</strong>. Probier auch mal <strong>Basis 0</strong> aus!</p>
+
+    <div class="ladder-controls">
+      <div class="ladder-base-wrap">
+        <span id="lbl-ladder-base">Basis:</span>
+        <div class="pill-row" role="group" aria-labelledby="lbl-ladder-base" id="ladder-base-btns">
+          <button type="button" class="pill-btn base-btn" data-base="2" aria-pressed="true">2</button>
+          <button type="button" class="pill-btn base-btn" data-base="3" aria-pressed="false">3</button>
+          <button type="button" class="pill-btn base-btn" data-base="5" aria-pressed="false">5</button>
+          <button type="button" class="pill-btn base-btn" data-base="10" aria-pressed="false">10</button>
+          <button type="button" class="pill-btn base-btn" data-base="0.3" aria-pressed="false">0,3</button>
+          <button type="button" class="pill-btn zero-btn" data-base="0" aria-pressed="false">0 (Sonderfall)</button>
+        </div>
+      </div>
+      <div class="ladder-step-btns">
+        <button type="button" class="btn" id="ladder-up">↑ Stufe hoch (+1)</button>
+        <button type="button" class="btn primary" id="ladder-down">↓ Stufe runter (−1)</button>
+      </div>
+    </div>
+
+    <div class="ladder-layout">
+      <div class="ladder-list" id="ladder-list" role="group" aria-label="Potenz-Leiter von Exponent +4 bis −5">
+        <!-- Fallback static rows (replaced/enhanced live by JS) -->
+        <button type="button" class="rung is-pos-exp" data-exp="4" aria-current="step"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">4</sup></span><span class="rung-op">Start</span><span class="rung-mid">2 · 2 · 2 · 2</span><span class="rung-val math">= 16</span></button>
+        <button type="button" class="rung is-pos-exp" data-exp="3"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">3</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">2 · 2 · 2</span><span class="rung-val math">= 8</span></button>
+        <button type="button" class="rung is-pos-exp" data-exp="2"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">2</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">2 · 2</span><span class="rung-val math">= 4</span></button>
+        <button type="button" class="rung is-pos-exp" data-exp="1"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">1</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">2</span><span class="rung-val math">= 2</span></button>
+        <button type="button" class="rung is-zero-exp" data-exp="0"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">0</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">2 ÷ 2</span><span class="rung-val math">= 1</span></button>
+        <button type="button" class="rung is-neg-exp" data-exp="-1"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">−1</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">1 / 2¹</span><span class="rung-val math">= 1/2</span></button>
+        <button type="button" class="rung is-neg-exp" data-exp="-2"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">−2</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">1 / 2²</span><span class="rung-val math">= 1/4</span></button>
+        <button type="button" class="rung is-neg-exp" data-exp="-3"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">−3</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">1 / 2³</span><span class="rung-val math">= 1/8</span></button>
+        <button type="button" class="rung is-neg-exp" data-exp="-4"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">−4</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">1 / 2⁴ <span class="rung-badge">Heft 1a</span></span><span class="rung-val math">= 1/16</span></button>
+        <button type="button" class="rung is-neg-exp" data-exp="-5"><span class="rung-pow math"><span class="c-base">2</span><sup class="c-exp">−5</sup></span><span class="rung-op">÷ 2</span><span class="rung-mid">1 / 2⁵ <span class="rung-badge">Heft 1c</span></span><span class="rung-val math">= 1/32</span></button>
+      </div>
+
+      <aside class="spotlight" id="ladder-spotlight" aria-live="polite" aria-atomic="true">
+        <span class="spotlight-tag" id="spot-tag">Positiver Exponent</span>
+        <div class="spotlight-eq math" id="spot-eq"><span class="c-base">2</span><sup class="c-exp">4</sup> = 2 · 2 · 2 · 2 = <span class="c-ok">16</span></div>
+        <p class="spotlight-note" id="spot-note">Wir starten ganz oben bei Exponent +4: Die Basis 2 kommt 4-mal als Faktor vor. Klick jetzt auf „Stufe runter“, um das Muster zu sehen!</p>
+        <p class="spotlight-step" id="spot-step">Nächster Schritt nach unten: Teile 16 durch 2 → 8.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DIE ZWEI REGELN + HEFT-CHECK -->
+  <section class="block" id="regeln" aria-labelledby="h-regeln">
+    <p class="sec-label">Schritt 3 · Auf den Punkt gebracht</p>
+    <h2 id="h-regeln">Die zwei Regeln — plus ein kleiner Heft-Check</h2>
+    <p class="sec-intro">Genau das, was du auf der Potenz-Leiter gesehen hast, steht als kurze Regel in deinem Heft:</p>
+
+    <div class="rules-grid">
+      <article class="rule-card">
+        <h3>1. Negativer Exponent</h3>
+        <p class="small">Für eine Potenz mit der Basis <span class="math c-base">a</span> und einem negativen Exponenten gilt:</p>
+        <div class="rule-formula math">
+          <span><span class="c-base">a</span><sup class="c-exp">−n</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den"><span class="c-base">a</span><sup class="c-exp">n</sup></span></span></span>
+          <span class="rule-cond">wenn a ≠ 0</span>
+        </div>
+        <p class="rule-hint"><strong>In eigenen Worten:</strong> Das Minus im Exponenten macht die Zahl <em>nicht</em> negativ. Es schiebt die Potenz einfach in den <strong>Nenner unter die 1</strong> — und dort wird der Exponent positiv!</p>
+      </article>
+
+      <article class="rule-card">
+        <h3>2. Null im Exponenten</h3>
+        <p class="small">Für eine Potenz mit <span class="math c-exp">0</span> im Exponenten gilt:</p>
+        <div class="rule-formula math">
+          <span><span class="c-base">a</span><sup class="c-exp">0</sup> = <span class="c-ok">1</span></span>
+          <span class="rule-cond">wenn a ≠ 0</span>
+        </div>
+        <p class="rule-hint"><strong>In eigenen Worten:</strong> Jede Zahl (außer 0) hoch 0 ergibt <strong>immer 1</strong> — egal ob <span class="math">2⁰</span>, <span class="math">7⁰</span>, <span class="math">100⁰</span> oder <span class="math">0,3⁰</span>. Nicht 0!</p>
+      </article>
+    </div>
+
+    <aside class="heft-check" aria-labelledby="h-heftcheck">
+      <div class="heft-check-head">
+        <span class="heft-check-badge">Kleiner Heft-Check</span>
+        <h3 id="h-heftcheck">Ein winziger Strich macht den großen Unterschied!</h3>
+      </div>
+      <p>In deinem Heft steht bei beiden Regeln noch <span class="math">wenn a = 0</span> — da fehlt nur der kleine Schrägstrich durch das Gleichheitszeichen! Richtig heißt es:</p>
+      <div class="heft-fix-row math">
+        <span class="heft-wrong">wenn a = 0</span>
+        <span aria-hidden="true">→</span>
+        <span class="heft-right">✓ wenn a ≠ 0 („a ungleich 0“)</span>
+      </div>
+      <p class="small" style="color:var(--ink)"><strong>Warum?</strong> Wenn man <span class="math">a = 0</span> einsetzen würde, stünde im Bruch <span class="math">1 / 0</span> — und <strong>durch 0 darf man in Mathe niemals teilen</strong> (das hast du eben bei „Basis 0“ auf der Leiter gesehen!). Ergänz einfach den kleinen Strich im Heft, dann ist dein Aufschrieb komplett richtig.</p>
+    </aside>
+  </section>
+
+  <!-- SECTION 4: HEFTAUFGABEN 1a - 1f -->
+  <section class="block" id="heftaufgaben" aria-labelledby="h-heft">
+    <p class="sec-label">Schritt 4 · Gemeinsam nachrechnen</p>
+    <h2 id="h-heft">Deine 6 Heftaufgaben (1a bis 1f)</h2>
+    <p class="sec-intro">Alle sechs Aufgaben aus deinem Heft laufen immer nach genau denselben vier Schritten ab. Klick dich oben Schritt für Schritt durch oder vergleiche direkt unten in den Karten.</p>
+
+    <div class="stepper-box" id="heft-stepper">
+      <div class="lab-head">
+        <h3 id="stepper-heading">Aufgabe 1a Schritt für Schritt</h3>
+        <span class="small" id="stepper-progress">Schritt 1 von 4</span>
+      </div>
+
+      <div class="task-tabs" role="group" aria-label="Heftaufgabe auswählen" id="heft-tabs">
+        <button type="button" class="pill-btn" data-heft="1a" aria-pressed="true">1a · 2⁻⁴</button>
+        <button type="button" class="pill-btn" data-heft="1b" aria-pressed="false">1b · 5⁻³</button>
+        <button type="button" class="pill-btn" data-heft="1c" aria-pressed="false">1c · 2⁻⁵</button>
+        <button type="button" class="pill-btn" data-heft="1d" aria-pressed="false">1d · 3⁻⁴</button>
+        <button type="button" class="pill-btn" data-heft="1e" aria-pressed="false">1e · 10⁻²</button>
+        <button type="button" class="pill-btn" data-heft="1f" aria-pressed="false">1f · 0,3⁻²</button>
+      </div>
+
+      <div class="stepper-chain" id="stepper-chain">
+        <div class="chain-card is-current" data-step="0">
+          <span class="chain-step-no">1 · Potenz</span>
+          <div class="chain-expr math" id="chain-0"><span class="c-base">2</span><sup class="c-exp">−4</sup></div>
+          <span class="chain-sub">Aufgabe</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="1">
+          <span class="chain-step-no">2 · Regel</span>
+          <div class="chain-expr math" id="chain-1"><span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den"><span class="c-base">2</span><sup class="c-exp">4</sup></span></span></div>
+          <span class="chain-sub">Plus-Exponent im Nenner</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="2">
+          <span class="chain-step-no">3 · Produkt</span>
+          <div class="chain-expr math" id="chain-2"><span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2 · 2 · 2 · 2</span></span></div>
+          <span class="chain-sub">Ausschreiben</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="3">
+          <span class="chain-step-no">4 · Ergebnis</span>
+          <div class="chain-expr math c-ok" id="chain-3"><span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">16</span></span></div>
+          <span class="chain-sub" id="chain-3-sub">Fertig!</span>
+        </div>
+      </div>
+
+      <p class="stepper-note" id="stepper-note" aria-live="polite">Wir starten mit 2⁻⁴. Im Exponenten steht ein Minus — also wenden wir zuerst die Bruch-Regel an.</p>
+
+      <div class="stepper-actions">
+        <div class="stepper-actions-left">
+          <button type="button" class="btn" id="step-prev" disabled>← Zurück</button>
+          <button type="button" class="btn primary" id="step-next">Nächster Schritt →</button>
+        </div>
+        <button type="button" class="btn" id="step-all">Alle 4 Schritte zeigen</button>
+      </div>
+    </div>
+
+    <div class="heft-grid">
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1a</span></div>
+        <div class="heft-prompt math"><span class="c-base">2</span><sup class="c-exp">−4</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              2<sup>−4</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2<sup>4</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2·2·2·2</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">16</span></span>
+            </div>
+            <p class="sol-note">Kopfrechentipp: 2 · 2 = 4, 4 · 2 = 8, 8 · 2 = 16.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1b</span></div>
+        <div class="heft-prompt math"><span class="c-base">5</span><sup class="c-exp">−3</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              5<sup>−3</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">5<sup>3</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">5·5·5</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">125</span></span>
+            </div>
+            <p class="sol-note">Kopfrechentipp: 5 · 5 = 25, und 25 · 5 = 125.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1c</span></div>
+        <div class="heft-prompt math"><span class="c-base">2</span><sup class="c-exp">−5</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              2<sup>−5</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2<sup>5</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2·2·2·2·2</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">32</span></span>
+            </div>
+            <p class="sol-note">Abkürzung: Aus 1a weißt du schon 2⁴ = 16, also einfach noch mal 2 → 32!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1d</span></div>
+        <div class="heft-prompt math"><span class="c-base">3</span><sup class="c-exp">−4</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              3<sup>−4</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">3<sup>4</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">3·3·3·3</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">81</span></span>
+            </div>
+            <p class="sol-note">Kopfrechentipp: Bilde zwei Paare: (3 · 3) · (3 · 3) = 9 · 9 = 81.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1e</span></div>
+        <div class="heft-prompt math"><span class="c-base">10</span><sup class="c-exp">−2</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              10<sup>−2</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">10<sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">10·10</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">100</span></span>
+            </div>
+            <p class="sol-note">Als Dezimalzahl ist das <strong>0,01</strong> — beide Schreibweisen sind richtig.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top"><span class="heft-no">Aufgabe 1f</span></div>
+        <div class="heft-prompt math"><span class="c-base">0,3</span><sup class="c-exp">−2</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <div class="sol-chain math">
+              0,3<sup>−2</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">0,3<sup>2</sup></span></span> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">0,3·0,3</span></span> = <span class="frac c-ok"><span class="num">1</span><span class="sr-only">/</span><span class="den">0,09</span></span>
+            </div>
+            <p class="sol-note">Wichtig: 0,3 · 0,3 hat <strong>2 Nachkommastellen</strong> → 0,09 (nicht 0,9). Dein <strong>1/0,09</strong> im Heft ist völlig richtig! Mit 100 erweitert wäre es auch <strong>100/9</strong>.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: KURZE ÜBUNGSRUNDE -->
+  <section class="block" id="uebungen" aria-labelledby="h-uebungen">
+    <p class="sec-label">Schritt 5 · Selbst testen</p>
+    <h2 id="h-uebungen">Kurze einfache Übungsrunde</h2>
+    <p class="sec-intro">8 kleine Aufgaben — alle im Kopf lösbar. Brüche tippst du einfach mit Schrägstrich, zum Beispiel <span class="math">1/4</span>. Komma (<span class="math">0,5</span>) und Punkt (<span class="math">0.5</span>) funktionieren beide.</p>
+
+    <div class="practice-bar">
+      <span>Fortschritt: <strong id="score-read">0 von 8 gelöst</strong></span>
+      <span class="small">Kein Zeitdruck — Tipps darfst du jederzeit aufklappen.</span>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Ü1 -->
+      <article class="ex-card" data-ex="u1">
+        <div class="ex-head"><span class="ex-num">Übung 1 · Klassiker</span><span class="ex-state" id="st-u1"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">2</span><sup class="c-exp">−3</sup> = ?</span></p>
+        <form class="ex-form" data-check="u1">
+          <label class="sr-only" for="in-u1">Antwort für 2 hoch minus 3</label>
+          <input id="in-u1" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u1" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Erst die Bruch-Regel: 2<sup>−3</sup> = 1/2<sup>3</sup>. Dann 2 · 2 · 2 ausrechnen.</p>
+            <p class="math c-ok">Lösung: 1/8 (oder 0,125)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü2 -->
+      <article class="ex-card" data-ex="u2">
+        <div class="ex-head"><span class="ex-num">Übung 2 · Exponent 0</span><span class="ex-state" id="st-u2"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">7</span><sup class="c-exp">0</sup> = ?</span></p>
+        <form class="ex-form" data-check="u2">
+          <label class="sr-only" for="in-u2">Antwort für 7 hoch 0</label>
+          <input id="in-u2" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Zahl eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u2" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Regel: a<sup>0</sup> = 1 (wenn a ≠ 0). Auf der Leiter: 7<sup>1</sup> ÷ 7 = 7 ÷ 7.</p>
+            <p class="math c-ok">Lösung: 1</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü3 -->
+      <article class="ex-card" data-ex="u3">
+        <div class="ex-head"><span class="ex-num">Übung 3 · Basis 3</span><span class="ex-state" id="st-u3"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">3</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-check="u3">
+          <label class="sr-only" for="in-u3">Antwort für 3 hoch minus 2</label>
+          <input id="in-u3" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u3" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">3<sup>−2</sup> = 1/3<sup>2</sup> = 1/(3 · 3).</p>
+            <p class="math c-ok">Lösung: 1/9</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü4 -->
+      <article class="ex-card" data-ex="u4">
+        <div class="ex-head"><span class="ex-num">Übung 4 · Zehnerpotenz</span><span class="ex-state" id="st-u4"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">10</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-check="u4">
+          <label class="sr-only" for="in-u4">Antwort für 10 hoch minus 2</label>
+          <input id="in-u4" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch oder Dezimalzahl">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u4" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">10<sup>−2</sup> = 1/10<sup>2</sup> = 1/(10 · 10). Geht als Bruch oder mit Komma!</p>
+            <p class="math c-ok">Lösung: 1/100 oder 0,01</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü5 -->
+      <article class="ex-card" data-ex="u5">
+        <div class="ex-head"><span class="ex-num">Übung 5 · Quadrat im Nenner</span><span class="ex-state" id="st-u5"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">4</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-check="u5">
+          <label class="sr-only" for="in-u5">Antwort für 4 hoch minus 2</label>
+          <input id="in-u5" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u5" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">4<sup>−2</sup> = 1/4<sup>2</sup> = 1/(4 · 4).</p>
+            <p class="math c-ok">Lösung: 1/16</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü6 -->
+      <article class="ex-card" data-ex="u6">
+        <div class="ex-head"><span class="ex-num">Übung 6 · Dezimalzahl (wie 1f)</span><span class="ex-state" id="st-u6"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">0,3</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-check="u6">
+          <label class="sr-only" for="in-u6">Antwort für 0,3 hoch minus 2</label>
+          <input id="in-u6" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u6" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">0,3 · 0,3 hat zwei Nachkommastellen: 0,09. Also 1/0,09 (erweitert 100/9).</p>
+            <p class="math c-ok">Lösung: 1/0,09 (oder 100/9)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü7 -->
+      <article class="ex-card" data-ex="u7">
+        <div class="ex-head"><span class="ex-num">Übung 7 · Hoch −1</span><span class="ex-state" id="st-u7"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">5</span><sup class="c-exp">−1</sup> = ?</span></p>
+        <form class="ex-form" data-check="u7">
+          <label class="sr-only" for="in-u7">Antwort für 5 hoch minus 1</label>
+          <input id="in-u7" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch oder Dezimalzahl">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u7" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">5<sup>−1</sup> = 1/5<sup>1</sup> = 1/5. Hoch −1 bildet immer einfach den Kehrwert!</p>
+            <p class="math c-ok">Lösung: 1/5 (oder 0,2)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü8 -->
+      <article class="ex-card" data-ex="u8">
+        <div class="ex-head"><span class="ex-num">Übung 8 · Der a ≠ 0 Check</span><span class="ex-state" id="st-u8"></span></div>
+        <p class="ex-prompt">Was gilt für <span class="ex-big math"><span class="c-base">0</span><sup class="c-exp">−2</sup></span>?</p>
+        <div class="ex-choices" role="group" aria-label="Antwortmöglichkeiten für 0 hoch minus 2" id="u8-choices">
+          <button type="button" class="ex-choice" data-choice="0" aria-pressed="false">Das ergibt 0.</button>
+          <button type="button" class="ex-choice" data-choice="1" aria-pressed="false">Das ergibt 1.</button>
+          <button type="button" class="ex-choice" data-choice="invalid" aria-pressed="false">Nicht erlaubt — man würde durch 0 teilen!</button>
+        </div>
+        <p class="feedback" id="fb-u8" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Nach der Regel wäre 0<sup>−2</sup> = 1/0<sup>2</sup> = 1/0. Durch 0 teilen ist verboten — deshalb gilt die Regel nur für a ≠ 0.</p>
+            <p class="math c-ok">Lösung: Nicht erlaubt (durch 0 teilen geht nicht)</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MERKSATZ-SPICKZETTEL -->
+  <section class="block" id="spickzettel" aria-labelledby="h-spickzettel">
+    <p class="sec-label">Schritt 6 · Zum Mitnehmen</p>
+    <h2 id="h-spickzettel">Dein Merksatz-Spickzettel</h2>
+    <p class="sec-intro">Wenn du dir diese drei Karten merkst, kannst du jede Aufgabe aus Abschnitt 2.1 sicher lösen:</p>
+
+    <div class="cheat-grid">
+      <article class="cheat-card c1">
+        <span class="cheat-no">Regel 1 · Grundidee</span>
+        <div class="cheat-formula math"><span class="c-base">a</span><sup class="c-exp">n</sup> = a · a · … · a</div>
+        <p>Unten steht die <strong>Basis</strong>, oben der <strong>Exponent</strong>. Der Exponent zählt, wie oft die Basis mit sich selbst malgenommen wird.</p>
+      </article>
+
+      <article class="cheat-card c2">
+        <span class="cheat-no">Regel 2 · Hoch Null</span>
+        <div class="cheat-formula math"><span class="c-base">a</span><sup class="c-exp">0</sup> = <span class="c-ok">1</span> &nbsp;<small>(a ≠ 0)</small></div>
+        <p>Jede Zahl außer 0 hoch 0 ergibt <strong>immer 1</strong> — niemals 0.</p>
+      </article>
+
+      <article class="cheat-card c3">
+        <span class="cheat-no">Regel 3 · Minus im Exponenten</span>
+        <div class="cheat-formula math"><span class="c-base">a</span><sup class="c-exp">−n</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den"><span class="c-base">a</span><sup class="c-exp">n</sup></span></span> &nbsp;<small>(a ≠ 0)</small></div>
+        <p>Das Minus schiebt die Potenz in den <strong>Nenner</strong>. Das Ergebnis bleibt bei positiver Basis immer positiv!</p>
+      </article>
+    </div>
+
+    <div class="cheat-footer">
+      <span class="small">Tipp: Im Heft bei beiden Regeln noch den kleinen Strich für <strong>a ≠ 0</strong> ergänzen.</span>
+      <button type="button" class="btn" id="print-btn">Spickzettel drucken</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>school.logge.top · Einfache Nachhilfe Mathematik</span>
+    <a href="/">← Zurück zu allen Fächern</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const el = id => document.getElementById(id);
+
+  // Exact integer/decimal power helpers (zero floating-point drift)
+  function powInt(baseInt, exp) {
+    let r = 1n;
+    const b = BigInt(baseInt);
+    for (let i = 0; i < exp; i++) r *= b;
+    return r;
+  }
+
+  function formatDecBigInt(digitsBig, decimals) {
+    if (decimals === 0) return digitsBig.toString();
+    const s = digitsBig.toString().padStart(decimals + 1, '0');
+    const intPart = s.slice(0, s.length - decimals);
+    const fracPart = s.slice(s.length - decimals);
+    return intPart + ',' + fracPart;
+  }
+
+  const BASES = {
+    '2':   { label: '2',   intVal: 2,  dec: 0 },
+    '3':   { label: '3',   intVal: 3,  dec: 0 },
+    '5':   { label: '5',   intVal: 5,  dec: 0 },
+    '10':  { label: '10',  intVal: 10, dec: 0 },
+    '0.3': { label: '0,3', intVal: 3,  dec: 1 },
+    '0':   { label: '0',   intVal: 0,  dec: 0 }
+  };
+
+  function exactPosPowerStr(baseKey, n) {
+    const b = BASES[baseKey];
+    if (b.intVal === 0) return '0';
+    return formatDecBigInt(powInt(b.intVal, n), b.dec * n);
+  }
+
+  function fracHTML(num, den, extraClass = '') {
+    const cls = extraClass ? 'frac ' + extraClass : 'frac';
+    return `<span class="${cls}"><span class="num">${num}</span><span class="sr-only">/</span><span class="den">${den}</span></span>`;
+  }
+
+  function expText(n) {
+    return n < 0 ? '−' + Math.abs(n) : String(n);
+  }
+
+  // =========================================================================
+  // 1. INTERACTIVE BASIS / EXPONENT BUILDER
+  // =========================================================================
+  let builderBase = '2';
+  let builderExp = 4;
+
+  function renderBuilder() {
+    const b = BASES[builderBase];
+    el('builder-expr').innerHTML = `<span class="c-base">${b.label}</span><sup class="c-exp">${builderExp}</sup>`;
+    el('builder-spoken').textContent = `„${b.label} hoch ${builderExp}“`;
+
+    const chips = [];
+    for (let i = 0; i < builderExp; i++) {
+      if (i > 0) chips.push('<span class="factor-dot">·</span>');
+      chips.push(`<span class="factor-chip">${b.label}</span>`);
+    }
+    const word = builderExp === 1 ? '1 Faktor' : `${builderExp} Faktoren`;
+    chips.push(`<span class="factor-count">${word}</span>`);
+    el('builder-factors').innerHTML = chips.join('');
+
+    const val = exactPosPowerStr(builderBase, builderExp);
+    el('builder-result').textContent = '= ' + val;
+
+    for (const btn of el('builder-base-btns').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.base === builderBase));
+    }
+    for (const btn of el('builder-exp-btns').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.exp) === builderExp));
+    }
+  }
+
+  for (const btn of el('builder-base-btns').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      builderBase = btn.dataset.base;
+      renderBuilder();
+    });
+  }
+  for (const btn of el('builder-exp-btns').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      builderExp = Number(btn.dataset.exp);
+      renderBuilder();
+    });
+  }
+  renderBuilder();
+
+  // =========================================================================
+  // 2. POTENZ-LEITER (+4 down to -5)
+  // =========================================================================
+  const EXPS = [4, 3, 2, 1, 0, -1, -2, -3, -4, -5];
+  const SUP = { '4':'⁴', '3':'³', '2':'²', '1':'¹', '0':'⁰', '-1':'⁻¹', '-2':'⁻²', '-3':'⁻³', '-4':'⁻⁴', '-5':'⁻⁵' };
+  const HEFT_BADGES = {
+    '2:-4': 'Heft 1a',
+    '5:-3': 'Heft 1b',
+    '2:-5': 'Heft 1c',
+    '3:-4': 'Heft 1d',
+    '10:-2': 'Heft 1e',
+    '0.3:-2': 'Heft 1f'
+  };
+
+  let ladderBase = '2';
+  let ladderExp = 4;
+
+  function rungData(baseKey, n) {
+    const b = BASES[baseKey];
+    const lbl = b.label;
+    const isZero = baseKey === '0';
+    const badge = HEFT_BADGES[`${baseKey}:${n}`] || '';
+
+    if (isZero) {
+      if (n > 0) {
+        const prod = Array(n).fill('0').join(' · ');
+        return {
+          kind: 'pos',
+          invalid: false,
+          mid: prod,
+          valText: '= 0',
+          spotTag: 'Basis 0 · Positiver Exponent',
+          spotEq: `<span class="c-base">0</span><sup class="c-exp">${n}</sup> = ${prod} = <span class="c-ok">0</span>`,
+          spotNote: n === 1
+            ? 'Mit positivem Exponenten klappt Basis 0 noch problemlos: 0¹ = 0. Geh noch eine Stufe tiefer — jetzt wird es spannend!'
+            : `Null mal Null bleibt immer 0 (${n} Faktoren). Das funktioniert bei positiven Exponenten noch ganz normal.`,
+          spotStep: n === 1
+            ? 'Achtung beim nächsten Schritt: Von 0¹ auf 0⁰ müsste man durch 0 teilen — genau da bricht die Leiter ab!'
+            : 'Nächster Schritt nach unten: Exponent wird um 1 kleiner.'
+        };
+      }
+      if (n === 0) {
+        return {
+          kind: 'zero',
+          invalid: true,
+          mid: '0 ÷ 0 ?',
+          valText: 'nicht definiert',
+          spotTag: 'Sonderfall · Darum a ≠ 0!',
+          spotEq: `<span class="c-base">0</span><sup class="c-exp">0</sup> → durch 0 teilen geht nicht!`,
+          spotNote: 'Um von 0¹ auf 0⁰ zu kommen, müsste man 0 ÷ 0 rechnen. Durch 0 darf man aber nicht teilen — deshalb steht bei der Regel „a⁰ = 1, wenn a ≠ 0“.',
+          spotStep: 'Geh noch eine Stufe tiefer zu 0⁻¹: Dort sieht man das Problem im Bruch sofort!'
+        };
+      }
+      const posN = Math.abs(n);
+      return {
+        kind: 'neg',
+        invalid: true,
+        mid: `1 / 0^${posN} = 1 / 0`,
+        midHTML: `${fracHTML('1', `0<sup>${posN}</sup>`)} = ${fracHTML('1', '0')}`,
+        valText: 'nicht erlaubt!',
+        spotTag: 'Verboten · Darum a ≠ 0!',
+        spotEq: `<span class="c-base">0</span><sup class="c-exp">${expText(n)}</sup> = ${fracHTML('1', `0<sup>${posN}</sup>`)} = ${fracHTML('1', '0')} → nicht erlaubt!`,
+        spotNote: `Wenn man a = 0 in die Bruch-Regel einsetzt, steht im Nenner eine 0. Durch 0 darf man niemals teilen! Genau deshalb muss es im Heft heißen: „wenn a ≠ 0“.`,
+        spotStep: 'Wähle oben wieder Basis 2, 3, 5, 10 oder 0,3 — bei jeder Zahl ungleich 0 funktioniert die Leiter lückenlos.'
+      };
+    }
+
+    // Non-zero bases
+    if (n > 0) {
+      const prod = Array(n).fill(lbl).join(' · ');
+      const val = exactPosPowerStr(baseKey, n);
+      const nextVal = n === 1 ? '1' : exactPosPowerStr(baseKey, n - 1);
+      return {
+        kind: 'pos',
+        invalid: false,
+        mid: prod,
+        valText: '= ' + val,
+        badge,
+        spotTag: 'Positiver Exponent',
+        spotEq: `<span class="c-base">${lbl}</span><sup class="c-exp">${n}</sup> = ${prod} = <span class="c-ok">${val}</span>`,
+        spotNote: n === 1
+          ? `Hoch 1 bedeutet einfach die Basis selbst (${lbl}). Noch eine Stufe tiefer teilst du ${lbl} durch ${lbl} — was kommt da wohl raus?`
+          : `Die Basis ${lbl} steht ${n}-mal als Faktor da. Jeder Schritt nach unten auf der Leiter teilt einmal durch ${lbl}.`,
+        spotStep: `Eine Stufe tiefer (${lbl}${SUP[String(n - 1)]}): ${val} ÷ ${lbl} = ${nextVal}.`
+      };
+    }
+
+    if (n === 0) {
+      return {
+        kind: 'zero',
+        invalid: false,
+        mid: `${lbl} ÷ ${lbl}`,
+        valText: '= 1',
+        badge,
+        spotTag: 'Schlüsselmoment · Exponent 0',
+        spotEq: `<span class="c-base">${lbl}</span><sup class="c-exp">0</sup> = ${lbl} ÷ ${lbl} = <span class="c-ok">1</span>`,
+        spotNote: `Genau darum ist ${lbl}⁰ = 1! Von ${lbl}¹ = ${lbl} gehst du eine Stufe runter und teilst durch ${lbl}. Jede Zahl durch sich selbst ergibt 1.`,
+        spotStep: `Noch eine Stufe tiefer (${lbl}⁻¹): 1 ÷ ${lbl} = 1/${lbl} — willkommen bei den negativen Exponenten!`
+      };
+    }
+
+    // Negative exponent
+    const posN = Math.abs(n);
+    const denVal = exactPosPowerStr(baseKey, posN);
+    let extraDec = '';
+    if (baseKey === '10') {
+      extraDec = ' = ' + formatDecBigInt(1n, posN);
+    } else if (baseKey === '0.3') {
+      const num10 = powInt(10, posN).toString();
+      const den3 = powInt(3, posN).toString();
+      extraDec = ` (= ${num10}/${den3})`;
+    } else if (baseKey === '2' && posN <= 3) {
+      const decMap = { 1: '0,5', 2: '0,25', 3: '0,125' };
+      extraDec = ` (= ${decMap[posN]})`;
+    } else if (baseKey === '5' && posN <= 2) {
+      const decMap = { 1: '0,2', 2: '0,04' };
+      extraDec = ` (= ${decMap[posN]})`;
+    }
+
+    const prevStr = posN === 1 ? '1' : `1/${exactPosPowerStr(baseKey, posN - 1)}`;
+    const prodDen = posN === 1 ? lbl : Array(posN).fill(lbl).join('·');
+    const badgeSentence = badge ? ` Das ist genau Aufgabe ${badge.replace(/^Heft\s+/, '')} aus deinem Heft!` : '';
+
+    return {
+      kind: 'neg',
+      invalid: false,
+      midHTML: `${fracHTML('1', `${lbl}<sup>${posN}</sup>`)}` + (badge ? ` <span class="rung-badge">${badge}</span>` : ''),
+      valText: `= 1/${denVal}`,
+      badge,
+      spotTag: badge ? `Negativer Exponent · ${badge}` : 'Negativer Exponent',
+      spotEq: `<span class="c-base">${lbl}</span><sup class="c-exp">${expText(n)}</sup> = ${fracHTML('1', `<span class="c-base">${lbl}</span><sup class="c-exp">${posN}</sup>`)} = ${fracHTML('1', denVal, 'c-ok')}` + (extraDec ? ` <span class="small">${extraDec}</span>` : ''),
+      spotNote: `Wieder einmal durch ${lbl} geteilt (${prevStr} ÷ ${lbl}): Der Nenner wird ${posN === 1 ? lbl : prodDen} = ${denVal}. Das Minus im Exponenten macht also keinen negativen Wert, sondern einen Bruch!${badgeSentence}`,
+      spotStep: n > -5
+        ? `Eine Stufe tiefer (${lbl}${SUP[String(n - 1)]}): Noch einmal durch ${lbl} teilen → 1/${exactPosPowerStr(baseKey, posN + 1)}.`
+        : 'Du bist ganz unten auf der Leiter angekommen. Probier oben gern eine andere Basis aus!'
+    };
+  }
+
+  function renderLadder() {
+    const b = BASES[ladderBase];
+    const list = el('ladder-list');
+    const html = EXPS.map(n => {
+      const d = rungData(ladderBase, n);
+      const cls = ['rung', d.invalid ? 'is-invalid' : (d.kind === 'pos' ? 'is-pos-exp' : d.kind === 'zero' ? 'is-zero-exp' : 'is-neg-exp')].join(' ');
+      const cur = n === ladderExp ? ' aria-current="step"' : '';
+      const opLabel = n === 4
+        ? 'Start'
+        : (ladderBase === '0' ? (n > 0 ? '−1 Faktor' : '÷ 0 ✗') : `÷ ${b.label}`);
+      const midContent = d.midHTML || d.mid;
+      return `<button type="button" class="${cls}" data-exp="${n}"${cur}>
+        <span class="rung-pow math"><span class="c-base">${b.label}</span><sup class="c-exp">${expText(n)}</sup></span>
+        <span class="rung-op">${opLabel}</span>
+        <span class="rung-mid">${midContent}</span>
+        <span class="rung-val math">${d.valText}</span>
+      </button>`;
+    }).join('');
+    list.innerHTML = html;
+
+    // Bind click on each rung
+    for (const btn of list.querySelectorAll('.rung')) {
+      btn.addEventListener('click', () => {
+        ladderExp = Number(btn.dataset.exp);
+        renderLadder();
+      });
+    }
+
+    // Spotlight
+    const curData = rungData(ladderBase, ladderExp);
+    const spot = el('ladder-spotlight');
+    spot.classList.toggle('is-warn', Boolean(curData.invalid));
+    el('spot-tag').textContent = curData.spotTag;
+    el('spot-eq').innerHTML = curData.spotEq;
+    el('spot-note').textContent = curData.spotNote;
+    el('spot-step').textContent = curData.spotStep;
+
+    // Button states
+    el('ladder-up').disabled = ladderExp >= 4;
+    el('ladder-down').disabled = ladderExp <= -5;
+    for (const btn of el('ladder-base-btns').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.base === ladderBase));
+    }
+  }
+
+  for (const btn of el('ladder-base-btns').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      ladderBase = btn.dataset.base;
+      if (ladderBase === '0' && ladderExp > 0) ladderExp = 0;
+      renderLadder();
+    });
+  }
+  el('ladder-up').addEventListener('click', () => {
+    if (ladderExp < 4) { ladderExp++; renderLadder(); }
+  });
+  el('ladder-down').addEventListener('click', () => {
+    if (ladderExp > -5) { ladderExp--; renderLadder(); }
+  });
+  renderLadder();
+
+  // =========================================================================
+  // 3. HEFTAUFGABEN 1a - 1f INTERACTIVE STEPPER
+  // =========================================================================
+  const HEFT_TASKS = {
+    '1a': {
+      title: 'Aufgabe 1a Schritt für Schritt',
+      base: '2', posExp: 4, prod: '2 · 2 · 2 · 2', res: '16', extra: 'Fertig!',
+      notes: [
+        'Wir starten mit 2⁻⁴. Im Exponenten steht ein Minus — also holen wir die Potenz zuerst in den Nenner.',
+        'Regel a⁻ⁿ = 1/aⁿ angewendet: Aus 2⁻⁴ wird 1/2⁴. Jetzt ist der Exponent im Nenner positiv!',
+        'Im Nenner schreiben wir 2⁴ als Produkt: 2 · 2 · 2 · 2 (4 Faktoren).',
+        'Im Kopf rechnen: 2 · 2 = 4, 4 · 2 = 8, 8 · 2 = 16. Ergebnis: 1/16!'
+      ]
+    },
+    '1b': {
+      title: 'Aufgabe 1b Schritt für Schritt',
+      base: '5', posExp: 3, prod: '5 · 5 · 5', res: '125', extra: 'Fertig!',
+      notes: [
+        'Wir starten mit 5⁻³. Basis ist 5, der Exponent ist −3.',
+        'Regel anwenden: Das Minus schiebt die Potenz in den Nenner → 1/5³.',
+        'Im Nenner ausschreiben: 5³ bedeutet 5 · 5 · 5 (3 Faktoren).',
+        'Im Kopf rechnen: 5 · 5 = 25, und 25 · 5 = 125. Ergebnis: 1/125!'
+      ]
+    },
+    '1c': {
+      title: 'Aufgabe 1c Schritt für Schritt',
+      base: '2', posExp: 5, prod: '2 · 2 · 2 · 2 · 2', res: '32', extra: 'Fertig!',
+      notes: [
+        'Wir starten mit 2⁻⁵ — ganz ähnlich wie 1a, nur mit einem Faktor 2 mehr!',
+        'Regel anwenden: Aus 2⁻⁵ wird der Bruch 1/2⁵.',
+        'Im Nenner ausschreiben: 2 · 2 · 2 · 2 · 2 (5 Faktoren).',
+        'Clever rechnen: 2⁴ = 16 kennst du schon aus 1a, also einfach 16 · 2 = 32. Ergebnis: 1/32!'
+      ]
+    },
+    '1d': {
+      title: 'Aufgabe 1d Schritt für Schritt',
+      base: '3', posExp: 4, prod: '3 · 3 · 3 · 3', res: '81', extra: 'Fertig!',
+      notes: [
+        'Wir starten mit 3⁻⁴. Basis ist 3, der Exponent ist −4.',
+        'Regel anwenden: Aus 3⁻⁴ wird 1/3⁴.',
+        'Im Nenner ausschreiben: 3 · 3 · 3 · 3 (4 Faktoren).',
+        'Kopfrechentrick: Mach zwei Paare! (3 · 3) · (3 · 3) = 9 · 9 = 81. Ergebnis: 1/81!'
+      ]
+    },
+    '1e': {
+      title: 'Aufgabe 1e Schritt für Schritt',
+      base: '10', posExp: 2, prod: '10 · 10', res: '100', extra: 'auch = 0,01',
+      notes: [
+        'Wir starten mit 10⁻². Zehnerpotenzen sind besonders dankbar im Kopf!',
+        'Regel anwenden: Aus 10⁻² wird 1/10².',
+        'Im Nenner ausschreiben: 10² ist 10 · 10.',
+        '10 · 10 = 100 → Ergebnis: 1/100 (als Dezimalzahl genau 0,01)!'
+      ]
+    },
+    '1f': {
+      title: 'Aufgabe 1f Schritt für Schritt',
+      base: '0,3', posExp: 2, prod: '0,3 · 0,3', res: '0,09', extra: 'auch = 100/9',
+      notes: [
+        'Wir starten mit 0,3⁻². Auch bei Kommazahlen gilt genau dieselbe Regel!',
+        'Regel anwenden: Aus 0,3⁻² wird 1/0,3².',
+        'Im Nenner ausschreiben: 0,3 · 0,3. Achte gleich auf die Nachkommastellen!',
+        '3 · 3 = 9 und 2 Nachkommastellen → 0,09! Ergebnis: 1/0,09 wie im Heft (mit 100 erweitert = 100/9).'
+      ]
+    }
+  };
+
+  let curHeft = '1a';
+  let curStep = 0;
+
+  function renderHeftStepper() {
+    const t = HEFT_TASKS[curHeft];
+    el('stepper-heading').textContent = t.title;
+    el('stepper-progress').textContent = `Schritt ${curStep + 1} von 4`;
+    el('chain-0').innerHTML = `<span class="c-base">${t.base}</span><sup class="c-exp">−${t.posExp}</sup>`;
+    el('chain-1').innerHTML = fracHTML('1', `<span class="c-base">${t.base}</span><sup class="c-exp">${t.posExp}</sup>`);
+    el('chain-2').innerHTML = fracHTML('1', t.prod);
+    el('chain-3').innerHTML = fracHTML('1', t.res, 'c-ok');
+    el('chain-3-sub').textContent = t.extra;
+    el('stepper-note').textContent = t.notes[curStep];
+
+    for (const card of el('stepper-chain').querySelectorAll('.chain-card')) {
+      const idx = Number(card.dataset.step);
+      card.classList.toggle('is-hidden-step', idx > curStep);
+      card.classList.toggle('is-current', idx === curStep);
+    }
+    el('step-prev').disabled = curStep === 0;
+    el('step-next').disabled = curStep === 3;
+    el('step-next').textContent = curStep === 3 ? 'Fertig ✓' : 'Nächster Schritt →';
+
+    for (const btn of el('heft-tabs').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.heft === curHeft));
+    }
+  }
+
+  for (const btn of el('heft-tabs').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      curHeft = btn.dataset.heft;
+      curStep = 0;
+      renderHeftStepper();
+    });
+  }
+  el('step-prev').addEventListener('click', () => {
+    if (curStep > 0) { curStep--; renderHeftStepper(); }
+  });
+  el('step-next').addEventListener('click', () => {
+    if (curStep < 3) { curStep++; renderHeftStepper(); }
+  });
+  el('step-all').addEventListener('click', () => {
+    curStep = 3;
+    renderHeftStepper();
+  });
+  renderHeftStepper();
+
+  // =========================================================================
+  // 4. PRACTICE EXERCISES WITH EXACT RATIONAL PARSER & SPECIFIC FEEDBACK
+  // =========================================================================
+  function gcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a || 1n;
+  }
+
+  function parseDecimalToFrac(str) {
+    const clean = str.replace(/\s+/g, '');
+    if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(clean)) return null;
+    const neg = clean.startsWith('-');
+    const body = clean.replace(/^[+-]/, '');
+    const parts = body.split('.');
+    const intPart = parts[0] || '0';
+    const fracPart = parts[1] || '';
+    const digits = BigInt(intPart + fracPart);
+    const den = powInt(10, fracPart.length);
+    return [neg ? -digits : digits, den];
+  }
+
+  function parseExactRational(raw) {
+    const norm = raw.trim()
+      .replace(/[−–]/g, '-')
+      .replace(/,/g, '.')
+      .replace(/:/g, '/');
+    if (!norm) return { empty: true };
+    if (norm.includes('/')) {
+      const parts = norm.split('/');
+      if (parts.length !== 2) return null;
+      const left = parseDecimalToFrac(parts[0]);
+      const right = parseDecimalToFrac(parts[1]);
+      if (!left || !right) return null;
+      if (right[0] === 0n) return { zeroDiv: true };
+      let n = left[0] * right[1];
+      let d = left[1] * right[0];
+      if (d < 0n) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+    const single = parseDecimalToFrac(norm);
+    if (!single) return null;
+    const g = gcd(single[0], single[1]);
+    return { n: single[0] / g, d: single[1] / g };
+  }
+
+  function eqFrac(parsed, n, d) {
+    return parsed && !parsed.empty && !parsed.zeroDiv && parsed.n === BigInt(n) && parsed.d === BigInt(d);
+  }
+
+  const EXERCISES = {
+    u1: {
+      n: 1, d: 8,
+      okMsg: 'Richtig! 2⁻³ = 1/2³ = 1/(2 · 2 · 2) = 1/8.',
+      traps: [
+        { check: p => eqFrac(p, -8, 1), msg: 'Fast — typische Falle! Das Minus im Exponenten macht die Zahl nicht negativ, sondern schiebt 2³ in den Nenner: 1/2³.' },
+        { check: p => eqFrac(p, -6, 1) || eqFrac(p, 6, 1), msg: 'Achtung: Nicht 2 · 3 rechnen! 2³ bedeutet 2 · 2 · 2 = 8 — und wegen des Minus steht die 8 im Nenner.' },
+        { check: p => eqFrac(p, 1, 6), msg: 'Der Bruch ist genau richtig gedacht! Nur der Nenner: 2³ ist 2 · 2 · 2, nicht 2 · 3.' },
+        { check: p => eqFrac(p, 8, 1), msg: '2³ = 8 stimmt! Vergiss nur das Minus im Exponenten nicht: Es wird ein Bruch 1/...' }
+      ],
+      fallback: 'Noch nicht ganz. Schreib zuerst 1/2³ auf und rechne dann 2 · 2 · 2 im Nenner aus.'
+    },
+    u2: {
+      n: 1, d: 1,
+      okMsg: 'Genau richtig! 7⁰ = 1 (jede Zahl außer 0 hoch 0 ergibt immer 1).',
+      traps: [
+        { check: p => eqFrac(p, 0, 1), msg: 'Sehr häufige Falle! Denk an die Potenz-Leiter: Von 7¹ = 7 teilst du einmal durch 7 → 7 ÷ 7 = ?' },
+        { check: p => eqFrac(p, 7, 1), msg: '7¹ wäre 7. Bei 7⁰ gehst du eine Stufe tiefer und teilst 7 durch 7!' }
+      ],
+      fallback: 'Schau noch mal auf Regel 2: Für jede Basis a ≠ 0 gilt a⁰ = 1.'
+    },
+    u3: {
+      n: 1, d: 9,
+      okMsg: 'Super! 3⁻² = 1/3² = 1/(3 · 3) = 1/9.',
+      traps: [
+        { check: p => eqFrac(p, -9, 1), msg: 'Das Minus im Exponenten macht kein Minus vor die Zahl — schreib es als Bruch 1/3².' },
+        { check: p => eqFrac(p, 1, 6) || eqFrac(p, -6, 1) || eqFrac(p, 6, 1), msg: 'Vorsicht: 3² ist 3 · 3 (= 9), nicht 3 · 2 (= 6)!' },
+        { check: p => eqFrac(p, 9, 1), msg: '3² = 9 stimmt schon! Wegen des Minus im Exponenten kommt die 9 unter den Bruchstrich.' }
+      ],
+      fallback: 'Probier es in zwei Schritten: Erst 1/3², dann 3 · 3 ausrechnen.'
+    },
+    u4: {
+      n: 1, d: 100,
+      okMsg: 'Perfekt! 10⁻² = 1/10² = 1/100 (das ist dasselbe wie 0,01).',
+      traps: [
+        { check: p => eqFrac(p, -100, 1) || eqFrac(p, 100, 1), msg: '10² = 100 stimmt! Jetzt noch wegen des Minus als Bruch 1/100 (oder 0,01) schreiben.' },
+        { check: p => eqFrac(p, 1, 20) || eqFrac(p, -20, 1) || eqFrac(p, 20, 1), msg: 'Nicht 10 · 2, sondern 10 · 10 = 100!' },
+        { check: p => eqFrac(p, 1, 10), msg: '1/10 wäre 10⁻¹. Bei 10⁻² steht im Nenner 10 · 10.' }
+      ],
+      fallback: 'Tipp: 10⁻² = 1/10² = 1/(10 · 10). Als Bruch 1/100 oder als Kommazahl 0,01.'
+    },
+    u5: {
+      n: 1, d: 16,
+      okMsg: 'Stark! 4⁻² = 1/4² = 1/(4 · 4) = 1/16.',
+      traps: [
+        { check: p => eqFrac(p, 1, 8) || eqFrac(p, -8, 1) || eqFrac(p, 8, 1), msg: 'Vorsicht: 4² ist 4 · 4 (= 16), nicht 4 · 2 (= 8).' },
+        { check: p => eqFrac(p, -16, 1) || eqFrac(p, 16, 1), msg: '4² = 16 passt! Wegen des Minus im Exponenten gehört die 16 in den Nenner.' }
+      ],
+      fallback: 'Erst 1/4² schreiben, dann 4 · 4 im Nenner ausrechnen.'
+    },
+    u6: {
+      n: 100, d: 9,
+      okMsg: 'Klasse! 0,3⁻² = 1/0,3² = 1/0,09 (und erweitert ist das 100/9).',
+      traps: [
+        { check: p => eqFrac(p, 10, 9), msg: 'Ganz knapp! 0,3 · 0,3 hat zwei Nachkommastellen: 0,09 — nicht 0,9.' },
+        { check: p => eqFrac(p, 9, 100) || eqFrac(p, -9, 100), msg: '0,3² = 0,09 stimmt genau! Jetzt noch als Bruch 1/0,09 schreiben.' },
+        { check: p => eqFrac(p, 1, 9), msg: 'Fast! Bei 3⁻² wäre es 1/9 — hier ist die Basis 0,3, also 0,3 · 0,3 = 0,09 im Nenner.' }
+      ],
+      fallback: 'Rechne im Nenner 0,3 · 0,3 = 0,09 und schreib es als Bruch: 1/0,09 (oder 100/9).'
+    },
+    u7: {
+      n: 1, d: 5,
+      okMsg: 'Genau! 5⁻¹ = 1/5¹ = 1/5 (oder 0,2). Hoch −1 ergibt immer den Kehrwert.',
+      traps: [
+        { check: p => eqFrac(p, -5, 1), msg: 'Nicht −5! Das Minus im Exponenten macht den Kehrwert: 1/5¹.' },
+        { check: p => eqFrac(p, 5, 1), msg: '5¹ wäre 5. Mit dem Minus wird daraus der Bruch 1/5.' }
+      ],
+      fallback: 'Regel anwenden: 5⁻¹ = 1/5¹ = 1/5.'
+    }
+  };
+
+  const solvedSet = new Set();
+
+  function updateScore() {
+    el('score-read').textContent = `${solvedSet.size} von 8 gelöst`;
+  }
+
+  function markSolved(key) {
+    solvedSet.add(key);
+    const card = document.querySelector(`[data-ex="${key}"]`);
+    if (card) card.classList.add('is-solved');
+    const st = el('st-' + key);
+    if (st) st.textContent = '✓ Gelöst';
+    updateScore();
+  }
+
+  for (const form of document.querySelectorAll('form[data-check]')) {
+    const key = form.dataset.check;
+    const fb = el('fb-' + key);
+    const input = form.querySelector('input');
+
+    input.addEventListener('input', () => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const spec = EXERCISES[key];
+      const parsed = parseExactRational(input.value);
+
+      if (!parsed || parsed.empty) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Trag erst eine Zahl oder einen Bruch ein (z. B. 1/4 oder 0,5).';
+        return;
+      }
+      if (parsed.zeroDiv) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Durch 0 darf man nicht teilen — prüfe deinen Nenner noch einmal.';
+        return;
+      }
+      if (eqFrac(parsed, spec.n, spec.d)) {
+        fb.className = 'feedback ok';
+        fb.textContent = spec.okMsg;
+        markSolved(key);
+        return;
+      }
+      for (const trap of spec.traps) {
+        if (trap.check(parsed)) {
+          fb.className = 'feedback hint';
+          fb.textContent = trap.msg;
+          return;
+        }
+      }
+      fb.className = 'feedback hint';
+      fb.textContent = spec.fallback;
+    });
+  }
+
+  // Ü8 multiple choice
+  const u8Buttons = [...el('u8-choices').querySelectorAll('button')];
+  const fb8 = el('fb-u8');
+  for (const btn of u8Buttons) {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.choice;
+      const ok = choice === 'invalid';
+      for (const other of u8Buttons) {
+        other.setAttribute('aria-pressed', String(other === btn));
+        other.removeAttribute('data-state');
+      }
+      btn.setAttribute('data-state', ok ? 'ok' : 'bad');
+      if (ok) {
+        fb8.className = 'feedback ok';
+        fb8.textContent = 'Volltreffer! 0⁻² wäre 1/0² = 1/0 — und durch 0 darf man nie teilen. Deshalb gilt immer a ≠ 0.';
+        markSolved('u8');
+      } else if (choice === '0') {
+        fb8.className = 'feedback hint';
+        fb8.textContent = 'Bei 0² käme 0 heraus, aber hier steht ein Minus im Exponenten: 1/0². Darf man durch 0 teilen?';
+      } else {
+        fb8.className = 'feedback hint';
+        fb8.textContent = 'Setz a = 0 mal in 1/a² ein: Dann stünde eine 0 im Nenner. Ist das erlaubt?';
+      }
+    });
+  }
+
+  // Print button
+  el('print-btn').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+  <defs>
+    <pattern id="karo" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#d8d0e3" stroke-width="2" opacity=".7"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcfbfd"/>
+      <stop offset="1" stop-color="#edeaf2"/>
+    </linearGradient>
+    <marker id="arr-violet" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M2 2L10 6L2 10Z" fill="#6244ba"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8.5" markerHeight="8.5" orient="auto">
+      <path d="M2 2L10 6L2 10Z" fill="#2459c4"/>
+    </marker>
+    <marker id="arr-step-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M2 2L10 6L2 10Z" fill="#5b7fd1"/>
+    </marker>
+    <marker id="arr-step-green" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M2 2L10 6L2 10Z" fill="#176948"/>
+    </marker>
+    <marker id="arr-step-violet" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M2 2L10 6L2 10Z" fill="#7c5ec9"/>
+    </marker>
+  </defs>
+
+  <!-- Karopapier-Hintergrund -->
+  <rect width="1536" height="1024" fill="url(#paper)"/>
+  <rect width="1536" height="1024" fill="url(#karo)"/>
+  <line x1="48" y1="0" x2="48" y2="1024" stroke="#d5b8cb" stroke-width="2.5" opacity=".55"/>
+
+  <!-- Linke Karte oben: Basis & Exponent (a^4) -->
+  <g>
+    <rect x="92" y="142" width="624" height="544" rx="28" fill="#75678d" opacity=".11"/>
+    <rect x="84" y="132" width="624" height="544" rx="28" fill="#ffffff" stroke="#cfc6de" stroke-width="3"/>
+
+    <!-- Hervorhebung Basis a -->
+    <rect x="216" y="290" width="150" height="168" rx="26" fill="#eaf1fd" stroke="#2459c4" stroke-opacity=".3" stroke-width="3"/>
+    <text x="291" y="422" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="188" fill="#2459c4">a</text>
+
+    <!-- Hervorhebung Exponent 4 -->
+    <rect x="380" y="222" width="102" height="114" rx="22" fill="#f1ecfb" stroke="#6244ba" stroke-opacity=".35" stroke-width="3"/>
+    <text x="431" y="313" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="94" fill="#6244ba">4</text>
+
+    <!-- Beschriftung Exponent -->
+    <text x="586" y="206" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#6244ba">Exponent</text>
+    <path d="M564 224Q546 274 494 278" fill="none" stroke="#6244ba" stroke-width="4.5" stroke-linecap="round" marker-end="url(#arr-violet)"/>
+
+    <!-- Beschriftung Basis -->
+    <text x="172" y="514" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#2459c4">Basis</text>
+    <path d="M226 504Q286 504 291 468" fill="none" stroke="#2459c4" stroke-width="4.5" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+
+    <!-- Trennlinie & Produkt -->
+    <line x1="128" y1="552" x2="664" y2="552" stroke="#dcd4e8" stroke-width="3" stroke-dasharray="10 10"/>
+    <text x="396" y="608" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="#2459c4"><tspan font-style="italic" font-weight="700">a</tspan><tspan fill="#75678d"> · </tspan><tspan font-style="italic" font-weight="700">a</tspan><tspan fill="#75678d"> · </tspan><tspan font-style="italic" font-weight="700">a</tspan><tspan fill="#75678d"> · </tspan><tspan font-style="italic" font-weight="700">a</tspan></text>
+    <text x="396" y="652" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="32" font-weight="600" fill="#6244ba">4 gleiche Faktoren</text>
+  </g>
+
+  <!-- Linke Karten unten: die zwei Regeln -->
+  <g>
+    <!-- Regel a^0 = 1 -->
+    <rect x="90" y="712" width="298" height="188" rx="24" fill="#176948" opacity=".09"/>
+    <rect x="84" y="704" width="298" height="188" rx="24" fill="#eef7f2" stroke="#176948" stroke-opacity=".45" stroke-width="3"/>
+    <text x="196" y="796" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="66" fill="#2459c4">a</text>
+    <text x="201" y="762" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="38" fill="#176948">0</text>
+    <text x="238" y="796" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="54" fill="#176948">= 1</text>
+    <text x="233" y="864" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="600" fill="#32634f">für <tspan font-family="Georgia,serif" font-style="italic" font-weight="700">a</tspan> ≠ 0</text>
+
+    <!-- Regel a^-n = 1 / a^n -->
+    <rect x="416" y="712" width="298" height="188" rx="24" fill="#6244ba" opacity=".09"/>
+    <rect x="410" y="704" width="298" height="188" rx="24" fill="#f5f1fc" stroke="#6244ba" stroke-opacity=".45" stroke-width="3"/>
+    <text x="482" y="796" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="64" fill="#2459c4">a</text>
+    <text x="486" y="758" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="34" fill="#6244ba">−<tspan font-family="Georgia,serif" font-style="italic" font-size="37">n</tspan></text>
+    <text x="558" y="792" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="48" fill="#6244ba">=</text>
+    <text x="626" y="758" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="38" fill="#373046">1</text>
+    <line x1="590" y1="772" x2="662" y2="772" stroke="#6244ba" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="623" y="819" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="44" fill="#2459c4">a</text>
+    <text x="627" y="798" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="28" fill="#6244ba">n</text>
+    <text x="559" y="864" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="600" fill="#59438f">für <tspan font-family="Georgia,serif" font-style="italic" font-weight="700">a</tspan> ≠ 0</text>
+  </g>
+
+  <!-- Rechte Karte: Potenz-Leiter (2^3 bis 2^-3) -->
+  <g>
+    <rect x="748" y="142" width="712" height="760" rx="28" fill="#75678d" opacity=".11"/>
+    <rect x="740" y="132" width="712" height="760" rx="28" fill="#ffffff" stroke="#cfc6de" stroke-width="3"/>
+
+    <!-- Kopfzeile -->
+    <text x="780" y="198" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="38" font-weight="700" fill="#2d263b">Potenz-Leiter</text>
+    <rect x="1238" y="160" width="178" height="52" rx="26" fill="#eaf1fd" stroke="#2459c4" stroke-opacity=".28" stroke-width="2.5"/>
+    <text x="1327" y="197" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700" fill="#2459c4">Basis 2</text>
+
+    <!-- Stufe 2^3 = 8 -->
+    <rect x="776" y="238" width="480" height="76" rx="16" fill="#f5f8fe" stroke="#d6e2f8" stroke-width="2.5"/>
+    <text x="822" y="292" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="272" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">3</text>
+    <text x="916" y="290" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1024" y="288" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="500" fill="#655b78">2 · 2 · 2</text>
+    <text x="1116" y="290" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1226" y="292" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="42" fill="#2459c4">8</text>
+
+    <!-- Stufe 2^2 = 4 -->
+    <rect x="776" y="328" width="480" height="76" rx="16" fill="#f5f8fe" stroke="#d6e2f8" stroke-width="2.5"/>
+    <text x="822" y="382" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="362" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">2</text>
+    <text x="916" y="380" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1024" y="378" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="500" fill="#655b78">2 · 2</text>
+    <text x="1116" y="380" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1226" y="382" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="42" fill="#2459c4">4</text>
+
+    <!-- Stufe 2^1 = 2 -->
+    <rect x="776" y="418" width="480" height="76" rx="16" fill="#f5f8fe" stroke="#d6e2f8" stroke-width="2.5"/>
+    <text x="822" y="472" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="452" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">1</text>
+    <text x="916" y="470" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <line x1="958" y1="458" x2="1156" y2="458" stroke="#c8d6f0" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+    <text x="1226" y="472" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="42" fill="#2459c4">2</text>
+
+    <!-- Stufe 2^0 = 1 (Null-Regel hervorgehoben) -->
+    <rect x="776" y="506" width="480" height="80" rx="16" fill="#e7f5ee" stroke="#176948" stroke-width="3.5"/>
+    <text x="822" y="563" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="543" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#176948">0</text>
+    <text x="916" y="560" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="36" fill="#176948">=</text>
+    <text x="1024" y="558" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="600" fill="#23664b">2 ÷ 2</text>
+    <text x="1116" y="560" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="36" fill="#176948">=</text>
+    <text x="1226" y="564" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="46" fill="#176948">1</text>
+
+    <!-- Stufe 2^-1 = 1/2 -->
+    <rect x="776" y="598" width="480" height="76" rx="16" fill="#f7f4fc" stroke="#dfd5f3" stroke-width="2.5"/>
+    <text x="822" y="652" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="632" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">−1</text>
+    <text x="916" y="650" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1024" y="649" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="500" fill="#655b78">1 / 2<tspan dy="-11" font-size="22" font-weight="700">1</tspan></text>
+    <text x="1116" y="650" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1226" y="652" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="40" fill="#6244ba">1/2</text>
+
+    <!-- Stufe 2^-2 = 1/4 -->
+    <rect x="776" y="688" width="480" height="76" rx="16" fill="#f7f4fc" stroke="#dfd5f3" stroke-width="2.5"/>
+    <text x="822" y="742" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="722" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">−2</text>
+    <text x="916" y="740" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1024" y="739" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="500" fill="#655b78">1 / 2<tspan dy="-11" font-size="22" font-weight="700">2</tspan></text>
+    <text x="1116" y="740" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1226" y="742" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="40" fill="#6244ba">1/4</text>
+
+    <!-- Stufe 2^-3 = 1/8 -->
+    <rect x="776" y="778" width="480" height="76" rx="16" fill="#f7f4fc" stroke="#dfd5f3" stroke-width="2.5"/>
+    <text x="822" y="832" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="44" fill="#2459c4">2</text>
+    <text x="842" y="812" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="28" fill="#6244ba">−3</text>
+    <text x="916" y="830" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1024" y="829" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="500" fill="#655b78">1 / 2<tspan dy="-11" font-size="22" font-weight="700">3</tspan></text>
+    <text x="1116" y="830" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="36" fill="#75678d">=</text>
+    <text x="1226" y="832" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-weight="700" font-size="40" fill="#6244ba">1/8</text>
+
+    <!-- ÷ 2 Schrittpfeile rechts -->
+    <g fill="none" stroke-width="3.5" stroke-linecap="round">
+      <path d="M1264 288C1306 288 1306 354 1266 354" stroke="#5b7fd1" marker-end="url(#arr-step-blue)"/>
+      <path d="M1264 378C1306 378 1306 444 1266 444" stroke="#5b7fd1" marker-end="url(#arr-step-blue)"/>
+      <path d="M1264 468C1306 468 1306 534 1266 534" stroke="#176948" marker-end="url(#arr-step-green)"/>
+      <path d="M1264 558C1306 558 1306 624 1266 624" stroke="#7c5ec9" marker-end="url(#arr-step-violet)"/>
+      <path d="M1264 648C1306 648 1306 714 1266 714" stroke="#7c5ec9" marker-end="url(#arr-step-violet)"/>
+      <path d="M1264 738C1306 738 1306 804 1266 804" stroke="#7c5ec9" marker-end="url(#arr-step-violet)"/>
+    </g>
+
+    <!-- ÷ 2 Etiketten -->
+    <g font-family="'Avenir Next','Segoe UI',system-ui,sans-serif" font-size="30" font-weight="700" text-anchor="middle">
+      <rect x="1318" y="297" width="98" height="48" rx="24" fill="#eef2fb"/>
+      <text x="1367" y="332" fill="#2459c4">÷ 2</text>
+
+      <rect x="1318" y="387" width="98" height="48" rx="24" fill="#eef2fb"/>
+      <text x="1367" y="422" fill="#2459c4">÷ 2</text>
+
+      <rect x="1318" y="477" width="98" height="48" rx="24" fill="#e7f5ee" stroke="#176948" stroke-opacity=".35" stroke-width="2"/>
+      <text x="1367" y="512" fill="#176948">÷ 2</text>
+
+      <rect x="1318" y="567" width="98" height="48" rx="24" fill="#f1ecfb"/>
+      <text x="1367" y="602" fill="#6244ba">÷ 2</text>
+
+      <rect x="1318" y="657" width="98" height="48" rx="24" fill="#f1ecfb"/>
+      <text x="1367" y="692" fill="#6244ba">÷ 2</text>
+
+      <rect x="1318" y="747" width="98" height="48" rx="24" fill="#f1ecfb"/>
+      <text x="1367" y="782" fill="#6244ba">÷ 2</text>
+    </g>
+  </g>
+</svg>
