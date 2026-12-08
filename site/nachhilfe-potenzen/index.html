@@ -65,8 +65,8 @@ svg{display:block;max-width:100%;height:auto}
 .home-link:hover{color:var(--brand)}
 .brand-mark{width:28px;height:28px;border-radius:7px;background:#235849;color:#f8f8f2;display:grid;place-items:center;font:italic 400 21px/1 Georgia,serif;flex-shrink:0}
 .home-link small{font-weight:600;color:var(--dim);font-size:.82rem}
-.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.topnav a{text-decoration:none;color:var(--dim);font-size:.84rem;font-weight:700;padding:6px 11px;border-radius:999px;background:transparent;border:1px solid transparent;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.topnav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{text-decoration:none;color:var(--dim);font-size:.82rem;font-weight:700;padding:6px 9px;border-radius:999px;background:transparent;border:1px solid transparent;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .topnav a:hover{background:var(--brand-bg);color:var(--brand);border-color:var(--brand-bd)}
 
 /* Hero */
@@ -243,9 +243,9 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 .practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ex-card{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
 .ex-card.is-solved{border-color:var(--ok-bd);background:#f7fcf9}
-.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.ex-num{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand)}
-.ex-state{font-size:.76rem;font-weight:800;color:var(--ok)}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ex-num{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);line-height:1.35}
+.ex-state{font-size:.76rem;font-weight:800;color:var(--ok);white-space:nowrap;flex-shrink:0}
 .ex-prompt{font-size:1.05rem;font-weight:700}
 .ex-big{display:inline-block;font-size:1.35rem;font-weight:800;margin-left:4px}
 .ex-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -262,7 +262,50 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 .feedback.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
 .feedback.hint{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
 
-/* Section 6 Spickzettel */
+/* Section 6 Hausaufgaben */
+.hw-ribbon{background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:16px;padding:16px 18px;margin-bottom:18px;transition:border-color .2s,background .2s}
+.hw-ribbon.is-cracked{background:var(--ok-bg);border-color:var(--ok-bd)}
+.hw-ribbon-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.hw-ribbon-top strong{color:var(--brand)}
+.hw-ribbon.is-cracked .hw-ribbon-top strong{color:var(--ok)}
+.hw-slots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.hw-slot{background:var(--paper);border:1.5px dashed var(--brand-bd);border-radius:11px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .2s,border-color .2s,color .2s}
+.hw-slot.is-unlocked{background:var(--ok-bg);border:2px solid var(--ok);color:var(--ok)}
+.hw-slot-char{font-size:1.35rem;font-weight:900;line-height:1.15;color:var(--dim);min-height:1.55rem}
+.hw-slot.is-unlocked .hw-slot-char{color:var(--ok)}
+.hw-slot-num{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--dim)}
+.hw-ribbon-status{margin-top:10px;font-size:.84rem;font-weight:700;color:var(--dim);min-height:1.25em}
+.hw-ribbon.is-cracked .hw-ribbon-status{color:var(--ok)}
+
+.hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.hw-grid .ex-card{padding:16px}
+.hw-grid .ex-state:not(:empty){background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:999px;padding:1px 8px;line-height:1.35}
+.hw-grid .ex-prompt{font-size:1rem}
+.hw-grid .ex-big{font-size:1.24rem}
+.hw-grid .ex-form input{flex:1 1 95px;padding:7px 10px;font-size:.95rem}
+.hw-grid .ex-form .btn{padding:8px 13px;font-size:.88rem}
+
+.lookup-panel{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.lookup-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.lookup-head h3{font-size:1.05rem}
+.lookup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+.lookup-tile{background:var(--paper);border:1px solid var(--rule);border-radius:11px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:border-color .2s,background .2s}
+.lookup-tile.is-used{border-color:var(--ok-bd);background:#f7fcf9}
+.lookup-val{font-size:.92rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.lookup-val small{display:block;font-size:.72rem;font-weight:600;color:var(--dim);margin-top:2px}
+.lookup-letter{width:30px;height:30px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-bd);color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:1rem;flex-shrink:0}
+.lookup-tile.is-used .lookup-letter{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+
+.word-check-box{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;transition:border-color .2s,background .2s}
+.word-check-box.is-cracked{background:#f7fcf9;border-color:var(--ok-bd)}
+.word-check-box h3{font-size:1.05rem;margin-bottom:6px}
+.hw-word-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.hw-word-form input{flex:1 1 200px;min-width:0;min-height:44px;padding:8px 14px;border:1.5px solid var(--rule-strong);border-radius:10px;background:var(--paper);font-weight:800;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+.hw-word-form input::placeholder{letter-spacing:0;text-transform:none;font-weight:600}
+.hw-word-form input:focus{border-color:var(--brand)}
+.word-check-box .feedback{margin-top:10px}
+
+/* Section 7 Spickzettel */
 .cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .cheat-card{background:var(--paper-soft);border:1px solid var(--rule);border-top:4px solid var(--brand);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .cheat-card.c1{border-top-color:var(--base)}
@@ -277,6 +320,9 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 .page-foot{padding:12px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--dim)}
 
 /* Responsive */
+@media(max-width:940px){
+  .hw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:880px){
   .hero{grid-template-columns:1fr;padding-top:26px}
   .anatomy-grid,.ladder-layout,.rules-grid{grid-template-columns:1fr}
@@ -290,7 +336,13 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
   .topnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:2px;scrollbar-width:none}
   .topnav::-webkit-scrollbar{display:none}
   .topnav a{background:var(--paper);border-color:var(--rule);font-size:.8rem;padding:5px 10px}
-  .picker-grid,.practice-grid,.heft-grid{grid-template-columns:1fr}
+  .picker-grid,.practice-grid,.heft-grid,.hw-grid{grid-template-columns:1fr}
+  .hw-ribbon{padding:14px 12px}
+  .hw-slots{gap:4px}
+  .hw-slot{padding:6px 2px;border-radius:8px}
+  .hw-slot-char{font-size:1.05rem;min-height:1.25rem}
+  .hw-slot-num{font-size:.64rem}
+  .lookup-panel,.word-check-box{padding:14px}
   .builder-stage{grid-template-columns:1fr;text-align:center;gap:12px}
   .builder-power{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--rule)}
   .builder-result{text-align:center;padding:12px 0 0;border-left:0;border-top:1px solid var(--rule)}
@@ -306,9 +358,12 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
-  .topbar,.hero-actions,.ladder-controls,.stepper-box,.practice-bar,.ex-form button,.cheat-footer button,.page-foot{display:none!important}
-  .block,.heft-card,.rule-card,.heft-item,.ex-card,.cheat-card{break-inside:avoid;box-shadow:none;background:#fff}
+  .topbar,.hero-actions,.ladder-controls,.stepper-box,.practice-bar,.ex-form button,.hw-word-form button,.cheat-footer button,.page-foot{display:none!important}
+  .block,.heft-card,.rule-card,.heft-item,.ex-card,.cheat-card,.hw-ribbon,.lookup-panel,.word-check-box{break-inside:avoid;box-shadow:none;background:#fff}
+  .hw-slot{border:1.5px solid #444;background:#fff}
+  .hw-word-form input{border:0;border-bottom:1.5px solid #444;border-radius:0;background:transparent}
   details>*{display:block}
+  #hausaufgaben details{display:none!important}
 }
 </style>
 </head>
@@ -327,6 +382,7 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
       <a href="#regeln">3. Regeln</a>
       <a href="#heftaufgaben">4. Heft 1a–1f</a>
       <a href="#uebungen">5. Übungen</a>
+      <a href="#hausaufgaben">6. Hausaufgaben</a>
       <a href="#spickzettel">Spickzettel</a>
     </nav>
   </div>
@@ -345,7 +401,8 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
       <ul class="hero-meta" aria-label="Eckdaten dieser Stunde">
         <li>ca. 45–60 Minuten</li>
         <li>Ohne Taschenrechner</li>
-        <li>Alle 6 Heftaufgaben 1a–1f</li>
+        <li>Heftaufgaben 1a–1f</li>
+        <li>Hausaufgaben mit Lösungswort</li>
       </ul>
     </div>
 
@@ -866,9 +923,241 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
     </div>
   </section>
 
-  <!-- SECTION 6: MERKSATZ-SPICKZETTEL -->
+  <!-- SECTION 6: HAUSAUFGABEN MIT LÖSUNGSWORT -->
+  <section class="block" id="hausaufgaben" aria-labelledby="h-hausaufgaben">
+    <p class="sec-label">Schritt 6 · Hausaufgaben</p>
+    <h2 id="h-hausaufgaben">Hausaufgaben: Knack das Lösungswort!</h2>
+    <p class="sec-intro">9 Aufgaben, minimal kniffliger als im Heft — aber alle noch komplett ohne Taschenrechner machbar. Zu jedem Ergebnis gehört ein Buchstabe aus der Tabelle unten. Von <strong>H1 bis H9</strong> ergeben sie zusammen ein 9-Buchstaben-Lösungswort!</p>
+
+    <div class="hw-ribbon" id="hw-ribbon" aria-label="Lösungswort-Leiste mit 9 Feldern">
+      <div class="hw-ribbon-top">
+        <span>Fortschritt: <strong id="hw-score-read">0 von 9 Aufgaben gelöst</strong></span>
+        <span class="small">Jede gelöste Aufgabe deckt automatisch ihren Buchstaben auf.</span>
+      </div>
+      <div class="hw-slots" id="hw-slots">
+        <div class="hw-slot" id="hw-slot-h1"><span class="hw-slot-char">_</span><span class="hw-slot-num">H1</span></div>
+        <div class="hw-slot" id="hw-slot-h2"><span class="hw-slot-char">_</span><span class="hw-slot-num">H2</span></div>
+        <div class="hw-slot" id="hw-slot-h3"><span class="hw-slot-char">_</span><span class="hw-slot-num">H3</span></div>
+        <div class="hw-slot" id="hw-slot-h4"><span class="hw-slot-char">_</span><span class="hw-slot-num">H4</span></div>
+        <div class="hw-slot" id="hw-slot-h5"><span class="hw-slot-char">_</span><span class="hw-slot-num">H5</span></div>
+        <div class="hw-slot" id="hw-slot-h6"><span class="hw-slot-char">_</span><span class="hw-slot-num">H6</span></div>
+        <div class="hw-slot" id="hw-slot-h7"><span class="hw-slot-char">_</span><span class="hw-slot-num">H7</span></div>
+        <div class="hw-slot" id="hw-slot-h8"><span class="hw-slot-char">_</span><span class="hw-slot-num">H8</span></div>
+        <div class="hw-slot" id="hw-slot-h9"><span class="hw-slot-char">_</span><span class="hw-slot-num">H9</span></div>
+      </div>
+      <p class="hw-ribbon-status" id="hw-ribbon-status" aria-live="polite">Noch 9 Buchstaben offen — starte einfach mit H1 oder rechne erst im Heft!</p>
+    </div>
+
+    <div class="hw-grid">
+      <!-- H1 -->
+      <article class="ex-card" data-hw="h1">
+        <div class="ex-head"><span class="ex-num">H1 · Größere Basis</span><span class="ex-state" id="st-h1"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">4</span><sup class="c-exp">−3</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h1">
+          <label class="sr-only" for="in-h1">Antwort für H1: 4 hoch minus 3</label>
+          <input id="in-h1" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h1" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">4<sup>−3</sup> = 1/4<sup>3</sup> = 1/(4 · 4 · 4). Rechne 4 · 4 = 16, dann 16 · 4 = 64.</p>
+            <p class="math c-ok">Ergebnis: 1/64</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H2 -->
+      <article class="ex-card" data-hw="h2">
+        <div class="ex-head"><span class="ex-num">H2 · Zehnerpotenz</span><span class="ex-state" id="st-h2"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">10</span><sup class="c-exp">−4</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h2">
+          <label class="sr-only" for="in-h2">Antwort für H2: 10 hoch minus 4</label>
+          <input id="in-h2" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch oder Dezimalzahl">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h2" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">10<sup>−4</sup> = 1/10<sup>4</sup> = 1/(10 · 10 · 10 · 10) — vier Nullen im Nenner.</p>
+            <p class="math c-ok">Ergebnis: 1/10000 (oder 0,0001)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H3 -->
+      <article class="ex-card" data-hw="h3">
+        <div class="ex-head"><span class="ex-num">H3 · Dezimalzahl</span><span class="ex-state" id="st-h3"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">0,4</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h3">
+          <label class="sr-only" for="in-h3">Antwort für H3: 0,4 hoch minus 2</label>
+          <input id="in-h3" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h3" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">Wie bei Heft 1f: 0,4<sup>−2</sup> = 1/0,4<sup>2</sup> = 1/(0,4 · 0,4). 4 · 4 = 16 mit 2 Nachkommastellen → 0,16.</p>
+            <p class="math c-ok">Ergebnis: 1/0,16 (auch 25/4 oder 6,25)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H4 -->
+      <article class="ex-card" data-hw="h4">
+        <div class="ex-head"><span class="ex-num">H4 · Rückwärts denken</span><span class="ex-state" id="st-h4"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">3</span><sup class="c-exp">?</sup> = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">27</span></span></span></p>
+        <form class="ex-form" data-hw-check="h4">
+          <label class="sr-only" for="in-h4">Gesuchter Exponent für H4: 3 hoch Fragezeichen gleich 1/27</label>
+          <input id="in-h4" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h4" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">27 = 3 · 3 · 3 = 3<sup>3</sup>. Weil die 27 im Nenner steht (1/3<sup>3</sup>), ist der Exponent negativ.</p>
+            <p class="math c-ok">Ergebnis: −3</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H5 -->
+      <article class="ex-card" data-hw="h5">
+        <div class="ex-head"><span class="ex-num">H5 · Zwei Regeln</span><span class="ex-state" id="st-h5"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">5</span><sup class="c-exp">0</sup> + <span class="c-base">2</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h5">
+          <label class="sr-only" for="in-h5">Antwort für H5: 5 hoch 0 plus 2 hoch minus 2</label>
+          <input id="in-h5" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch oder Dezimalzahl">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h5" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">Erst einzeln rechnen: 5<sup>0</sup> = 1 und 2<sup>−2</sup> = 1/4. Dann addieren: 1 + 1/4 = 4/4 + 1/4.</p>
+            <p class="math c-ok">Ergebnis: 5/4 (oder 1,25 bzw. 1 1/4)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H6 -->
+      <article class="ex-card" data-hw="h6">
+        <div class="ex-head"><span class="ex-num">H6 · Negative Basis (gerade)</span><span class="ex-state" id="st-h6"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">(−3)</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h6">
+          <label class="sr-only" for="in-h6">Antwort für H6: minus 3 in Klammern hoch minus 2</label>
+          <input id="in-h6" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 1/...">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h6" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">(−3)<sup>−2</sup> = 1/(−3)<sup>2</sup> = 1/((−3) · (−3)). Minus mal Minus ergibt Plus!</p>
+            <p class="math c-ok">Ergebnis: 1/9</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H7 -->
+      <article class="ex-card" data-hw="h7">
+        <div class="ex-head"><span class="ex-num">H7 · Negative Basis (ungerade)</span><span class="ex-state" id="st-h7"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">(−2)</span><sup class="c-exp">−3</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h7">
+          <label class="sr-only" for="in-h7">Antwort für H7: minus 2 in Klammern hoch minus 3</label>
+          <input id="in-h7" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch (Vorzeichen!)">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h7" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">(−2)<sup>−3</sup> = 1/(−2)<sup>3</sup> = 1/((−2) · (−2) · (−2)) = 1/(−8). Drei Minuszeichen bleiben negativ!</p>
+            <p class="math c-ok">Ergebnis: −1/8 (oder −0,125)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H8 -->
+      <article class="ex-card" data-hw="h8">
+        <div class="ex-head"><span class="ex-num">H8 · Potenzen addieren</span><span class="ex-state" id="st-h8"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">2</span><sup class="c-exp">−1</sup> + <span class="c-base">2</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h8">
+          <label class="sr-only" for="in-h8">Antwort für H8: 2 hoch minus 1 plus 2 hoch minus 2</label>
+          <input id="in-h8" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch oder Dezimalzahl">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h8" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">Einzeln umschreiben: 2<sup>−1</sup> = 1/2 und 2<sup>−2</sup> = 1/4. Dann erweitern: 2/4 + 1/4.</p>
+            <p class="math c-ok">Ergebnis: 3/4 (oder 0,75)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- H9 -->
+      <article class="ex-card" data-hw="h9">
+        <div class="ex-head"><span class="ex-num">H9 · Potenz vor Punkt</span><span class="ex-state" id="st-h9"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math">2 · <span class="c-base">3</span><sup class="c-exp">−2</sup> = ?</span></p>
+        <form class="ex-form" data-hw-check="h9">
+          <label class="sr-only" for="in-h9">Antwort für H9: 2 mal 3 hoch minus 2</label>
+          <input id="in-h9" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Bruch eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h9" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Rechenweg</summary>
+          <div class="sol-body">
+            <p class="sol-note">Potenz vor Punkt: Der Exponent −2 gehört nur zur 3! Erst 3<sup>−2</sup> = 1/9, dann 2 · 1/9.</p>
+            <p class="math c-ok">Ergebnis: 2/9</p>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <div class="lookup-panel" aria-labelledby="h-lookup">
+      <div class="lookup-head">
+        <h3 id="h-lookup">Zuordnungstabelle: Ergebnis → Buchstabe</h3>
+        <span class="small">Der Größe nach sortiert (Achtung: enthält auch 4 Stolperfallen-Werte!).</span>
+      </div>
+      <div class="lookup-grid">
+        <div class="lookup-tile"><span class="lookup-val">−12</span><span class="lookup-letter">K</span></div>
+        <div class="lookup-tile" data-lookup="h4"><span class="lookup-val">−3</span><span class="lookup-letter">R</span></div>
+        <div class="lookup-tile" data-lookup="h7"><span class="lookup-val">−1/8<small>−0,125</small></span><span class="lookup-letter">N</span></div>
+        <div class="lookup-tile"><span class="lookup-val">−1/9</span><span class="lookup-letter">M</span></div>
+        <div class="lookup-tile" data-lookup="h2"><span class="lookup-val">1/10000<small>0,0001</small></span><span class="lookup-letter">E</span></div>
+        <div class="lookup-tile" data-lookup="h1"><span class="lookup-val">1/64</span><span class="lookup-letter">N</span></div>
+        <div class="lookup-tile"><span class="lookup-val">1/36</span><span class="lookup-letter">A</span></div>
+        <div class="lookup-tile" data-lookup="h6"><span class="lookup-val">1/9</span><span class="lookup-letter">N</span></div>
+        <div class="lookup-tile" data-lookup="h9"><span class="lookup-val">2/9</span><span class="lookup-letter">R</span></div>
+        <div class="lookup-tile"><span class="lookup-val">1/4<small>0,25</small></span><span class="lookup-letter">S</span></div>
+        <div class="lookup-tile" data-lookup="h8"><span class="lookup-val">3/4<small>0,75</small></span><span class="lookup-letter">E</span></div>
+        <div class="lookup-tile" data-lookup="h5"><span class="lookup-val">5/4<small>1,25</small></span><span class="lookup-letter">U</span></div>
+        <div class="lookup-tile" data-lookup="h3"><span class="lookup-val">1/0,16<small>25/4 = 6,25</small></span><span class="lookup-letter">T</span></div>
+      </div>
+    </div>
+
+    <div class="word-check-box" id="word-check-box">
+      <h3>Lösungswort prüfen</h3>
+      <p class="small">Setz die 9 Buchstaben von <strong>H1 bis H9</strong> in der richtigen Reihenfolge zusammen und teste dein Wort:</p>
+      <form class="hw-word-form" id="hw-word-form">
+        <label class="sr-only" for="in-hw-word">Lösungswort aus den 9 Hausaufgaben eingeben</label>
+        <input id="in-hw-word" name="word" type="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="9 Buchstaben...">
+        <button type="submit" class="btn primary">Lösungswort prüfen</button>
+      </form>
+      <p class="feedback" id="fb-hw-word" role="status"></p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: MERKSATZ-SPICKZETTEL -->
   <section class="block" id="spickzettel" aria-labelledby="h-spickzettel">
-    <p class="sec-label">Schritt 6 · Zum Mitnehmen</p>
+    <p class="sec-label">Schritt 7 · Zum Mitnehmen</p>
     <h2 id="h-spickzettel">Dein Merksatz-Spickzettel</h2>
     <p class="sec-intro">Wenn du dir diese drei Karten merkst, kannst du jede Aufgabe aus Abschnitt 2.1 sicher lösen:</p>
 
@@ -1335,6 +1624,19 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
       .replace(/,/g, '.')
       .replace(/:/g, '/');
     if (!norm) return { empty: true };
+    const mixed = norm.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (mixed) {
+      const wholeRaw = mixed[1];
+      const neg = wholeRaw.startsWith('-');
+      const whole = BigInt(wholeRaw.replace(/^[+-]/, ''));
+      const num = BigInt(mixed[2]);
+      const den = BigInt(mixed[3]);
+      if (den === 0n) return { zeroDiv: true };
+      let n = whole * den + num;
+      if (neg) n = -n;
+      const g = gcd(n, den);
+      return { n: n / g, d: den / g };
+    }
     if (norm.includes('/')) {
       const parts = norm.split('/');
       if (parts.length !== 2) return null;
@@ -1512,6 +1814,224 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
       }
     });
   }
+
+  // =========================================================================
+  // 5. HAUSAUFGABEN (H1-H9) & LÖSUNGSWORT
+  // =========================================================================
+  const HW_ORDER = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9'];
+  const HW_EXERCISES = {
+    h1: {
+      pos: 1, letter: 'N', n: 1, d: 64,
+      okMsg: 'Richtig! 4⁻³ = 1/4³ = 1/(4 · 4 · 4) = 1/64 → Buchstabe N für Feld 1!',
+      traps: [
+        { check: p => eqFrac(p, -64, 1) || eqFrac(p, 64, 1), msg: '4³ = 64 stimmt schon! Wegen des Minus im Exponenten gehört die 64 in den Nenner (1/...), kein Minus vor die Zahl.' },
+        { check: p => eqFrac(p, -12, 1) || eqFrac(p, 12, 1) || eqFrac(p, 1, 12), msg: 'Nicht 4 · 3 rechnen! 4³ bedeutet 4 · 4 · 4 (erst 4 · 4 = 16, dann 16 · 4).' },
+        { check: p => eqFrac(p, 1, 16), msg: '1/16 wäre 4⁻². Hier steht −3 im Exponenten — noch einmal mit 4 multiplizieren!' }
+      ],
+      fallback: 'Schreib erst 1/4³ auf und rechne dann 4 · 4 · 4 im Nenner aus.'
+    },
+    h2: {
+      pos: 2, letter: 'E', n: 1, d: 10000,
+      okMsg: 'Perfekt! 10⁻⁴ = 1/10⁴ = 1/10000 (= 0,0001) → Buchstabe E für Feld 2!',
+      traps: [
+        { check: p => eqFrac(p, 1, 1000), msg: 'Fast — zähl die Nullen noch einmal! 10⁴ hat vier Nullen im Nenner.' },
+        { check: p => eqFrac(p, -10000, 1) || eqFrac(p, 10000, 1), msg: '10⁴ = 10000 stimmt! Wegen des Minus im Exponenten kommt es als Bruch 1/10000 (oder 0,0001).' },
+        { check: p => eqFrac(p, 1, 40) || eqFrac(p, -40, 1) || eqFrac(p, 40, 1), msg: 'Nicht 10 · 4, sondern 10 · 10 · 10 · 10!' }
+      ],
+      fallback: '10⁻⁴ = 1/10⁴. Wie viele Nullen hat 10 · 10 · 10 · 10?'
+    },
+    h3: {
+      pos: 3, letter: 'T', n: 25, d: 4,
+      okMsg: 'Klasse! 0,4⁻² = 1/0,4² = 1/0,16 (= 25/4 = 6,25) → Buchstabe T für Feld 3!',
+      traps: [
+        { check: p => eqFrac(p, 5, 8), msg: 'Ganz knapp! 0,4 · 0,4 hat zwei Nachkommastellen: 0,16 — nicht 1,6.' },
+        { check: p => eqFrac(p, 5, 4), msg: 'Nicht 0,4 · 2 (= 0,8), sondern 0,4 · 0,4 (= 0,16) im Nenner!' },
+        { check: p => eqFrac(p, 4, 25) || eqFrac(p, -4, 25), msg: '0,4² = 0,16 stimmt genau! Jetzt noch wegen des Minus als Bruch 1/0,16 schreiben.' }
+      ],
+      fallback: 'Wie bei Heft 1f: Erst 1/0,4², dann 0,4 · 0,4 = 0,16 im Nenner (also 1/0,16 oder 25/4).'
+    },
+    h4: {
+      pos: 4, letter: 'R', n: -3, d: 1,
+      okMsg: 'Genau! 3⁻³ = 1/3³ = 1/27 → der gesuchte Exponent ist −3 → Buchstabe R für Feld 4!',
+      traps: [
+        { check: p => eqFrac(p, 3, 1), msg: 'Fast! 3³ wäre 27 — weil die 27 im Nenner steht (1/27), fehlt beim Exponenten noch das Minus!' },
+        { check: p => eqFrac(p, -9, 1) || eqFrac(p, 9, 1), msg: 'Nicht 27 ÷ 3 rechnen, sondern zählen: Wie oft mal 3 ergibt 27? (3 · 3 · 3 = 27).' },
+        { check: p => eqFrac(p, -27, 1) || eqFrac(p, 27, 1), msg: 'Gesucht ist nur der kleine Exponent oben rechts, nicht der Nenner.' }
+      ],
+      fallback: 'Überlege zuerst: 3 hoch wie viel ist 27? Und welches Vorzeichen braucht der Exponent für 1/27?'
+    },
+    h5: {
+      pos: 5, letter: 'U', n: 5, d: 4,
+      okMsg: 'Stark! 5⁰ + 2⁻² = 1 + 1/4 = 5/4 (= 1,25) → Buchstabe U für Feld 5!',
+      traps: [
+        { check: p => eqFrac(p, 1, 4), msg: 'Achtung: 5⁰ ist nicht 0, sondern 1! Rechne 1 + 1/4.' },
+        { check: p => eqFrac(p, 21, 4), msg: 'Fast — 5⁰ ist 1 (nicht 5!). Rechne 1 + 1/4.' },
+        { check: p => eqFrac(p, -3, 1) || eqFrac(p, -4, 1), msg: 'Vorsicht: 2⁻² ist ein Bruch (1/4), nicht −4!' }
+      ],
+      fallback: 'Rechne beide Teile einzeln: 5⁰ = 1 und 2⁻² = 1/4. Was ergibt 1 + 1/4?'
+    },
+    h6: {
+      pos: 6, letter: 'N', n: 1, d: 9,
+      okMsg: 'Super! (−3)⁻² = 1/(−3)² = 1/((−3) · (−3)) = 1/9 → Buchstabe N für Feld 6!',
+      traps: [
+        { check: p => eqFrac(p, -1, 9), msg: 'Achtung beim Vorzeichen! (−3) · (−3) ist „Minus mal Minus = Plus“, also +9 im Nenner → +1/9.' },
+        { check: p => eqFrac(p, 9, 1) || eqFrac(p, -9, 1), msg: '(−3)² = 9 stimmt! Wegen des Minus im Exponenten kommt die 9 in den Nenner.' },
+        { check: p => eqFrac(p, 1, 6) || eqFrac(p, -1, 6), msg: 'Nicht 3 · 2 rechnen, sondern (−3) · (−3) = 9!' }
+      ],
+      fallback: 'Schreib erst 1/(−3)² auf. Was ergibt (−3) · (−3)?'
+    },
+    h7: {
+      pos: 7, letter: 'N', n: -1, d: 8,
+      okMsg: 'Top! (−2)⁻³ = 1/(−2)³ = 1/(−8) = −1/8 → Buchstabe N für Feld 7!',
+      traps: [
+        { check: p => eqFrac(p, 1, 8), msg: 'Ganz knapp! Schau genau aufs Vorzeichen: (−2) · (−2) = +4, und (+4) · (−2) = −8. Bei ungeradem Exponenten bleibt das Minus!' },
+        { check: p => eqFrac(p, -8, 1) || eqFrac(p, 8, 1), msg: '(−2)³ = −8 stimmt! Wegen des Minus im Exponenten gehört die −8 in den Nenner.' },
+        { check: p => eqFrac(p, -1, 6) || eqFrac(p, 1, 6), msg: 'Nicht 2 · 3, sondern (−2) · (−2) · (−2) = −8!' }
+      ],
+      fallback: 'Rechne im Nenner (−2) · (−2) · (−2) und achte auf das Vorzeichen!'
+    },
+    h8: {
+      pos: 8, letter: 'E', n: 3, d: 4,
+      okMsg: 'Wunderbar! 2⁻¹ + 2⁻² = 1/2 + 1/4 = 2/4 + 1/4 = 3/4 (= 0,75) → Buchstabe E für Feld 8!',
+      traps: [
+        { check: p => eqFrac(p, 1, 8), msg: 'Vorsicht: Bei einem Plus (+) darf man Exponenten nicht addieren! Rechne erst einzeln: 1/2 + 1/4.' },
+        { check: p => eqFrac(p, 1, 6) || eqFrac(p, 1, 3), msg: 'Beim Addieren von Brüchen erst auf denselben Nenner bringen: 1/2 = 2/4, dann 2/4 + 1/4.' },
+        { check: p => eqFrac(p, -6, 1) || eqFrac(p, 6, 1), msg: 'Negative Exponenten ergeben Brüche: 2⁻¹ = 1/2 und 2⁻² = 1/4.' }
+      ],
+      fallback: 'Schreib erst beide Potenzen als Brüche (1/2 und 1/4) und addiere sie dann.'
+    },
+    h9: {
+      pos: 9, letter: 'R', n: 2, d: 9,
+      okMsg: 'Volltreffer! Potenz vor Punkt: 2 · 3⁻² = 2 · 1/9 = 2/9 → Buchstabe R für Feld 9!',
+      traps: [
+        { check: p => eqFrac(p, 1, 36), msg: 'Klassische Falle — Potenz vor Punkt! Der Exponent −2 gehört nur zur 3, nicht zur 2. Erst 3⁻² = 1/9, dann mal 2!' },
+        { check: p => eqFrac(p, 1, 9), msg: '3⁻² = 1/9 stimmt schon! Vergiss nur das „2 ·“ vorne nicht.' },
+        { check: p => eqFrac(p, 1, 3), msg: '3² ist 3 · 3 = 9, nicht 3 · 2 = 6!' },
+        { check: p => eqFrac(p, -18, 1) || eqFrac(p, 18, 1), msg: '3⁻² ist 1/9, nicht 9 oder −9.' }
+      ],
+      fallback: 'Beachte „Potenz vor Punkt“: Berechne erst 3⁻² = 1/9 und multipliziere dann mit 2.'
+    }
+  };
+
+  const hwSolved = new Set();
+
+  function updateHwRibbon(justSolvedKey) {
+    const count = hwSolved.size;
+    el('hw-score-read').textContent = `${count} von 9 Aufgaben gelöst`;
+    const status = el('hw-ribbon-status');
+    if (count === 9) {
+      status.textContent = 'Alle 9 Buchstaben sind aufgedeckt! Trag das Lösungswort unten ein und prüfe es.';
+    } else if (justSolvedKey) {
+      const info = HW_EXERCISES[justSolvedKey];
+      status.textContent = `Aufgabe ${justSolvedKey.toUpperCase()} gelöst — Buchstabe ${info.letter} an Position ${info.pos} aufgedeckt (${9 - count} noch offen).`;
+    }
+  }
+
+  function markHwSolved(key) {
+    const info = HW_EXERCISES[key];
+    hwSolved.add(key);
+    const card = document.querySelector(`[data-hw="${key}"]`);
+    if (card) card.classList.add('is-solved');
+    const st = el('st-' + key);
+    if (st) {
+      st.textContent = `✓ ${info.letter}`;
+      st.setAttribute('aria-label', `Gelöst, Buchstabe ${info.letter}`);
+    }
+    const slot = el('hw-slot-' + key);
+    if (slot) {
+      slot.classList.add('is-unlocked');
+      const ch = slot.querySelector('.hw-slot-char');
+      if (ch) ch.textContent = info.letter;
+    }
+    const tile = document.querySelector(`[data-lookup="${key}"]`);
+    if (tile) tile.classList.add('is-used');
+    updateHwRibbon(key);
+  }
+
+  for (const form of document.querySelectorAll('form[data-hw-check]')) {
+    const key = form.dataset.hwCheck;
+    const fb = el('fb-' + key);
+    const input = form.querySelector('input');
+
+    input.addEventListener('input', () => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const spec = HW_EXERCISES[key];
+      const parsed = parseExactRational(input.value);
+
+      if (!parsed || parsed.empty) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Trag erst eine Zahl oder einen Bruch ein (z. B. 1/4 oder 0,5).';
+        return;
+      }
+      if (parsed.zeroDiv) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Durch 0 darf man nicht teilen — prüfe deinen Nenner noch einmal.';
+        return;
+      }
+      if (eqFrac(parsed, spec.n, spec.d)) {
+        fb.className = 'feedback ok';
+        fb.textContent = spec.okMsg;
+        markHwSolved(key);
+        return;
+      }
+      for (const trap of spec.traps) {
+        if (trap.check(parsed)) {
+          fb.className = 'feedback hint';
+          fb.textContent = trap.msg;
+          return;
+        }
+      }
+      fb.className = 'feedback hint';
+      fb.textContent = spec.fallback;
+    });
+  }
+
+  // Lösungswort check (assembled dynamically from HW_ORDER letters — zero literal spoiler)
+  const hwWordForm = el('hw-word-form');
+  const hwWordInput = el('in-hw-word');
+  const hwWordFb = el('fb-hw-word');
+
+  hwWordInput.addEventListener('input', () => {
+    hwWordFb.textContent = '';
+    hwWordFb.className = 'feedback';
+  });
+
+  hwWordForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const expected = HW_ORDER.map(k => HW_EXERCISES[k].letter).join('');
+    const guess = hwWordInput.value.trim().replace(/\s+/g, '').toUpperCase();
+
+    if (!guess) {
+      hwWordFb.className = 'feedback hint';
+      hwWordFb.textContent = 'Tippe zuerst dein Lösungswort ein (9 Buchstaben aus H1 bis H9).';
+      return;
+    }
+    if (guess.length !== expected.length) {
+      hwWordFb.className = 'feedback hint';
+      hwWordFb.textContent = `Das Lösungswort hat genau ${expected.length} Buchstaben — du hast gerade ${guess.length} eingegeben.`;
+      return;
+    }
+    if (guess === expected) {
+      hwWordFb.className = 'feedback ok';
+      hwWordFb.textContent = 'Volltreffer! Lösungswort geknackt — du hast alle Hausaufgaben-Tricks sicher drauf!';
+      el('word-check-box').classList.add('is-cracked');
+      el('hw-ribbon').classList.add('is-cracked');
+      return;
+    }
+    let matches = 0;
+    for (let i = 0; i < expected.length; i++) {
+      if (guess[i] === expected[i]) matches++;
+    }
+    hwWordFb.className = 'feedback hint';
+    hwWordFb.textContent = matches > 0
+      ? `Noch nicht ganz — ${matches} von ${expected.length} Buchstaben stehen schon an der richtigen Stelle. Prüfe die übrigen Aufgaben noch einmal!`
+      : 'Noch nicht ganz. Vergleiche deine Ergebnisse von H1 bis H9 noch einmal mit der Zuordnungstabelle.';
+  });
 
   // Print button
   el('print-btn').addEventListener('click', () => window.print());
