@@ -315,6 +315,7 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 .cheat-formula{font-size:1.35rem;font-weight:800;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;text-align:center}
 .cheat-card p{font-size:.9rem;color:var(--dim)}
 .cheat-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.cheat-actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* Footer */
 .page-foot{padding:12px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--dim)}
@@ -358,7 +359,7 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
-  .topbar,.hero-actions,.ladder-controls,.stepper-box,.practice-bar,.ex-form button,.hw-word-form button,.cheat-footer button,.page-foot{display:none!important}
+  .topbar,.hero-actions,.ladder-controls,.stepper-box,.practice-bar,.ex-form button,.hw-word-form button,.cheat-actions,.page-foot{display:none!important}
   .block,.heft-card,.rule-card,.heft-item,.ex-card,.cheat-card,.hw-ribbon,.lookup-panel,.word-check-box{break-inside:avoid;box-shadow:none;background:#fff}
   .hw-slot{border:1.5px solid #444;background:#fff}
   .hw-word-form input{border:0;border-bottom:1.5px solid #444;border-radius:0;background:transparent}
@@ -1119,7 +1120,10 @@ summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
 
     <div class="cheat-footer">
       <span class="small">Tipp: Im Heft bei beiden Regeln noch den kleinen Strich für <strong>a ≠ 0</strong> ergänzen.</span>
-      <button type="button" class="btn" id="print-btn">Spickzettel drucken</button>
+      <div class="cheat-actions">
+        <button type="button" class="btn" id="print-btn">Spickzettel drucken</button>
+        <a class="btn primary" href="/nachhilfe-potenzen-gleiche-basis/">Weiter zu 2.2: Potenzen mit gleicher Basis →</a>
+      </div>
     </div>
   </section>
 

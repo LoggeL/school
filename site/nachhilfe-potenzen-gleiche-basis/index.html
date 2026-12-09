@@ -1,0 +1,2131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4fa">
+<title>Potenzen mit gleicher Basis · Einfache Nachhilfe 2.2 · school</title>
+<meta name="description" content="Einfache Nachhilfestunde zu 2.2 Potenzen mit gleicher Basis: Multiplizieren, Dividieren mit Kürzen, Potenzen potenzieren, Ausklammern bei Heftaufgaben a–d und kurze Übungen ohne Taschenrechner.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f5f4fa;
+  --paper:#ffffff;
+  --paper-soft:#faf9fd;
+  --ink:#201e32;
+  --dim:#525066;
+  --rule:#dedbe9;
+  --rule-strong:#c7c2da;
+  --base:#2459c4;
+  --base-bg:#edf3ff;
+  --base-bd:#c6d8fb;
+  --exp:#b54828;
+  --exp-bg:#fff0e9;
+  --exp-bd:#f4cdb9;
+  --brand:#6244ba;
+  --brand-dark:#4c3298;
+  --brand-bg:#f1edfc;
+  --brand-bd:#d5c8f6;
+  --ok:#176948;
+  --ok-bg:#e9f6ef;
+  --ok-bd:#b8e0ca;
+  --warn:#924c07;
+  --warn-bg:#fff7e6;
+  --warn-bd:#edd092;
+  --err:#a62939;
+  --err-bg:#fdf0f2;
+  --err-bd:#f0bcc3;
+  --max:1040px;
+  color-scheme:light;
+  font:16px/1.6 ui-rounded,"Avenir Next","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink)}
+h1,h2,h3,h4,p,figure,ol,ul{margin:0}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button,a,input,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--base);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-90px;z-index:60;background:var(--paper);color:var(--ink);border:2px solid var(--brand);border-radius:8px;padding:10px 14px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{width:min(var(--max),calc(100% - 32px));margin-inline:auto}
+
+/* Sticky Top Bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(249,248,252,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;min-height:60px;padding-block:8px}
+.topbar-left{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex-shrink:0;min-width:0}
+.home-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.88rem;white-space:nowrap;flex-shrink:0}
+.home-link:hover{color:var(--brand)}
+.brand-mark{width:28px;height:28px;border-radius:7px;background:#235849;color:#f8f8f2;display:grid;place-items:center;font:italic 400 21px/1 Georgia,serif;flex-shrink:0}
+.home-link small{font-weight:600;color:var(--dim);font-size:.78rem}
+.prev-unit-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:.76rem;font-weight:750;color:var(--brand);background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:999px;padding:4px 9px;white-space:nowrap;flex-shrink:0;transition:background .15s,border-color .15s}
+.prev-unit-link:hover{background:#e5ddfa;border-color:var(--brand)}
+.topnav{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;justify-content:flex-end;min-width:0}
+.topnav a{text-decoration:none;color:var(--dim);font-size:.77rem;font-weight:700;padding:5px 7px;border-radius:999px;background:transparent;border:1px solid transparent;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.topnav a:hover{background:var(--brand-bg);color:var(--brand);border-color:var(--brand-bd)}
+
+/* Hero */
+.hero{padding:38px 0 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,44px);align-items:center}
+.kicker{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--brand);margin-bottom:10px}
+.hero h1{font-size:clamp(2.05rem,4.5vw,3.15rem);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.05rem;color:var(--dim);max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;min-height:42px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-weight:700;font-size:.94rem;text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+.btn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.hero-meta li{font-size:.82rem;font-weight:700;color:var(--dim);background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:4px 11px}
+
+/* Heft-Preview Card */
+.heft-card{background-color:var(--paper);background-image:linear-gradient(#ece9f5 1px,transparent 1px),linear-gradient(90deg,#ece9f5 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--rule);border-radius:18px;padding:22px 24px;box-shadow:0 8px 26px rgba(48,38,75,.06)}
+.heft-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.heft-tag{font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--brand);background:var(--brand-bg);padding:4px 10px;border-radius:999px}
+.heft-card-head span:last-child{font-size:.82rem;color:var(--dim);font-weight:700}
+.heft-list{display:grid;gap:10px}
+.heft-row{background:rgba(255,255,255,.93);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heft-row strong{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.heft-row small{font-size:.82rem;color:var(--dim);text-align:right;font-weight:700}
+
+/* Math helpers */
+.math{font-variant-numeric:tabular-nums;font-weight:700}
+.c-base{color:var(--base)}
+.c-exp{color:var(--exp)}
+.c-brand{color:var(--brand)}
+.c-ok{color:var(--ok)}
+.tag-base,.tag-exp,.tag-ok,.tag-warn,.tag-brand{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:800;font-size:.9em}
+.tag-base{background:var(--base-bg);color:var(--base)}
+.tag-exp{background:var(--exp-bg);color:var(--exp)}
+.tag-brand{background:var(--brand-bg);color:var(--brand)}
+.tag-ok{background:var(--ok-bg);color:var(--ok)}
+.tag-warn{background:var(--warn-bg);color:var(--warn)}
+.hl-fac{display:inline-block;padding:0 5px;border-radius:6px;background:var(--brand-bg);color:var(--brand);border:1px solid var(--brand-bd)}
+sup{font-size:.7em;line-height:0;vertical-align:super}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin-inline:.12em;text-align:center}
+.frac .num{display:block;border-bottom:1.8px solid currentColor;padding:0 .28em .1em}
+.frac .den{display:block;padding:.1em .28em 0}
+
+/* Sections */
+.block{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,3.2vw,34px);margin-bottom:22px}
+.sec-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--brand);margin-bottom:6px}
+.block>h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.18;letter-spacing:-.03em;margin-bottom:10px}
+.sec-intro{color:var(--dim);max-width:68ch;margin-bottom:20px}
+.block p+p{margin-top:10px}
+.small{font-size:.88rem;color:var(--dim)}
+
+/* Merkbox */
+.merkbox{background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:.98rem}
+.merkbox strong{color:var(--ink)}
+
+/* Interactive Labs */
+.lab{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px;margin-bottom:18px}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lab-head h3{font-size:1.08rem}
+.mode-tabs{display:inline-flex;padding:3px;border-radius:11px;background:var(--brand-bg);border:1px solid var(--brand-bd);gap:3px}
+.mode-tabs button{min-height:38px;padding:6px 14px;border-radius:8px;border:0;background:transparent;color:var(--ink);font-weight:750;font-size:.9rem;transition:background .15s,color .15s}
+.mode-tabs button[aria-pressed="true"]{background:var(--brand);color:#fff}
+
+.preset-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:14px}
+.preset-label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:2px}
+.preset-btn{min-height:36px;padding:5px 11px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper);font-size:.86rem;font-weight:750;transition:border-color .15s,background .15s,color .15s}
+.preset-btn:hover{border-color:var(--brand);color:var(--brand)}
+.preset-btn[aria-pressed="true"]{background:var(--brand-bg);border-color:var(--brand);color:var(--brand)}
+
+.controls-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.85fr);gap:12px;margin-bottom:16px}
+.picker-group{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.picker-label{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;color:var(--dim)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.pill-btn{min-width:42px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--paper);font-weight:750;font-size:.94rem;transition:background .15s,border-color .15s,color .15s}
+.pill-btn:hover{border-color:var(--brand)}
+.pill-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pill-btn.base-btn[aria-pressed="true"]{background:var(--base);border-color:var(--base);color:#fff}
+.pill-btn.exp-btn[aria-pressed="true"]{background:var(--exp);border-color:var(--exp);color:#fff}
+
+.num-stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step-btn{width:40px;height:40px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--paper-soft);font-size:1.2rem;font-weight:800;display:grid;place-items:center;transition:border-color .15s,background .15s}
+.step-btn:hover:not(:disabled){border-color:var(--exp);background:var(--exp-bg);color:var(--exp)}
+.step-btn:disabled{opacity:.38;cursor:default}
+.step-val{font-size:1.25rem;font-weight:850;color:var(--exp);font-variant-numeric:tabular-nums;min-width:2.4ch;text-align:center}
+
+/* Workbench Stage */
+.wb-stage{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px;display:grid;gap:16px}
+.wb-eq-bar{display:block;padding:14px 16px;background:var(--paper-soft);border:1px solid var(--rule);border-radius:12px;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:850;text-align:center;line-height:1.55;overflow-wrap:anywhere}
+.wb-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:94px;padding:10px 6px}
+.factor-groups{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
+.factor-group{display:inline-flex;flex-direction:column;align-items:center;gap:5px;padding:9px 12px;border-radius:12px;border:1px solid var(--base-bd);background:var(--base-bg)}
+.factor-group.g2{border-color:var(--brand-bd);background:var(--brand-bg)}
+.factor-group-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+.factor-group-cap{font-size:.76rem;font-weight:800;color:var(--base)}
+.factor-group.g2 .factor-group-cap{color:var(--brand)}
+.factor-op{font-size:1.35rem;font-weight:900;color:var(--dim)}
+
+.factor-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:8px;background:var(--paper);border:1.5px solid var(--base-bd);color:var(--base);font-weight:850;font-size:1rem}
+.factor-group.g2 .factor-chip{border-color:var(--brand-bd);color:var(--brand)}
+.factor-chip.is-cut{background:var(--err-bg);border-color:var(--err-bd);color:var(--err);opacity:.78}
+.factor-chip.is-cut::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:2.4px;background:var(--err);transform:rotate(-28deg);border-radius:2px}
+.factor-dot{font-weight:800;color:var(--dim)}
+
+/* Stacked visual fraction for Division / Kürzen */
+.cut-frac{display:inline-flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.cut-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:4px 10px}
+.cut-bar{width:100%;min-width:130px;height:2.5px;background:var(--ink);border-radius:2px}
+.cut-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:.82rem;font-weight:750;color:var(--dim)}
+.cut-legend .leg-cut{color:var(--err)}
+.cut-legend .leg-stay{color:var(--base)}
+
+.wb-explain{background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:11px;padding:12px 15px;font-size:.93rem;color:var(--ink)}
+.wb-explain strong{color:var(--ok)}
+
+/* Warning / Contrast Boxes */
+.warn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.warn-box{background:var(--warn-bg);border:1px solid var(--warn-bd);border-left:5px solid var(--warn);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.warn-box h3{font-size:1rem;color:var(--warn)}
+.compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cmp-card{border-radius:14px;padding:16px 18px;border:1px solid var(--rule);background:var(--paper-soft);display:flex;flex-direction:column;gap:6px}
+.cmp-card.is-yes{background:var(--ok-bg);border-color:var(--ok-bd)}
+.cmp-card.is-no{background:var(--err-bg);border-color:var(--err-bd)}
+.cmp-card.is-a{background:var(--base-bg);border-color:var(--base-bd)}
+.cmp-card.is-b{background:var(--brand-bg);border-color:var(--brand-bd)}
+.cmp-formula{font-size:1.22rem;font-weight:850}
+
+/* Päckchen-Baukasten (Section 2) */
+.packet-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.packet-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 13px;border-radius:13px;background:var(--brand-bg);border:1.5px solid var(--brand-bd)}
+.packet-box-chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
+.packet-box-cap{font-size:.78rem;font-weight:800;color:var(--brand)}
+.heft-note-inline{background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:12px;padding:12px 15px;font-size:.9rem;margin-top:14px}
+.heft-note-inline strong{color:var(--warn)}
+
+/* Section 3: 3 Rules */
+.rules-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.rule-card{background:var(--paper-soft);border:1px solid var(--rule);border-top:4px solid var(--brand);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rule-card.r1{border-top-color:var(--base)}
+.rule-card.r2{border-top-color:var(--exp)}
+.rule-card.r3{border-top-color:var(--brand)}
+.rule-card h3{font-size:1.05rem}
+.rule-formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 10px;font-size:1.35rem;font-weight:850;text-align:center}
+.rule-cond{font-size:.76rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.rule-ex{font-size:.88rem;color:var(--dim)}
+
+.decision-strip{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.decision-strip h3{font-size:1rem;margin-bottom:10px}
+.decision-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dec-item{background:var(--paper);border:1px solid var(--rule);border-radius:11px;padding:11px 12px;font-size:.88rem}
+.dec-op{display:inline-block;font-weight:900;font-size:.95rem;padding:2px 9px;border-radius:7px;margin-bottom:6px}
+.dec-op.d-mul{background:var(--base-bg);color:var(--base)}
+.dec-op.d-div{background:var(--exp-bg);color:var(--exp)}
+.dec-op.d-pow{background:var(--brand-bg);color:var(--brand)}
+.dec-op.d-add{background:var(--warn-bg);color:var(--warn)}
+
+/* Section 4: Heftaufgaben (Ausklammern) */
+.stepper-box{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:20px;margin-bottom:20px}
+.task-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.stepper-chain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.chain-card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:opacity .2s,border-color .2s,background .2s}
+.chain-card.is-hidden-step{opacity:.3;border-style:dashed}
+.chain-card.is-current{border-color:var(--brand);background:var(--brand-bg);box-shadow:0 0 0 2px rgba(98,68,186,.14)}
+.chain-step-no{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.chain-card.is-current .chain-step-no{color:var(--brand)}
+.chain-expr{display:block;font-size:1.05rem;font-weight:800;min-height:46px;margin-block:auto;padding-block:4px;overflow-wrap:anywhere;line-height:1.7}
+.chain-card.is-hidden-step .chain-expr{visibility:hidden}
+.chain-sub{font-size:.8rem;color:var(--dim)}
+.stepper-note{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:.93rem;min-height:48px}
+.stepper-check{background:var(--warn-bg);border:1px solid var(--warn-bd);border-left:4px solid var(--warn);border-radius:10px;padding:11px 14px;font-size:.89rem;margin-top:10px}
+.stepper-check strong{color:var(--warn)}
+.stepper-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.stepper-actions-left{display:flex;flex-wrap:wrap;gap:8px}
+
+.heft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.heft-item{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.heft-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.heft-no{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brand)}
+.heft-chip{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+.heft-chip.is-exact{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.heft-prompt{font-size:1.12rem;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+details{border-top:1px solid var(--rule);margin-top:auto;padding-top:8px}
+summary{font-size:.88rem;font-weight:700;color:var(--brand);padding:4px 0}
+.sol-body{padding-top:8px;font-size:.91rem;display:grid;gap:7px}
+.sol-steps{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.sol-steps li{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.sol-note{font-size:.84rem;color:var(--dim)}
+.sol-check{font-size:.84rem;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.sol-check strong{color:var(--warn)}
+
+/* Section 5: Practice */
+.practice-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:12px}
+.practice-bar strong{color:var(--brand)}
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex-card{background:var(--paper-soft);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,background .2s}
+.ex-card.is-solved{border-color:var(--ok-bd);background:#f7fcf9}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ex-num{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);line-height:1.35}
+.ex-state{font-size:.76rem;font-weight:800;color:var(--ok);white-space:nowrap;flex-shrink:0}
+.ex-prompt{font-size:1rem;font-weight:700}
+.ex-big{display:inline-block;font-size:1.26rem;font-weight:850;margin-left:3px}
+.ex-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex-form input{flex:1 1 95px;min-width:0;min-height:42px;padding:7px 10px;border:1px solid var(--rule-strong);border-radius:9px;background:var(--paper);font-weight:700;font-size:.96rem}
+.ex-form input:focus{border-color:var(--brand)}
+.ex-form .btn{padding:8px 13px;font-size:.88rem}
+.ex-choices{display:grid;gap:7px}
+.ex-choice{text-align:left;padding:9px 11px;min-height:42px;border-radius:9px;border:1px solid var(--rule-strong);background:var(--paper);font-weight:750;font-size:.88rem}
+.ex-choice:hover{border-color:var(--brand)}
+.ex-choice[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-bg);color:var(--brand)}
+.ex-choice[data-state="ok"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.ex-choice[data-state="bad"]{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.feedback{font-size:.87rem;font-weight:700;border-radius:9px;padding:8px 11px;line-height:1.45}
+.feedback:empty{display:none}
+.feedback.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-bd)}
+.feedback.hint{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-bd)}
+
+/* Section 6: Hausaufgaben mit Lösungswort */
+.hw-ribbon{background:var(--brand-bg);border:1px solid var(--brand-bd);border-radius:16px;padding:16px 18px;margin-bottom:18px;transition:border-color .2s,background .2s}
+.hw-ribbon.is-cracked{background:var(--ok-bg);border-color:var(--ok-bd)}
+.hw-ribbon-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.hw-ribbon-top strong{color:var(--brand)}
+.hw-ribbon.is-cracked .hw-ribbon-top strong{color:var(--ok)}
+.hw-slots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.hw-slot{background:var(--paper);border:1.5px dashed var(--brand-bd);border-radius:11px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .2s,border-color .2s,color .2s}
+.hw-slot.is-unlocked{background:var(--ok-bg);border:2px solid var(--ok);color:var(--ok)}
+.hw-slot-char{font-size:1.35rem;font-weight:900;line-height:1.15;color:var(--dim);min-height:1.55rem}
+.hw-slot.is-unlocked .hw-slot-char{color:var(--ok)}
+.hw-slot-num{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--dim)}
+.hw-ribbon-status{margin-top:10px;font-size:.84rem;font-weight:700;color:var(--dim);min-height:1.25em}
+.hw-ribbon.is-cracked .hw-ribbon-status{color:var(--ok)}
+
+.hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.hw-grid .ex-card{padding:16px}
+.hw-grid .ex-state:not(:empty){background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:999px;padding:1px 8px;line-height:1.35}
+.hw-grid .ex-prompt{font-size:1rem}
+.hw-grid .ex-big{font-size:1.22rem}
+.hw-grid .ex-form input{flex:1 1 95px;padding:7px 10px;font-size:.95rem}
+.hw-grid .ex-form .btn{padding:8px 13px;font-size:.88rem}
+
+.lookup-panel{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.lookup-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.lookup-head h3{font-size:1.05rem}
+.lookup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.lookup-tile{background:var(--paper);border:1px solid var(--rule);border-radius:11px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:border-color .2s,background .2s}
+.lookup-tile.is-used{border-color:var(--ok-bd);background:#f7fcf9}
+.lookup-val{font-size:.95rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.lookup-letter{width:30px;height:30px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-bd);color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:1rem;flex-shrink:0}
+.lookup-tile.is-used .lookup-letter{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+
+.word-check-box{background:var(--paper-soft);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;transition:border-color .2s,background .2s}
+.word-check-box.is-cracked{background:#f7fcf9;border-color:var(--ok-bd)}
+.word-check-box h3{font-size:1.05rem;margin-bottom:6px}
+.hw-word-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.hw-word-form input{flex:1 1 200px;min-width:0;min-height:44px;padding:8px 14px;border:1.5px solid var(--rule-strong);border-radius:10px;background:var(--paper);font-weight:800;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase}
+.hw-word-form input::placeholder{letter-spacing:0;text-transform:none;font-weight:600}
+.hw-word-form input:focus{border-color:var(--brand)}
+.word-check-box .feedback{margin-top:10px}
+
+/* Section 7: Spickzettel */
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cheat-card{background:var(--paper-soft);border:1px solid var(--rule);border-top:4px solid var(--brand);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.cheat-card.c1{border-top-color:var(--base)}
+.cheat-card.c2{border-top-color:var(--exp)}
+.cheat-card.c3{border-top-color:var(--brand)}
+.cheat-card.c4{border-top-color:var(--ok)}
+.cheat-no{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cheat-formula{font-size:1.25rem;font-weight:850;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;text-align:center}
+.cheat-card p{font-size:.9rem;color:var(--dim)}
+.cheat-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.cheat-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Footer */
+.page-foot{padding:12px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px}
+
+/* Responsive */
+@media(max-width:980px){
+  html{scroll-padding-top:106px}
+  .topbar-inner{flex-direction:column;align-items:stretch;gap:6px;padding-block:8px 10px}
+  .topbar-left{justify-content:space-between;width:100%}
+  .topnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:5px;padding-bottom:2px;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{background:var(--paper);border-color:var(--rule);font-size:.79rem;padding:5px 10px}
+}
+@media(max-width:940px){
+  .practice-grid,.hw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls-grid{grid-template-columns:1fr 1fr}
+  .controls-grid .picker-group:first-child{grid-column:1/-1}
+  .decision-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .hero,.rules-3,.warn-grid,.compare-pair,.heft-grid,.cheat-grid{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+}
+@media(max-width:640px){
+  .home-link{font-size:.84rem;gap:6px}
+  .brand-mark{width:25px;height:25px;font-size:19px}
+  .prev-unit-link{font-size:.73rem;padding:3px 8px}
+  .controls-grid,.stepper-chain,.practice-grid,.hw-grid,.decision-grid{grid-template-columns:1fr}
+  .hw-ribbon{padding:14px 12px}
+  .hw-slots{gap:4px}
+  .hw-slot{padding:6px 2px;border-radius:8px}
+  .hw-slot-char{font-size:1.05rem;min-height:1.25rem}
+  .hw-slot-num{font-size:.64rem}
+  .lookup-panel,.word-check-box{padding:14px}
+  .block{padding:18px 16px;border-radius:16px}
+  .lab,.stepper-box{padding:14px}
+  .wb-stage{padding:14px 12px}
+  .factor-chip{min-width:30px;height:30px;padding:0 7px;font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .topbar,.hero-actions,.preset-row,.mode-tabs,.controls-grid,.stepper-box,.practice-bar,.ex-form button,.hw-word-form button,.cheat-actions,.page-foot{display:none!important}
+  .block,.heft-card,.rule-card,.heft-item,.ex-card,.cheat-card,.warn-box,.cmp-card,.dec-item,.hw-ribbon,.lookup-panel,.word-check-box{break-inside:avoid;box-shadow:none;background:#fff}
+  .hw-slot{border:1.5px solid #444;background:#fff}
+  .hw-word-form input{border:0;border-bottom:1.5px solid #444;border-radius:0;background:transparent}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-left">
+      <a class="home-link" href="/" aria-label="Zurück zur Startseite school.logge.top">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>← school.logge.top</span>
+      </a>
+      <a class="prev-unit-link" href="/nachhilfe-potenzen/">← 2.1 Potenzen</a>
+    </div>
+    <nav class="topnav" aria-label="Abschnitte dieser Nachhilfestunde">
+      <a href="#mal-geteilt">1. Mal &amp; Geteilt</a>
+      <a href="#potenzieren">2. Potenzieren</a>
+      <a href="#regeln">3. Regeln</a>
+      <a href="#heftaufgaben">4. Heft a–d</a>
+      <a href="#uebungen">5. Übungen</a>
+      <a href="#hausaufgaben">6. Hausaufgaben</a>
+      <a href="#spickzettel">Spickzettel</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Mathematik · 2.2 Potenzen mit gleicher Basis · Einfache Nachhilfe</p>
+      <h1>Potenzen mit <em>gleicher Basis</em></h1>
+      <p class="lead">Wenn die Basis gleich ist, brauchst du nicht alles auszuschreiben: Beim Malrechnen addierst du die Exponenten, beim Teilen subtrahierst du sie — und bei einer Potenz hoch Potenz wird multipliziert.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#mal-geteilt">Schritt für Schritt starten ↓</a>
+        <a class="btn" href="#heftaufgaben">Direkt zu Heft a–d ↓</a>
+      </div>
+      <ul class="hero-meta" aria-label="Eckdaten dieser Stunde">
+        <li>ca. 45–60 Minuten</li>
+        <li>Übungen ohne Taschenrechner</li>
+        <li>Heftaufgaben a–d + Nr. 4</li>
+        <li>Hausaufgaben mit Lösungswort</li>
+      </ul>
+    </div>
+
+    <aside class="heft-card" aria-label="Die drei Potenzgesetze im Überblick">
+      <div class="heft-card-head">
+        <span class="heft-tag">Thema 2.2</span>
+        <span>Die 3 Gesetze</span>
+      </div>
+      <div class="heft-list">
+        <div class="heft-row">
+          <strong class="math"><span class="c-base">a</span><sup class="c-exp">m</sup> · <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m+n</sup></strong>
+          <small>Exponenten +</small>
+        </div>
+        <div class="heft-row">
+          <strong class="math"><span class="c-base">a</span><sup class="c-exp">m</sup> : <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m−n</sup></strong>
+          <small>Exponenten −</small>
+        </div>
+        <div class="heft-row">
+          <strong class="math">(<span class="c-base">a</span><sup class="c-exp">m</sup>)<sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m·n</sup></strong>
+          <small>Exponenten ·</small>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- SECTION 1: MULTIPLIZIEREN & DIVIDIEREN -->
+  <section class="block" id="mal-geteilt" aria-labelledby="h-mal-geteilt">
+    <p class="sec-label">Schritt 1 · Faktoren-Werkbank</p>
+    <h2 id="h-mal-geteilt">Multiplizieren &amp; Dividieren — warum + und −?</h2>
+    <div class="merkbox">
+      <p><strong>Merksatz aus deinem Heft:</strong> Man <strong>multipliziert</strong> zwei oder mehrere Potenzen mit <span class="tag-base">gleicher Basis</span>, indem man ihre Exponenten <span class="tag-exp">addiert</span>. Bei der <strong>Division</strong> <span class="tag-exp">subtrahiert</span> man die Exponenten.</p>
+    </div>
+
+    <div class="lab" id="workbench">
+      <div class="lab-head">
+        <h3>Ausprobieren: Schau hinter die Regel!</h3>
+        <div class="mode-tabs" role="group" aria-label="Rechenart wählen" id="wb-modes">
+          <button type="button" data-mode="mul" aria-pressed="true">Multiplizieren (·)</button>
+          <button type="button" data-mode="div" aria-pressed="false">Dividieren (:)</button>
+        </div>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Beispiele aus dem Heft laden" id="wb-presets">
+        <span class="preset-label">Beispiele:</span>
+        <button type="button" class="preset-btn" data-preset="mul-book" aria-pressed="true">Heft: 3² · 3⁴</button>
+        <button type="button" class="preset-btn" data-preset="div-book" aria-pressed="false">Heft: 3⁶ : 3²</button>
+        <button type="button" class="preset-btn" data-preset="mul-neg" aria-pressed="false">Mit Minus: 3⁵ · 3⁻²</button>
+        <button type="button" class="preset-btn" data-preset="div-neg" aria-pressed="false">Link zu 2.1: 3² : 3⁵</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="picker-group">
+          <span class="picker-label c-base" id="lbl-wb-base">Gleiche Basis</span>
+          <div class="pill-row" role="group" aria-labelledby="lbl-wb-base" id="wb-base-btns">
+            <button type="button" class="pill-btn base-btn" data-base="3" aria-pressed="true">3</button>
+            <button type="button" class="pill-btn base-btn" data-base="2" aria-pressed="false">2</button>
+            <button type="button" class="pill-btn base-btn" data-base="5" aria-pressed="false">5</button>
+            <button type="button" class="pill-btn base-btn" data-base="a" aria-pressed="false">a</button>
+            <button type="button" class="pill-btn base-btn" data-base="x" aria-pressed="false">x</button>
+          </div>
+        </div>
+        <div class="picker-group">
+          <span class="picker-label c-exp" id="lbl-wb-m">Erster Exponent m</span>
+          <div class="num-stepper" role="group" aria-labelledby="lbl-wb-m">
+            <button type="button" class="step-btn" id="wb-m-dec" aria-label="Ersten Exponenten verringern">−</button>
+            <output class="step-val" id="wb-m-out">2</output>
+            <button type="button" class="step-btn" id="wb-m-inc" aria-label="Ersten Exponenten erhöhen">+</button>
+          </div>
+        </div>
+        <div class="picker-group">
+          <span class="picker-label c-exp" id="lbl-wb-n">Zweiter Exponent n</span>
+          <div class="num-stepper" role="group" aria-labelledby="lbl-wb-n">
+            <button type="button" class="step-btn" id="wb-n-dec" aria-label="Zweiten Exponenten verringern">−</button>
+            <output class="step-val" id="wb-n-out">4</output>
+            <button type="button" class="step-btn" id="wb-n-inc" aria-label="Zweiten Exponenten erhöhen">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-stage" aria-live="polite" aria-atomic="true">
+        <div class="wb-eq-bar math" id="wb-eq">
+          <span class="c-base">3</span><sup class="c-exp">2</sup> · <span class="c-base">3</span><sup class="c-exp">4</sup> = <span class="c-base">3</span><sup class="c-exp">2+4</sup> = <span class="c-ok">3<sup>6</sup></span>
+        </div>
+
+        <div class="wb-visual" id="wb-visual">
+          <div class="factor-groups">
+            <div class="factor-group">
+              <div class="factor-group-row">
+                <span class="factor-chip">3</span><span class="factor-dot">·</span><span class="factor-chip">3</span>
+              </div>
+              <span class="factor-group-cap">2 Faktoren</span>
+            </div>
+            <span class="factor-op">·</span>
+            <div class="factor-group g2">
+              <div class="factor-group-row">
+                <span class="factor-chip">3</span><span class="factor-dot">·</span><span class="factor-chip">3</span><span class="factor-dot">·</span><span class="factor-chip">3</span><span class="factor-dot">·</span><span class="factor-chip">3</span>
+              </div>
+              <span class="factor-group-cap">4 Faktoren</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="wb-explain" id="wb-explain">
+          <strong>Darum addieren wir:</strong> Erst kommen 2 Faktoren (3 · 3), dann noch 4 Faktoren (3 · 3 · 3 · 3). Zusammen sind das 2 + 4 = 6 gleiche Faktoren → 3⁶ (= 729).
+        </p>
+      </div>
+    </div>
+
+    <div class="warn-grid">
+      <aside class="warn-box" aria-label="Wann die Regel nicht gilt: verschiedene Basen">
+        <h3>Wann gilt die Regel NICHT? (1) Verschiedene Basen</h3>
+        <p class="small" style="color:var(--ink)">Die Basis muss wirklich <strong>genau gleich</strong> sein. Steht dort <span class="math">2³ · 3⁴</span>, kannst du die Exponenten <strong>nicht</strong> addieren — es sind ja unterschiedliche Faktoren!</p>
+      </aside>
+      <aside class="warn-box" aria-label="Wann die Regel nicht gilt: Plus und Minus">
+        <h3>Wann gilt die Regel NICHT? (2) Plus &amp; Minus</h3>
+        <p class="small" style="color:var(--ink)">Die Regel gilt <strong>nur bei · und :</strong> — niemals bei <strong>+</strong> oder <strong>−</strong>! Beispiel: <span class="math">3² + 3⁴ = 9 + 81 = 90</span>, aber <span class="math">3⁶ = 729</span>! Bei + und − hilft stattdessen das <strong>Ausklammern</strong> (Schritt 4).</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2: POTENZ POTENZIEREN -->
+  <section class="block" id="potenzieren" aria-labelledby="h-potenzieren">
+    <p class="sec-label">Schritt 2 · Päckchen-Baukasten</p>
+    <h2 id="h-potenzieren">Eine Potenz potenzieren: (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></h2>
+    <div class="merkbox">
+      <p><strong>Merksatz aus deinem Heft:</strong> Wird eine Potenz potenziert (z. B. <span class="math">(a³)²</span>), so <span class="tag-exp">multipliziert</span> man die Exponenten miteinander.</p>
+    </div>
+
+    <div class="lab" id="packet-lab">
+      <div class="lab-head">
+        <h3>Päckchen zählen statt raten</h3>
+        <span class="small">Der äußere Exponent sagt, wie oft das ganze Päckchen vorkommt.</span>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Beispiele für Potenz hoch Potenz" id="pk-presets">
+        <span class="preset-label">Beispiele:</span>
+        <button type="button" class="preset-btn" data-pk="x:4:2" aria-pressed="true">Heft: (x⁴)²</button>
+        <button type="button" class="preset-btn" data-pk="a:3:2" aria-pressed="false">Merktext: (a³)²</button>
+        <button type="button" class="preset-btn" data-pk="2:3:2" aria-pressed="false">Zahlen: (2³)²</button>
+        <button type="button" class="preset-btn" data-pk="3:2:4" aria-pressed="false">Mehr Päckchen: (3²)⁴</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="picker-group">
+          <span class="picker-label c-base" id="lbl-pk-base">Basis</span>
+          <div class="pill-row" role="group" aria-labelledby="lbl-pk-base" id="pk-base-btns">
+            <button type="button" class="pill-btn base-btn" data-base="x" aria-pressed="true">x</button>
+            <button type="button" class="pill-btn base-btn" data-base="a" aria-pressed="false">a</button>
+            <button type="button" class="pill-btn base-btn" data-base="3" aria-pressed="false">3</button>
+            <button type="button" class="pill-btn base-btn" data-base="2" aria-pressed="false">2</button>
+            <button type="button" class="pill-btn base-btn" data-base="5" aria-pressed="false">5</button>
+          </div>
+        </div>
+        <div class="picker-group">
+          <span class="picker-label c-exp" id="lbl-pk-m">Innen m (pro Päckchen)</span>
+          <div class="num-stepper" role="group" aria-labelledby="lbl-pk-m">
+            <button type="button" class="step-btn" id="pk-m-dec" aria-label="Inneren Exponenten verringern">−</button>
+            <output class="step-val" id="pk-m-out">4</output>
+            <button type="button" class="step-btn" id="pk-m-inc" aria-label="Inneren Exponenten erhöhen">+</button>
+          </div>
+        </div>
+        <div class="picker-group">
+          <span class="picker-label c-exp" id="lbl-pk-n">Außen n (Päckchen)</span>
+          <div class="num-stepper" role="group" aria-labelledby="lbl-pk-n">
+            <button type="button" class="step-btn" id="pk-n-dec" aria-label="Äußeren Exponenten verringern">−</button>
+            <output class="step-val" id="pk-n-out">2</output>
+            <button type="button" class="step-btn" id="pk-n-inc" aria-label="Äußeren Exponenten erhöhen">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-stage" aria-live="polite" aria-atomic="true">
+        <div class="wb-eq-bar math" id="pk-eq">
+          (<span class="c-base">x</span><sup class="c-exp">4</sup>)<sup class="c-exp">2</sup> = x<sup>4</sup> · x<sup>4</sup> = <span class="c-base">x</span><sup class="c-exp">4·2</sup> = <span class="c-ok">x<sup>8</sup></span>
+        </div>
+
+        <div class="wb-visual" id="pk-visual">
+          <div class="packet-wrap">
+            <div class="packet-box">
+              <div class="packet-box-chips">
+                <span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span>
+              </div>
+              <span class="packet-box-cap">Päckchen 1 (x⁴)</span>
+            </div>
+            <span class="factor-op">·</span>
+            <div class="packet-box">
+              <div class="packet-box-chips">
+                <span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span><span class="factor-dot">·</span><span class="factor-chip">x</span>
+              </div>
+              <span class="packet-box-cap">Päckchen 2 (x⁴)</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="wb-explain" id="pk-explain">
+          <strong>Darum multiplizieren wir:</strong> Du hast 2 Päckchen mit je 4 Faktoren — also 4 · 2 = 8 Faktoren insgesamt → x⁸ (nicht 4 + 2 = 6!).
+        </p>
+      </div>
+
+      <p class="heft-note-inline">
+        <strong>Kleiner Heft-Check:</strong> Bei deinem Beispiel im Heft fehlte ganz am Anfang fast die kleine hochgestellte <span class="math">²</span> hinter <span class="math">(x⁴)</span> — genau dieser äußere Exponent sagt dir, dass das ganze Päckchen <span class="math">x⁴</span> zweimal vorkommt: <span class="math">(x⁴)² = x⁴ · x⁴ = x⁸</span>!
+      </p>
+    </div>
+
+    <div class="compare-pair" aria-label="Häufige Verwechslung vermeiden">
+      <div class="cmp-card is-a">
+        <span class="small" style="font-weight:800;color:var(--base)">Zwei Potenzen malnehmen → Exponenten PLUS</span>
+        <div class="cmp-formula math"><span class="c-base">x</span><sup class="c-exp">4</sup> · <span class="c-base">x</span><sup class="c-exp">2</sup> = x<sup>4+2</sup> = <span class="c-ok">x<sup>6</sup></span></div>
+        <p class="small">4 Faktoren und noch 2 Faktoren dazu = 6 Faktoren.</p>
+      </div>
+      <div class="cmp-card is-b">
+        <span class="small" style="font-weight:800;color:var(--brand)">Klammer hoch 2 → Exponenten MAL</span>
+        <div class="cmp-formula math">(<span class="c-base">x</span><sup class="c-exp">4</sup>)<sup class="c-exp">2</sup> = x<sup>4·2</sup> = <span class="c-ok">x<sup>8</sup></span></div>
+        <p class="small">2 ganze Päckchen mit je 4 Faktoren = 8 Faktoren.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DIE 3 GESETZE AUF EINEN BLICK -->
+  <section class="block" id="regeln" aria-labelledby="h-regeln">
+    <p class="sec-label">Schritt 3 · Regel-Check</p>
+    <h2 id="h-regeln">Die 3 Gesetze auf einen Blick</h2>
+    <p class="sec-intro">Die Basis bleibt immer gleich — die Rechenart zwischen den Potenzen verrät dir sofort, was mit den Exponenten passiert:</p>
+
+    <div class="rules-3">
+      <article class="rule-card r1">
+        <h3>1. Multiplizieren</h3>
+        <div class="rule-formula math">
+          <span><span class="c-base">a</span><sup class="c-exp">m</sup> · <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m+n</sup></span>
+        </div>
+        <p class="rule-ex"><strong>Exponenten addieren!</strong><br>Beispiel: <span class="math">3² · 3⁴ = 3²⁺⁴ = 3⁶</span></p>
+      </article>
+
+      <article class="rule-card r2">
+        <h3>2. Dividieren</h3>
+        <div class="rule-formula math">
+          <span><span class="c-base">a</span><sup class="c-exp">m</sup> : <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="frac"><span class="num"><span class="c-base">a</span><sup class="c-exp">m</sup></span><span class="sr-only">/</span><span class="den"><span class="c-base">a</span><sup class="c-exp">n</sup></span></span> = <span class="c-base">a</span><sup class="c-exp">m−n</sup></span>
+          <span class="rule-cond">a ≠ 0</span>
+        </div>
+        <p class="rule-ex"><strong>Exponenten subtrahieren!</strong><br>Beispiel: <span class="math">3⁶ : 3² = 3⁶⁻² = 3⁴</span></p>
+      </article>
+
+      <article class="rule-card r3">
+        <h3>3. Potenz potenzieren</h3>
+        <div class="rule-formula math">
+          <span>(<span class="c-base">a</span><sup class="c-exp">m</sup>)<sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m·n</sup></span>
+        </div>
+        <p class="rule-ex"><strong>Exponenten multiplizieren!</strong><br>Beispiel: <span class="math">(x⁴)² = x⁴·² = x⁸</span></p>
+      </article>
+    </div>
+
+    <div class="decision-strip">
+      <h3>3-Sekunden-Entscheidungshilfe: Plus, Minus oder Mal?</h3>
+      <div class="decision-grid">
+        <div class="dec-item">
+          <span class="dec-op d-mul math">aᵐ · aⁿ</span>
+          <p><strong>Mal dazwischen</strong> → Exponenten <strong>+</strong></p>
+        </div>
+        <div class="dec-item">
+          <span class="dec-op d-div math">aᵐ : aⁿ</span>
+          <p><strong>Geteilt / Bruch</strong> → Exponenten <strong>−</strong></p>
+        </div>
+        <div class="dec-item">
+          <span class="dec-op d-pow math">(aᵐ)ⁿ</span>
+          <p><strong>Klammer hoch n</strong> → Exponenten <strong>·</strong></p>
+        </div>
+        <div class="dec-item">
+          <span class="dec-op d-add math">+ oder −</span>
+          <p><strong>Kein Gesetz!</strong> Erst ausklammern oder einzeln rechnen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: AUSKLAMMERN & HEFTAUFGABEN a-d + Nr. 4 -->
+  <section class="block" id="heftaufgaben" aria-labelledby="h-heft">
+    <p class="sec-label">Schritt 4 · Gemeinsam nachrechnen</p>
+    <h2 id="h-heft">Ausklammern &amp; deine Heftaufgaben (a–d und Nr. 4)</h2>
+    <p class="sec-intro">Wenn ein <strong>+</strong> oder <strong>−</strong> zwischen den Termen steht, gelten die Exponentengesetze nicht. Kommt aber überall derselbe Potenzfaktor vor (wie <span class="math hl-fac">3⁻³</span> oder <span class="math hl-fac">2⁻⁵</span>), ziehen wir ihn einfach <strong>einmal vor die Klammer</strong>! Bei großen Zahlen wie <span class="math">8⁵</span> oder <span class="math">11⁶</span> hilft am Ende wie im Heft der Taschenrechner.</p>
+
+    <div class="stepper-box" id="heft-stepper">
+      <div class="lab-head">
+        <h3 id="stepper-heading">Aufgabe a) Schritt für Schritt</h3>
+        <span class="small" id="stepper-progress">Schritt 1 von 4</span>
+      </div>
+
+      <div class="task-tabs" role="group" aria-label="Heftaufgabe auswählen" id="heft-tabs">
+        <button type="button" class="pill-btn" data-heft="a" aria-pressed="true">a) 3⁻³ ausklammern</button>
+        <button type="button" class="pill-btn" data-heft="b" aria-pressed="false">b) 2⁻⁵ ausklammern</button>
+        <button type="button" class="pill-btn" data-heft="c" aria-pressed="false">c) 11⁻⁶ · (…)</button>
+        <button type="button" class="pill-btn" data-heft="d" aria-pressed="false">d) 0,05⁻² ausklammern</button>
+        <button type="button" class="pill-btn" data-heft="4" aria-pressed="false">Nr. 4 Warm-up</button>
+      </div>
+
+      <div class="stepper-chain" id="stepper-chain">
+        <div class="chain-card is-current" data-step="0">
+          <span class="chain-step-no" id="ch-lbl-0">1 · Gemeinsamer Faktor</span>
+          <div class="chain-expr math" id="ch-expr-0"><span class="hl-fac">3<sup>−3</sup></span> · 2<sup>6</sup> + <span class="hl-fac">3<sup>−3</sup></span> · 8<sup>5</sup></div>
+          <span class="chain-sub" id="ch-sub-0">3⁻³ steckt in beiden Summanden</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="1">
+          <span class="chain-step-no" id="ch-lbl-1">2 · Ausklammern</span>
+          <div class="chain-expr math" id="ch-expr-1"><span class="hl-fac">3<sup>−3</sup></span> · (2<sup>6</sup> + 8<sup>5</sup>)</div>
+          <span class="chain-sub" id="ch-sub-1">Einmal vor die Klammer ziehen</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="2">
+          <span class="chain-step-no" id="ch-lbl-2">3 · Bruch &amp; Klammer</span>
+          <div class="chain-expr math" id="ch-expr-2"><span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">3<sup>3</sup></span></span> · (64 + 32 768) = <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">27</span></span> · 32 832</div>
+          <span class="chain-sub" id="ch-sub-2">Regel aus 2.1 anwenden</span>
+        </div>
+        <div class="chain-card is-hidden-step" data-step="3">
+          <span class="chain-step-no" id="ch-lbl-3">4 · Ergebnis</span>
+          <div class="chain-expr math c-ok" id="ch-expr-3">= 1216</div>
+          <span class="chain-sub" id="ch-sub-3">Geht exakt auf!</span>
+        </div>
+      </div>
+
+      <p class="stepper-note" id="stepper-note" aria-live="polite">In beiden Summanden steht derselbe Faktor 3⁻³. Statt ihn zweimal auszurechnen, ziehen wir ihn einfach vor eine Klammer!</p>
+      <div class="stepper-check" id="stepper-check" hidden></div>
+
+      <div class="stepper-actions">
+        <div class="stepper-actions-left">
+          <button type="button" class="btn" id="step-prev" disabled>← Zurück</button>
+          <button type="button" class="btn primary" id="step-next">Nächster Schritt →</button>
+        </div>
+        <button type="button" class="btn" id="step-all">Alle 4 Schritte zeigen</button>
+      </div>
+    </div>
+
+    <div class="heft-grid">
+      <article class="heft-item">
+        <div class="heft-item-top">
+          <span class="heft-no">Aufgabe a)</span>
+          <span class="heft-chip is-exact">Exakt = 1216</span>
+        </div>
+        <div class="heft-prompt math"><span class="hl-fac">3<sup>−3</sup></span> · 2<sup>6</sup> + <span class="hl-fac">3<sup>−3</sup></span> · 8<sup>5</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <ol class="sol-steps math">
+              <li>= 3<sup>−3</sup> · (2<sup>6</sup> + 8<sup>5</sup>)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">3<sup>3</sup></span></span> · (64 + 32 768)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">27</span></span> · 32 832 = <span class="c-ok">1216</span></li>
+            </ol>
+            <p class="sol-note">Alles genau wie im Heft — top gerechnet!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top">
+          <span class="heft-no">Aufgabe b)</span>
+          <span class="heft-chip">Kleiner Heft-Check</span>
+        </div>
+        <div class="heft-prompt math"><span class="hl-fac">2<sup>−5</sup></span> · 9<sup>4</sup> + <span class="hl-fac">2<sup>−5</sup></span> · 7<sup>4</sup> − <span class="hl-fac">2<sup>−5</sup></span> · 5<sup>4</sup> − <span class="hl-fac">2<sup>−5</sup></span> · 3<sup>4</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <ol class="sol-steps math">
+              <li>= 2<sup>−5</sup> · (9<sup>4</sup> + 7<sup>4</sup> − 5<sup>4</sup> − 3<sup>4</sup>)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">2<sup>5</sup></span></span> · (6561 + 2401 − 625 − 81)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">32</span></span> · 8256 = <span class="c-ok">258</span></li>
+            </ol>
+            <p class="sol-check"><strong>Heft-Check:</strong> In der Klammer stand im Heft kurz <span class="math">+ 5⁴</span> statt <span class="math">− 5⁴</span>, gerechnet hast du aber direkt richtig mit <span class="math">− 625</span>. Und <span class="math">8256 : 32 = 258</span> ist sogar exakt (also <span class="math">=</span> statt <span class="math">≈</span>)!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top">
+          <span class="heft-no">Aufgabe c)</span>
+          <span class="heft-chip">Kleiner Heft-Check</span>
+        </div>
+        <div class="heft-prompt math"><span class="hl-fac">11<sup>−6</sup></span> · (10<sup>5</sup> + 8<sup>5</sup> + 7<sup>5</sup>)</div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <ol class="sol-steps math">
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">11<sup>6</sup></span></span> · (100 000 + 32 768 + 16 807)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">1 771 561</span></span> · 149 575</li>
+              <li>≈ <span class="c-ok">0,0844</span></li>
+            </ol>
+            <p class="sol-check"><strong>Heft-Check:</strong> In der vorletzten Zeile ist vor <span class="math">149 575</span> ein <span class="math">:</span> statt <span class="math">·</span> reingerutscht — im Taschenrechner hast du aber richtig multipliziert und genau <span class="math">≈ 0,0844</span> herausbekommen!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item">
+        <div class="heft-item-top">
+          <span class="heft-no">Aufgabe d)</span>
+          <span class="heft-chip">Kleiner Heft-Check</span>
+        </div>
+        <div class="heft-prompt math"><span class="hl-fac">0,05<sup>−2</sup></span> · 0,2<sup>8</sup> + <span class="hl-fac">0,05<sup>−2</sup></span> · 0,7<sup>8</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <ol class="sol-steps math">
+              <li>= 0,05<sup>−2</sup> · (0,2<sup>8</sup> + 0,7<sup>8</sup>)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">0,05<sup>2</sup></span></span> · (0,00000256 + 0,05764801)</li>
+              <li>= <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">0,0025</span></span> · 0,05765057 = 400 · 0,05765057 = <span class="c-ok">23,060228</span></li>
+            </ol>
+            <p class="sol-check"><strong>Heft-Check:</strong> <span class="math">0,2⁸ = 0,00000256</span> hat 5 Nullen nach dem Komma — beim Aufschreiben fehlte eine Null, aber deine Summe <span class="math">0,05765057</span> und das exakte Ergebnis <span class="math">23,060228</span> stimmen perfekt!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="heft-item" style="grid-column:1/-1">
+        <div class="heft-item-top">
+          <span class="heft-no">Aufgabe 4 · Warm-up aus dem Heft</span>
+          <span class="heft-chip is-exact">Regel 2.1 direkt</span>
+        </div>
+        <div class="heft-prompt math">3,2<sup>4</sup> · 8,5<sup>−1</sup> + 4,6<sup>−3</sup></div>
+        <details>
+          <summary>Rechenweg &amp; Lösung</summary>
+          <div class="sol-body">
+            <ol class="sol-steps math">
+              <li>= 3,2<sup>4</sup> · <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">8,5<sup>1</sup></span></span> + <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">4,6<sup>3</sup></span></span></li>
+              <li>= 104,8576 · <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">8,5</span></span> + <span class="frac"><span class="num">1</span><span class="sr-only">/</span><span class="den">97,336</span></span></li>
+              <li>≈ 12,3362 + 0,0103 ≈ <span class="c-ok">12,3465</span></li>
+            </ol>
+            <p class="sol-note">Hier gibt es keinen gemeinsamen Faktor — darum schreiben wir die negativen Exponenten erst als Brüche und rechnen dann Punkt vor Strich.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 5: KURZE ÜBUNGSRUNDE (9 AUFGABEN OHNE TASCHENRECHNER) -->
+  <section class="block" id="uebungen" aria-labelledby="h-uebungen">
+    <p class="sec-label">Schritt 5 · Selbst testen</p>
+    <h2 id="h-uebungen">Kurze Übungsrunde — ohne Taschenrechner!</h2>
+    <p class="sec-intro">9 kleine Aufgaben zu allen drei Gesetzen, typischen Fallen und einfachem Ausklammern im Kopf. Probier sie in Ruhe aus!</p>
+
+    <div class="practice-bar">
+      <span>Fortschritt: <strong id="score-read">0 von 9 gelöst</strong></span>
+      <span class="small">Kein Zeitdruck — Tipps darfst du jederzeit aufklappen.</span>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Ü1 -->
+      <article class="ex-card" data-ex="u1">
+        <div class="ex-head"><span class="ex-num">Übung 1 · Multiplizieren</span><span class="ex-state" id="st-u1"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">2</span><sup class="c-exp">3</sup> · <span class="c-base">2</span><sup class="c-exp">4</sup> = <span class="c-base">2</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u1">
+          <label class="sr-only" for="in-u1">Gesuchter Exponent für 2 hoch 3 mal 2 hoch 4</label>
+          <input id="in-u1" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u1" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Gleiche Basis mit Mal (·): Exponenten addieren (3 + 4).</p>
+            <p class="math c-ok">Lösung: 7 (also 2⁷)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü2 -->
+      <article class="ex-card" data-ex="u2">
+        <div class="ex-head"><span class="ex-num">Übung 2 · Mal mit Minus</span><span class="ex-state" id="st-u2"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">5</span><sup class="c-exp">6</sup> · <span class="c-base">5</span><sup class="c-exp">−2</sup> = <span class="c-base">5</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u2">
+          <label class="sr-only" for="in-u2">Gesuchter Exponent für 5 hoch 6 mal 5 hoch minus 2</label>
+          <input id="in-u2" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u2" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Exponenten addieren: 6 + (−2) = 6 − 2.</p>
+            <p class="math c-ok">Lösung: 4 (also 5⁴)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü3 -->
+      <article class="ex-card" data-ex="u3">
+        <div class="ex-head"><span class="ex-num">Übung 3 · Dividieren</span><span class="ex-state" id="st-u3"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">7</span><sup class="c-exp">8</sup> : <span class="c-base">7</span><sup class="c-exp">3</sup> = <span class="c-base">7</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u3">
+          <label class="sr-only" for="in-u3">Gesuchter Exponent für 7 hoch 8 geteilt durch 7 hoch 3</label>
+          <input id="in-u3" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u3" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Gleiche Basis mit Geteilt (:): Exponenten subtrahieren (8 − 3).</p>
+            <p class="math c-ok">Lösung: 5 (also 7⁵)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü4 -->
+      <article class="ex-card" data-ex="u4">
+        <div class="ex-head"><span class="ex-num">Übung 4 · Bruch &amp; 2.1</span><span class="ex-state" id="st-u4"></span></div>
+        <p class="ex-prompt">Vereinfache (<span class="math">a ≠ 0</span>): <span class="ex-big math"><span class="frac"><span class="num"><span class="c-base">a</span><sup class="c-exp">5</sup></span><span class="sr-only">/</span><span class="den"><span class="c-base">a</span><sup class="c-exp">5</sup></span></span> = ?</span></p>
+        <form class="ex-form" data-check="u4">
+          <label class="sr-only" for="in-u4">Ergebnis für a hoch 5 geteilt durch a hoch 5</label>
+          <input id="in-u4" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Zahl oder Potenz">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u4" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">a⁵ / a⁵ = a⁵⁻⁵ = a⁰. Und aus Abschnitt 2.1 weißt du: a⁰ = 1!</p>
+            <p class="math c-ok">Lösung: 1 (oder a⁰)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü5 -->
+      <article class="ex-card" data-ex="u5">
+        <div class="ex-head"><span class="ex-num">Übung 5 · Minus-Exponent</span><span class="ex-state" id="st-u5"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">4</span><sup class="c-exp">2</sup> : <span class="c-base">4</span><sup class="c-exp">5</sup> = <span class="c-base">4</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u5">
+          <label class="sr-only" for="in-u5">Gesuchter Exponent für 4 hoch 2 geteilt durch 4 hoch 5</label>
+          <input id="in-u5" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u5" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Immer erster minus zweiter Exponent: 2 − 5 = −3.</p>
+            <p class="math c-ok">Lösung: −3 (also 4⁻³ = 1/4³)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü6 -->
+      <article class="ex-card" data-ex="u6">
+        <div class="ex-head"><span class="ex-num">Übung 6 · Potenzieren</span><span class="ex-state" id="st-u6"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">3</span><sup class="c-exp">2</sup>)<sup class="c-exp">4</sup> = <span class="c-base">3</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u6">
+          <label class="sr-only" for="in-u6">Gesuchter Exponent für 3 hoch 2 in Klammern hoch 4</label>
+          <input id="in-u6" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u6" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">4 Päckchen mit je 2 Faktoren: Exponenten multiplizieren (2 · 4).</p>
+            <p class="math c-ok">Lösung: 8 (also 3⁸)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü7 -->
+      <article class="ex-card" data-ex="u7">
+        <div class="ex-head"><span class="ex-num">Übung 7 · Mit Variable</span><span class="ex-state" id="st-u7"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">x</span><sup class="c-exp">5</sup>)<sup class="c-exp">3</sup> = <span class="c-base">x</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-check="u7">
+          <label class="sr-only" for="in-u7">Gesuchter Exponent für x hoch 5 in Klammern hoch 3</label>
+          <input id="in-u7" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u7" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Potenz potenzieren: Exponenten multiplizieren (5 · 3).</p>
+            <p class="math c-ok">Lösung: 15 (also x¹⁵)</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü8 -->
+      <article class="ex-card" data-ex="u8">
+        <div class="ex-head"><span class="ex-num">Übung 8 · Achtung Falle!</span><span class="ex-state" id="st-u8"></span></div>
+        <p class="ex-prompt">Welche Umformung zu <span class="ex-big math"><span class="c-base">3</span><sup class="c-exp">2</sup> + <span class="c-base">3</span><sup class="c-exp">4</sup></span> stimmt?</p>
+        <div class="ex-choices" role="group" aria-label="Antwortmöglichkeiten für 3 hoch 2 plus 3 hoch 4" id="u8-choices">
+          <button type="button" class="ex-choice math" data-choice="add" aria-pressed="false">3² + 3⁴ = 3⁶</button>
+          <button type="button" class="ex-choice math" data-choice="mul" aria-pressed="false">3² + 3⁴ = 3⁸</button>
+          <button type="button" class="ex-choice math" data-choice="ok" aria-pressed="false">3² + 3⁴ = 9 + 81 = 90</button>
+        </div>
+        <p class="feedback" id="fb-u8" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">Zwischen den Potenzen steht ein Plus (+), kein Mal (·)! Darum erst einzeln ausrechnen.</p>
+            <p class="math c-ok">Lösung: 9 + 81 = 90</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- Ü9 -->
+      <article class="ex-card" data-ex="u9">
+        <div class="ex-head"><span class="ex-num">Übung 9 · Ausklammern</span><span class="ex-state" id="st-u9"></span></div>
+        <p class="ex-prompt">Klammere im Kopf aus: <span class="ex-big math"><span class="c-base">2</span><sup class="c-exp">−2</sup> · 7 + <span class="c-base">2</span><sup class="c-exp">−2</sup> · 5 = ?</span></p>
+        <form class="ex-form" data-check="u9">
+          <label class="sr-only" for="in-u9">Ergebnis für 2 hoch minus 2 mal 7 plus 2 hoch minus 2 mal 5</label>
+          <input id="in-u9" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Zahl eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-u9" role="status"></p>
+        <details>
+          <summary>Tipp &amp; Lösung</summary>
+          <div class="sol-body">
+            <p class="sol-note">2⁻² ausklammern: 2⁻² · (7 + 5) = (1/4) · 12.</p>
+            <p class="math c-ok">Lösung: 3</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 6: HAUSAUFGABEN MIT LÖSUNGSWORT (OHNE LÖSUNGEN) -->
+  <section class="block" id="hausaufgaben" aria-labelledby="h-hausaufgaben">
+    <p class="sec-label">Schritt 6 · Hausaufgaben</p>
+    <h2 id="h-hausaufgaben">Hausaufgaben: Knack das Lösungswort!</h2>
+    <p class="sec-intro">9 Aufgaben, minimal kniffliger als die Übungsrunde — aber alle noch komplett ohne Taschenrechner lösbar. Zu jedem Ergebnis gehört ein Buchstabe aus der Tabelle unten. Von <strong>H1 bis H9</strong> ergeben sie zusammen ein 9-Buchstaben-Lösungswort!</p>
+
+    <div class="hw-ribbon" id="hw-ribbon" aria-label="Lösungswort-Leiste mit 9 Feldern">
+      <div class="hw-ribbon-top">
+        <span>Fortschritt: <strong id="hw-score-read">0 von 9 Aufgaben gelöst</strong></span>
+        <span class="small">Jede gelöste Aufgabe deckt automatisch ihren Buchstaben auf.</span>
+      </div>
+      <div class="hw-slots" id="hw-slots">
+        <div class="hw-slot" id="hw-slot-h1"><span class="hw-slot-char">_</span><span class="hw-slot-num">H1</span></div>
+        <div class="hw-slot" id="hw-slot-h2"><span class="hw-slot-char">_</span><span class="hw-slot-num">H2</span></div>
+        <div class="hw-slot" id="hw-slot-h3"><span class="hw-slot-char">_</span><span class="hw-slot-num">H3</span></div>
+        <div class="hw-slot" id="hw-slot-h4"><span class="hw-slot-char">_</span><span class="hw-slot-num">H4</span></div>
+        <div class="hw-slot" id="hw-slot-h5"><span class="hw-slot-char">_</span><span class="hw-slot-num">H5</span></div>
+        <div class="hw-slot" id="hw-slot-h6"><span class="hw-slot-char">_</span><span class="hw-slot-num">H6</span></div>
+        <div class="hw-slot" id="hw-slot-h7"><span class="hw-slot-char">_</span><span class="hw-slot-num">H7</span></div>
+        <div class="hw-slot" id="hw-slot-h8"><span class="hw-slot-char">_</span><span class="hw-slot-num">H8</span></div>
+        <div class="hw-slot" id="hw-slot-h9"><span class="hw-slot-char">_</span><span class="hw-slot-num">H9</span></div>
+      </div>
+      <p class="hw-ribbon-status" id="hw-ribbon-status" aria-live="polite">Noch 9 Buchstaben offen — starte einfach mit H1 oder rechne erst im Heft!</p>
+    </div>
+
+    <div class="hw-grid">
+      <!-- H1 -->
+      <article class="ex-card" data-hw="h1">
+        <div class="ex-head"><span class="ex-num">H1 · Drei Potenzen</span><span class="ex-state" id="st-h1"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">3</span><sup class="c-exp">4</sup> · <span class="c-base">3</span><sup class="c-exp">−2</sup> · <span class="c-base">3</span><sup class="c-exp">5</sup> = <span class="c-base">3</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h1">
+          <label class="sr-only" for="in-h1">Gesuchter Exponent für H1: 3 hoch 4 mal 3 hoch minus 2 mal 3 hoch 5</label>
+          <input id="in-h1" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h1" role="status"></p>
+      </article>
+
+      <!-- H2 -->
+      <article class="ex-card" data-hw="h2">
+        <div class="ex-head"><span class="ex-num">H2 · Teilen mit Minus</span><span class="ex-state" id="st-h2"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">5</span><sup class="c-exp">4</sup> : <span class="c-base">5</span><sup class="c-exp">−2</sup> = <span class="c-base">5</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h2">
+          <label class="sr-only" for="in-h2">Gesuchter Exponent für H2: 5 hoch 4 geteilt durch 5 hoch minus 2</label>
+          <input id="in-h2" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h2" role="status"></p>
+      </article>
+
+      <!-- H3 -->
+      <article class="ex-card" data-hw="h3">
+        <div class="ex-head"><span class="ex-num">H3 · Bruch &amp; Kürzen</span><span class="ex-state" id="st-h3"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="frac"><span class="num"><span class="c-base">2</span><sup class="c-exp">6</sup> · <span class="c-base">2</span><sup class="c-exp">3</sup></span><span class="sr-only">/</span><span class="den"><span class="c-base">2</span><sup class="c-exp">4</sup></span></span> = <span class="c-base">2</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h3">
+          <label class="sr-only" for="in-h3">Gesuchter Exponent für H3: Bruch 2 hoch 6 mal 2 hoch 3 durch 2 hoch 4</label>
+          <input id="in-h3" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h3" role="status"></p>
+      </article>
+
+      <!-- H4 -->
+      <article class="ex-card" data-hw="h4">
+        <div class="ex-head"><span class="ex-num">H4 · Potenzieren mit Minus</span><span class="ex-state" id="st-h4"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">7</span><sup class="c-exp">−2</sup>)<sup class="c-exp">4</sup> = <span class="c-base">7</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h4">
+          <label class="sr-only" for="in-h4">Gesuchter Exponent für H4: 7 hoch minus 2 in Klammern hoch 4</label>
+          <input id="in-h4" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h4" role="status"></p>
+      </article>
+
+      <!-- H5 -->
+      <article class="ex-card" data-hw="h5">
+        <div class="ex-head"><span class="ex-num">H5 · Zwei Gesetze (·)</span><span class="ex-state" id="st-h5"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">x</span><sup class="c-exp">3</sup>)<sup class="c-exp">2</sup> · <span class="c-base">x</span><sup class="c-exp">4</sup> = <span class="c-base">x</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h5">
+          <label class="sr-only" for="in-h5">Gesuchter Exponent für H5: x hoch 3 in Klammern hoch 2 mal x hoch 4</label>
+          <input id="in-h5" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h5" role="status"></p>
+      </article>
+
+      <!-- H6 -->
+      <article class="ex-card" data-hw="h6">
+        <div class="ex-head"><span class="ex-num">H6 · Zwei Gesetze (:)</span><span class="ex-state" id="st-h6"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">a</span><sup class="c-exp">2</sup>)<sup class="c-exp">5</sup> : <span class="c-base">a</span><sup class="c-exp">7</sup> = <span class="c-base">a</span><sup class="c-exp">?</sup></span></p>
+        <form class="ex-form" data-hw-check="h6">
+          <label class="sr-only" for="in-h6">Gesuchter Exponent für H6: a hoch 2 in Klammern hoch 5 geteilt durch a hoch 7</label>
+          <input id="in-h6" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h6" role="status"></p>
+      </article>
+
+      <!-- H7 -->
+      <article class="ex-card" data-hw="h7">
+        <div class="ex-head"><span class="ex-num">H7 · Rückwärts potenzieren</span><span class="ex-state" id="st-h7"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math">(<span class="c-base">2</span><sup class="c-exp">3</sup>)<sup class="c-exp">?</sup> = <span class="c-base">2</span><sup class="c-exp">12</sup></span></p>
+        <form class="ex-form" data-hw-check="h7">
+          <label class="sr-only" for="in-h7">Gesuchter Exponent für H7: 2 hoch 3 in Klammern hoch Fragezeichen gleich 2 hoch 12</label>
+          <input id="in-h7" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h7" role="status"></p>
+      </article>
+
+      <!-- H8 -->
+      <article class="ex-card" data-hw="h8">
+        <div class="ex-head"><span class="ex-num">H8 · Rückwärts malnehmen</span><span class="ex-state" id="st-h8"></span></div>
+        <p class="ex-prompt">Welcher Exponent fehlt? <span class="ex-big math"><span class="c-base">4</span><sup class="c-exp">5</sup> · <span class="c-base">4</span><sup class="c-exp">?</sup> = <span class="c-base">4</span><sup class="c-exp">2</sup></span></p>
+        <form class="ex-form" data-hw-check="h8">
+          <label class="sr-only" for="in-h8">Gesuchter Exponent für H8: 4 hoch 5 mal 4 hoch Fragezeichen gleich 4 hoch 2</label>
+          <input id="in-h8" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Exponent eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h8" role="status"></p>
+      </article>
+
+      <!-- H9 -->
+      <article class="ex-card" data-hw="h9">
+        <div class="ex-head"><span class="ex-num">H9 · Ausklammern im Kopf</span><span class="ex-state" id="st-h9"></span></div>
+        <p class="ex-prompt">Berechne: <span class="ex-big math"><span class="c-base">3</span><sup class="c-exp">−2</sup> · 11 + <span class="c-base">3</span><sup class="c-exp">−2</sup> · 7 = ?</span></p>
+        <form class="ex-form" data-hw-check="h9">
+          <label class="sr-only" for="in-h9">Ergebnis für H9: 3 hoch minus 2 mal 11 plus 3 hoch minus 2 mal 7</label>
+          <input id="in-h9" name="ans" type="text" inputmode="text" autocomplete="off" placeholder="Zahl eingeben">
+          <button type="submit" class="btn primary">Prüfen</button>
+        </form>
+        <p class="feedback" id="fb-h9" role="status"></p>
+      </article>
+    </div>
+
+    <div class="lookup-panel" aria-labelledby="h-lookup">
+      <div class="lookup-head">
+        <h3 id="h-lookup">Zuordnungstabelle: Ergebnis → Buchstabe</h3>
+        <span class="small">Der Größe nach sortiert (Achtung: enthält auch 4 Stolperfallen-Werte!).</span>
+      </div>
+      <div class="lookup-grid">
+        <div class="lookup-tile" data-lookup="h4"><span class="lookup-val">−8</span><span class="lookup-letter">E</span></div>
+        <div class="lookup-tile"><span class="lookup-val">−6</span><span class="lookup-letter">A</span></div>
+        <div class="lookup-tile" data-lookup="h8"><span class="lookup-val">−3</span><span class="lookup-letter">N</span></div>
+        <div class="lookup-tile"><span class="lookup-val">−2</span><span class="lookup-letter">M</span></div>
+        <div class="lookup-tile" data-lookup="h9"><span class="lookup-val">2</span><span class="lookup-letter">K</span></div>
+        <div class="lookup-tile" data-lookup="h6"><span class="lookup-val">3</span><span class="lookup-letter">P</span></div>
+        <div class="lookup-tile" data-lookup="h7"><span class="lookup-val">4</span><span class="lookup-letter">U</span></div>
+        <div class="lookup-tile" data-lookup="h3"><span class="lookup-val">5</span><span class="lookup-letter">B</span></div>
+        <div class="lookup-tile" data-lookup="h2"><span class="lookup-val">6</span><span class="lookup-letter">Y</span></div>
+        <div class="lookup-tile" data-lookup="h1"><span class="lookup-val">7</span><span class="lookup-letter">C</span></div>
+        <div class="lookup-tile"><span class="lookup-val">8</span><span class="lookup-letter">S</span></div>
+        <div class="lookup-tile"><span class="lookup-val">9</span><span class="lookup-letter">T</span></div>
+        <div class="lookup-tile" data-lookup="h5"><span class="lookup-val">10</span><span class="lookup-letter">R</span></div>
+      </div>
+    </div>
+
+    <div class="word-check-box" id="word-check-box">
+      <h3>Lösungswort prüfen</h3>
+      <p class="small">Setz die 9 Buchstaben von <strong>H1 bis H9</strong> in der richtigen Reihenfolge zusammen und teste dein Wort:</p>
+      <form class="hw-word-form" id="hw-word-form">
+        <label class="sr-only" for="in-hw-word">Lösungswort aus den 9 Hausaufgaben eingeben</label>
+        <input id="in-hw-word" name="word" type="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="9 Buchstaben...">
+        <button type="submit" class="btn primary">Lösungswort prüfen</button>
+      </form>
+      <p class="feedback" id="fb-hw-word" role="status"></p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: MERKSATZ-SPICKZETTEL -->
+  <section class="block" id="spickzettel" aria-labelledby="h-spickzettel">
+    <p class="sec-label">Schritt 7 · Zum Mitnehmen</p>
+    <h2 id="h-spickzettel">Dein Merksatz-Spickzettel (2.2)</h2>
+    <p class="sec-intro">Mit diesen vier Karten sitzt das ganze Thema „Potenzen mit gleicher Basis“ — inklusive Ausklammern:</p>
+
+    <div class="cheat-grid">
+      <article class="cheat-card c1">
+        <span class="cheat-no">Gesetz 1 · Multiplizieren</span>
+        <div class="cheat-formula math"><span class="c-base">a</span><sup class="c-exp">m</sup> · <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m+n</sup></div>
+        <p>Gleiche Basis malnehmen → Exponenten <strong>addieren</strong>. Beispiel: <span class="math">3² · 3⁴ = 3⁶</span>.</p>
+      </article>
+
+      <article class="cheat-card c2">
+        <span class="cheat-no">Gesetz 2 · Dividieren</span>
+        <div class="cheat-formula math"><span class="c-base">a</span><sup class="c-exp">m</sup> : <span class="c-base">a</span><sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m−n</sup> &nbsp;<small>(a ≠ 0)</small></div>
+        <p>Gleiche Basis teilen → Exponenten <strong>subtrahieren</strong> (wie Kürzen im Bruch). Beispiel: <span class="math">3⁶ : 3² = 3⁴</span>.</p>
+      </article>
+
+      <article class="cheat-card c3">
+        <span class="cheat-no">Gesetz 3 · Potenz potenzieren</span>
+        <div class="cheat-formula math">(<span class="c-base">a</span><sup class="c-exp">m</sup>)<sup class="c-exp">n</sup> = <span class="c-base">a</span><sup class="c-exp">m·n</sup></div>
+        <p>Potenz hoch Potenz → Exponenten <strong>multiplizieren</strong>. Beispiel: <span class="math">(x⁴)² = x⁸</span>.</p>
+      </article>
+
+      <article class="cheat-card c4">
+        <span class="cheat-no">Trick 4 · Ausklammern bei + und −</span>
+        <div class="cheat-formula math">a<sup>−n</sup>·b + a<sup>−n</sup>·c = a<sup>−n</sup>·(b + c)</div>
+        <p>Bei <strong>+</strong> und <strong>−</strong> gelten keine Exponentengesetze — zieh den gemeinsamen Faktor einfach vor die Klammer!</p>
+      </article>
+    </div>
+
+    <div class="cheat-footer">
+      <span class="small">Noch Fragen zu <span class="math">a⁰ = 1</span> oder <span class="math">a⁻ⁿ = 1/aⁿ</span>? Schau kurz in Teil 2.1 rein.</span>
+      <div class="cheat-actions">
+        <a class="btn" href="/nachhilfe-potenzen/">← Zurück zu 2.1 Potenzen</a>
+        <button type="button" class="btn primary" id="print-btn">Spickzettel drucken</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>school.logge.top · Einfache Nachhilfe Mathematik</span>
+    <div class="foot-links">
+      <a href="/nachhilfe-potenzen/">← 2.1 Potenzen &amp; negative Exponenten</a>
+      <a href="/">Alle Fächer</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const el = id => document.getElementById(id);
+
+  function fmtSign(n) {
+    return n < 0 ? '−' + Math.abs(n) : String(n);
+  }
+
+  function powBigInt(baseNum, exp) {
+    let r = 1n;
+    const b = BigInt(baseNum);
+    for (let i = 0; i < exp; i++) r *= b;
+    return r;
+  }
+
+  function formatBigGrouped(big) {
+    const s = big.toString();
+    return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s;
+  }
+
+  function fracHTML(num, den, extra = '') {
+    const cls = extra ? 'frac ' + extra : 'frac';
+    return `<span class="${cls}"><span class="num">${num}</span><span class="sr-only">/</span><span class="den">${den}</span></span>`;
+  }
+
+  function isNumericBase(b) {
+    return /^\d+$/.test(b);
+  }
+
+  function numericValueNote(base, exp) {
+    if (!isNumericBase(base)) return '';
+    if (exp === 0) return ' (= 1)';
+    const bNum = Number(base);
+    if (exp > 0 && exp <= 8) {
+      return ` (= ${formatBigGrouped(powBigInt(bNum, exp))})`;
+    }
+    if (exp < 0 && Math.abs(exp) <= 6) {
+      return ` (= 1/${formatBigGrouped(powBigInt(bNum, Math.abs(exp)))})`;
+    }
+    return '';
+  }
+
+  function chipsHTML(base, count, cutFromIndex = Infinity) {
+    if (count === 0) return '<span class="factor-chip">1</span>';
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      if (i > 0) out.push('<span class="factor-dot">·</span>');
+      const cut = i >= cutFromIndex ? ' is-cut' : '';
+      out.push(`<span class="factor-chip${cut}">${base}</span>`);
+    }
+    return out.join('');
+  }
+
+  // =========================================================================
+  // 1. INTERACTIVE FAKTOREN-WERKBANK (MULTIPLIZIEREN & DIVIDIEREN)
+  // =========================================================================
+  const WB_MIN = -3;
+  const WB_MAX = 6;
+  let wbMode = 'mul';
+  let wbBase = '3';
+  let wbM = 2;
+  let wbN = 4;
+
+  const WB_PRESETS = {
+    'mul-book': { mode: 'mul', base: '3', m: 2, n: 4 },
+    'div-book': { mode: 'div', base: '3', m: 6, n: 2 },
+    'mul-neg':  { mode: 'mul', base: '3', m: 5, n: -2 },
+    'div-neg':  { mode: 'div', base: '3', m: 2, n: 5 }
+  };
+
+  function renderWorkbench() {
+    el('wb-m-out').textContent = fmtSign(wbM);
+    el('wb-n-out').textContent = fmtSign(wbN);
+    el('wb-m-dec').disabled = wbM <= WB_MIN;
+    el('wb-m-inc').disabled = wbM >= WB_MAX;
+    el('wb-n-dec').disabled = wbN <= WB_MIN;
+    el('wb-n-inc').disabled = wbN >= WB_MAX;
+
+    for (const btn of el('wb-modes').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === wbMode));
+    }
+    for (const btn of el('wb-base-btns').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.base === wbBase));
+    }
+    for (const btn of el('wb-presets').querySelectorAll('button')) {
+      const p = WB_PRESETS[btn.dataset.preset];
+      const match = p && p.mode === wbMode && p.base === wbBase && p.m === wbM && p.n === wbN;
+      btn.setAttribute('aria-pressed', String(Boolean(match)));
+    }
+
+    const b = wbBase;
+    const m = wbM;
+    const n = wbN;
+    const res = wbMode === 'mul' ? (m + n) : (m - n);
+    const opSym = wbMode === 'mul' ? '·' : ':';
+    const expExpr = wbMode === 'mul'
+      ? (n < 0 ? `${fmtSign(m)}+(${fmtSign(n)})` : `${fmtSign(m)}+${n}`)
+      : (n < 0 ? `${fmtSign(m)}−(${fmtSign(n)})` : `${fmtSign(m)}−${n}`);
+
+    let extraResult = '';
+    if (res === 0) {
+      extraResult = ' = <span class="c-ok">1</span>';
+    } else if (res < 0) {
+      extraResult = ' = ' + fracHTML('1', `<span class="c-base">${b}</span><sup class="c-exp">${Math.abs(res)}</sup>`, 'c-ok');
+    }
+
+    el('wb-eq').innerHTML =
+      `<span class="c-base">${b}</span><sup class="c-exp">${fmtSign(m)}</sup> ${opSym} ` +
+      `<span class="c-base">${b}</span><sup class="c-exp">${fmtSign(n)}</sup> = ` +
+      `<span class="c-base">${b}</span><sup class="c-exp">${expExpr}</sup> = ` +
+      `<span class="c-ok">${b}<sup>${fmtSign(res)}</sup></span>${extraResult}`;
+
+    const valNote = numericValueNote(b, res);
+
+    // Visual factor representation
+    if (wbMode === 'mul') {
+      if (m >= 0 && n >= 0) {
+        const cap1 = m === 1 ? '1 Faktor' : `${m} Faktoren`;
+        const cap2 = n === 1 ? '1 Faktor' : `${n} Faktoren`;
+        el('wb-visual').innerHTML = `
+          <div class="factor-groups">
+            <div class="factor-group">
+              <div class="factor-group-row">${chipsHTML(b, m)}</div>
+              <span class="factor-group-cap">${m === 0 ? `${b}⁰ = 1` : cap1}</span>
+            </div>
+            <span class="factor-op">·</span>
+            <div class="factor-group g2">
+              <div class="factor-group-row">${chipsHTML(b, n)}</div>
+              <span class="factor-group-cap">${n === 0 ? `${b}⁰ = 1` : cap2}</span>
+            </div>
+          </div>`;
+        const resWord = res === 1 ? '1 Faktor' : `${res} gleiche Faktoren`;
+        el('wb-explain').innerHTML = `<strong>Darum addieren wir:</strong> Erst ${m} ${m === 1 ? 'Faktor' : 'Faktoren'}, dann noch ${n} ${n === 1 ? 'Faktor' : 'Faktoren'} dazu → zusammen ${m} + ${n} = ${resWord} → <span class="math">${b}<sup>${fmtSign(res)}</sup></span>${valNote}.`;
+      } else {
+        // Negative exponent in multiplication: show as fraction with cancellation when one is positive and one is negative
+        if ((m >= 0 && n < 0) || (m < 0 && n >= 0)) {
+          const topCount = m >= 0 ? m : n;
+          const botCount = m < 0 ? Math.abs(m) : Math.abs(n);
+          const cutPairs = Math.min(topCount, botCount);
+          const topCutFrom = topCount - cutPairs;
+          const botCutFrom = botCount - cutPairs;
+          el('wb-visual').innerHTML = `
+            <div class="cut-frac">
+              <div class="cut-row">${chipsHTML(b, topCount, topCutFrom)}</div>
+              <div class="cut-bar" aria-hidden="true"></div>
+              <div class="cut-row">${chipsHTML(b, botCount, botCutFrom)}</div>
+            </div>
+            <div class="cut-legend">
+              <span class="leg-cut">Durchgestrichen = gekürzt (${cutPairs}×)</span>
+              <span class="leg-stay">Übrig: ${res >= 0 ? `${res} oben` : `${Math.abs(res)} im Nenner`}</span>
+            </div>`;
+          el('wb-explain').innerHTML = `<strong>Auch mit negativem Exponenten klappt das Gesetz:</strong> Der negative Exponent schiebt ${botCount} ${botCount === 1 ? 'Faktor' : 'Faktoren'} in den Nenner (Regel 2.1). Nach dem Kürzen bleibt genau <span class="math">${expExpr} = ${fmtSign(res)}</span> → <span class="math">${b}<sup>${fmtSign(res)}</sup></span>${valNote}.`;
+        } else {
+          // Both negative
+          const totalBot = Math.abs(m) + Math.abs(n);
+          el('wb-visual').innerHTML = `
+            <div class="cut-frac">
+              <div class="cut-row"><span class="factor-chip">1</span></div>
+              <div class="cut-bar" aria-hidden="true"></div>
+              <div class="cut-row">${chipsHTML(b, totalBot)}</div>
+            </div>`;
+          el('wb-explain').innerHTML = `<strong>Beide Exponenten negativ:</strong> Beide Potenzen stehen im Nenner — dort kommen ${Math.abs(m)} + ${Math.abs(n)} = ${totalBot} Faktoren zusammen → <span class="math">${b}<sup>${fmtSign(res)}</sup> = 1/${b}<sup>${totalBot}</sup></span>${valNote}.`;
+        }
+      }
+    } else {
+      // Division mode
+      if (m >= 0 && n >= 0) {
+        const cutPairs = Math.min(m, n);
+        const topCutFrom = m - cutPairs;
+        const botCutFrom = n - cutPairs;
+        el('wb-visual').innerHTML = `
+          <div class="cut-frac">
+            <div class="cut-row">${chipsHTML(b, m, topCutFrom)}</div>
+            <div class="cut-bar" aria-hidden="true"></div>
+            <div class="cut-row">${chipsHTML(b, n, botCutFrom)}</div>
+          </div>
+          <div class="cut-legend">
+            <span class="leg-cut">Durchgestrichen = weggekürzt (${cutPairs}×)</span>
+            <span class="leg-stay">${res > 0 ? `Übrig: ${res} im Zähler` : res === 0 ? 'Alles weggekürzt → 1' : `Übrig: ${Math.abs(res)} im Nenner`}</span>
+          </div>`;
+        if (res > 0) {
+          const mTxt = m === 1 ? '1 Faktor' : `${m} Faktoren`;
+          const nTxt = n === 1 ? '1 Faktor' : `${n} Faktoren`;
+          const resTxt = res === 1 ? 'bleibt 1 Faktor' : `bleiben ${res} Faktoren`;
+          el('wb-explain').innerHTML = `<strong>Wie im Heft mit Kürzen:</strong> Von ${mTxt} oben kürzen sich ${cutPairs} gegen die ${nTxt} unten weg. Es ${resTxt} übrig (${m} − ${n} = ${res}) → <span class="math">${b}<sup>${res}</sup></span>${valNote}.`;
+        } else if (res === 0) {
+          el('wb-explain').innerHTML = `<strong>Alles kürzt sich weg!</strong> Oben und unten stehen gleich viele Faktoren (${m}). Übrig bleibt genau <span class="math">${b}<sup>0</sup> = 1</span> — genau wie in Abschnitt 2.1 (für Basis ≠ 0)!`;
+        } else {
+          const rem = Math.abs(res);
+          const remTxt = rem === 1 ? 'bleibt 1 Faktor' : `bleiben ${rem} Faktoren`;
+          el('wb-explain').innerHTML = `<strong>Verbindung zu Abschnitt 2.1:</strong> Oben kürzen sich alle ${m} ${m === 1 ? 'Faktor' : 'Faktoren'} weg, unten ${remTxt} im Nenner stehen → <span class="math">1/${b}<sup>${rem}</sup> = ${b}<sup>${fmtSign(res)}</sup></span>${valNote}.`;
+        }
+      } else {
+        // Division with at least one negative exponent
+        const noteNeg = n < 0
+          ? `Durch ${b}<sup>${fmtSign(n)}</sup> teilen heißt mit ${b}<sup>${Math.abs(n)}</sup> malnehmen — Minus mal Minus wird Plus: ${fmtSign(m)} − (${fmtSign(n)}) = ${fmtSign(m)} + ${Math.abs(n)} = ${fmtSign(res)}!`
+          : `Wir subtrahieren die Exponenten: ${fmtSign(m)} − ${n} = ${fmtSign(res)}.`;
+        el('wb-visual').innerHTML = `
+          <div class="cut-frac">
+            <div class="cut-row"><span class="factor-chip"><span>${b}<sup>${fmtSign(m)}</sup></span></span></div>
+            <div class="cut-bar" aria-hidden="true"></div>
+            <div class="cut-row"><span class="factor-chip"><span>${b}<sup>${fmtSign(n)}</sup></span></span></div>
+          </div>`;
+        el('wb-explain').innerHTML = `<strong>Regel gilt auch bei negativen Exponenten:</strong> ${noteNeg} Ergebnis: <span class="math">${b}<sup>${fmtSign(res)}</sup></span>${valNote}.`;
+      }
+    }
+  }
+
+  for (const btn of el('wb-modes').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      wbMode = btn.dataset.mode;
+      if (wbMode === 'div' && wbM === 2 && wbN === 4) { wbM = 6; wbN = 2; }
+      else if (wbMode === 'mul' && wbM === 6 && wbN === 2) { wbM = 2; wbN = 4; }
+      renderWorkbench();
+    });
+  }
+  for (const btn of el('wb-base-btns').querySelectorAll('button')) {
+    btn.addEventListener('click', () => { wbBase = btn.dataset.base; renderWorkbench(); });
+  }
+  for (const btn of el('wb-presets').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      const p = WB_PRESETS[btn.dataset.preset];
+      if (!p) return;
+      wbMode = p.mode; wbBase = p.base; wbM = p.m; wbN = p.n;
+      renderWorkbench();
+    });
+  }
+  el('wb-m-dec').addEventListener('click', () => { if (wbM > WB_MIN) { wbM--; renderWorkbench(); } });
+  el('wb-m-inc').addEventListener('click', () => { if (wbM < WB_MAX) { wbM++; renderWorkbench(); } });
+  el('wb-n-dec').addEventListener('click', () => { if (wbN > WB_MIN) { wbN--; renderWorkbench(); } });
+  el('wb-n-inc').addEventListener('click', () => { if (wbN < WB_MAX) { wbN++; renderWorkbench(); } });
+  renderWorkbench();
+
+  // =========================================================================
+  // 2. PÄCKCHEN-BAUKASTEN: (a^m)^n = a^(m*n)
+  // =========================================================================
+  let pkBase = 'x';
+  let pkM = 4;
+  let pkN = 2;
+
+  function renderPackets() {
+    el('pk-m-out').textContent = String(pkM);
+    el('pk-n-out').textContent = String(pkN);
+    el('pk-m-dec').disabled = pkM <= 1;
+    el('pk-m-inc').disabled = pkM >= 5;
+    el('pk-n-dec').disabled = pkN <= 1;
+    el('pk-n-inc').disabled = pkN >= 4;
+
+    for (const btn of el('pk-base-btns').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.base === pkBase));
+    }
+    const curKey = `${pkBase}:${pkM}:${pkN}`;
+    for (const btn of el('pk-presets').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pk === curKey));
+    }
+
+    const total = pkM * pkN;
+    const repeated = Array(pkN).fill(`${pkBase}<sup>${pkM}</sup>`).join(' · ');
+    const valNote = numericValueNote(pkBase, total);
+
+    el('pk-eq').innerHTML =
+      `(<span class="c-base">${pkBase}</span><sup class="c-exp">${pkM}</sup>)<sup class="c-exp">${pkN}</sup> = ` +
+      `${repeated} = <span class="c-base">${pkBase}</span><sup class="c-exp">${pkM}·${pkN}</sup> = ` +
+      `<span class="c-ok">${pkBase}<sup>${total}</sup></span>`;
+
+    const packets = [];
+    for (let p = 0; p < pkN; p++) {
+      if (p > 0) packets.push('<span class="factor-op">·</span>');
+      packets.push(`
+        <div class="packet-box">
+          <div class="packet-box-chips">${chipsHTML(pkBase, pkM)}</div>
+          <span class="packet-box-cap">Päckchen ${p + 1} (${pkBase}<sup>${pkM}</sup>)</span>
+        </div>`);
+    }
+    el('pk-visual').innerHTML = `<div class="packet-wrap">${packets.join('')}</div>`;
+
+    const wrongSum = pkM + pkN;
+    const notAdd = wrongSum !== total ? ` (nicht ${pkM} + ${pkN} = ${wrongSum}!)` : '';
+    const perPack = pkN === 1 ? `mit ${pkM}` : `mit je ${pkM}`;
+    el('pk-explain').innerHTML =
+      `<strong>Darum multiplizieren wir:</strong> Du hast ${pkN} Päckchen ${perPack} ${pkM === 1 ? 'Faktor' : 'Faktoren'} — insgesamt also ${pkM} · ${pkN} = ${total} ${total === 1 ? 'Faktor' : 'Faktoren'} → <span class="math">${pkBase}<sup>${total}</sup></span>${valNote}${notAdd}.`;
+  }
+
+  for (const btn of el('pk-base-btns').querySelectorAll('button')) {
+    btn.addEventListener('click', () => { pkBase = btn.dataset.base; renderPackets(); });
+  }
+  for (const btn of el('pk-presets').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      const [b, m, n] = btn.dataset.pk.split(':');
+      pkBase = b; pkM = Number(m); pkN = Number(n);
+      renderPackets();
+    });
+  }
+  el('pk-m-dec').addEventListener('click', () => { if (pkM > 1) { pkM--; renderPackets(); } });
+  el('pk-m-inc').addEventListener('click', () => { if (pkM < 5) { pkM++; renderPackets(); } });
+  el('pk-n-dec').addEventListener('click', () => { if (pkN > 1) { pkN--; renderPackets(); } });
+  el('pk-n-inc').addEventListener('click', () => { if (pkN < 4) { pkN++; renderPackets(); } });
+  renderPackets();
+
+  // =========================================================================
+  // 3. HEFTAUFGABEN STEPPER (a, b, c, d, Nr. 4)
+  // =========================================================================
+  const HEFT_DATA = {
+    a: {
+      title: 'Aufgabe a) Schritt für Schritt',
+      steps: [
+        { lbl: '1 · Gemeinsamer Faktor', expr: '<span class="hl-fac">3<sup>−3</sup></span> · 2<sup>6</sup> + <span class="hl-fac">3<sup>−3</sup></span> · 8<sup>5</sup>', sub: '3⁻³ steckt in beiden Summanden', note: 'In beiden Summanden steht derselbe Faktor 3⁻³. Statt ihn zweimal zu berechnen, klammern wir ihn einfach aus!' },
+        { lbl: '2 · Ausklammern', expr: '<span class="hl-fac">3<sup>−3</sup></span> · (2<sup>6</sup> + 8<sup>5</sup>)', sub: 'Einmal vor die Klammer ziehen', note: 'Zieh 3⁻³ vor die Klammer — in der Klammer bleiben 2⁶ + 8⁵ übrig.' },
+        { lbl: '3 · Bruch & Klammer', expr: `${fracHTML('1', '3<sup>3</sup>')} · (64 + 32 768) = ${fracHTML('1', '27')} · 32 832`, sub: 'Regel aus 2.1 anwenden', note: '3⁻³ = 1/3³ = 1/27, und in der Klammer gilt 2⁶ = 64 sowie 8⁵ = 32 768 → zusammen 32 832.' },
+        { lbl: '4 · Ergebnis', expr: '<span class="c-ok">= 1216</span>', sub: 'Geht exakt auf!', note: '32 832 : 27 = 1216 — exakt ohne Rest, genauso wie in deinem Heft!' }
+      ],
+      check: ''
+    },
+    b: {
+      title: 'Aufgabe b) Schritt für Schritt',
+      steps: [
+        { lbl: '1 · Gemeinsamer Faktor', expr: '<span class="hl-fac">2<sup>−5</sup></span> · 9<sup>4</sup> + <span class="hl-fac">2<sup>−5</sup></span> · 7<sup>4</sup> − <span class="hl-fac">2<sup>−5</sup></span> · 5<sup>4</sup> − <span class="hl-fac">2<sup>−5</sup></span> · 3<sup>4</sup>', sub: 'Alle 4 Terme enthalten 2⁻⁵', note: 'Alle vier Summanden haben den gemeinsamen Faktor 2⁻⁵. Achte gut auf die beiden Minuszeichen vor 5⁴ und 3⁴!' },
+        { lbl: '2 · Ausklammern', expr: '<span class="hl-fac">2<sup>−5</sup></span> · (9<sup>4</sup> + 7<sup>4</sup> − 5<sup>4</sup> − 3<sup>4</sup>)', sub: 'Vorzeichen genau mitnehmen', note: '2⁻⁵ kommt einmal vor die Klammer. Innen stehen die vier vierten Potenzen mit ihren richtigen Vorzeichen.' },
+        { lbl: '3 · Bruch & Klammer', expr: `${fracHTML('1', '2<sup>5</sup>')} · (6561 + 2401 − 625 − 81) = ${fracHTML('1', '32')} · 8256`, sub: 'Potenzen ausrechnen & zusammenfassen', note: '2⁻⁵ = 1/32, und 6561 + 2401 − 625 − 81 ergibt exakt 8256.' },
+        { lbl: '4 · Ergebnis', expr: '<span class="c-ok">= 258</span>', sub: 'Geht exakt auf!', note: '8256 : 32 = 258 — völlig exakt ohne Nachkommastellen!' }
+      ],
+      check: '<strong>Kleiner Heft-Check:</strong> In deinem Heft stand in der Klammerzeile versehentlich <span class="math">+ 5⁴</span> statt <span class="math">− 5⁴</span> — auf der nächsten Zeile hast du aber richtig <span class="math">− 625</span> gerechnet! Außerdem ist <span class="math">8256 : 32 = 258</span> exakt (<span class="math">=</span> statt <span class="math">≈</span>).'
+    },
+    c: {
+      title: 'Aufgabe c) Schritt für Schritt',
+      steps: [
+        { lbl: '1 · Aufgabe ansehen', expr: '<span class="hl-fac">11<sup>−6</sup></span> · (10<sup>5</sup> + 8<sup>5</sup> + 7<sup>5</sup>)', sub: 'Hier ist schon ausgeklammert!', note: 'Praktisch: 11⁻⁶ steht schon fertig vor der Klammer. Wir rechnen erst die Klammer aus.' },
+        { lbl: '2 · Potenzen berechnen', expr: `${fracHTML('1', '11<sup>6</sup>')} · (100 000 + 32 768 + 16 807)`, sub: '11⁻⁶ als Bruch schreiben', note: '10⁵ = 100 000, 8⁵ = 32 768 und 7⁵ = 16 807.' },
+        { lbl: '3 · Zusammenfassen', expr: `${fracHTML('1', '1 771 561')} · 149 575`, sub: '11⁶ = 1 771 561', note: 'Die Summe in der Klammer ist 149 575. Jetzt multiplizieren wir mit 1 / 1 771 561 (also 149 575 : 1 771 561).' },
+        { lbl: '4 · Ergebnis', expr: '<span class="c-ok">≈ 0,0844</span>', sub: 'Auf 4 Nachkommastellen gerundet', note: '149 575 / 1 771 561 ≈ 0,084431 → gerundet 0,0844!' }
+      ],
+      check: '<strong>Kleiner Heft-Check:</strong> In deinem Heft hat sich in der vorletzten Zeile ein <span class="math">:</span> statt <span class="math">·</span> vor <span class="math">149 575</span> geschlichen — im Taschenrechner hast du aber richtig multipliziert und genau <span class="math">≈ 0,0844</span> erhalten!'
+    },
+    d: {
+      title: 'Aufgabe d) Schritt für Schritt',
+      steps: [
+        { lbl: '1 · Gemeinsamer Faktor', expr: '<span class="hl-fac">0,05<sup>−2</sup></span> · 0,2<sup>8</sup> + <span class="hl-fac">0,05<sup>−2</sup></span> · 0,7<sup>8</sup>', sub: '0,05⁻² steckt zweimal drin', note: 'Auch bei Dezimalzahlen funktioniert Ausklammern genau gleich: 0,05⁻² steht in beiden Summanden.' },
+        { lbl: '2 · Ausklammern', expr: '<span class="hl-fac">0,05<sup>−2</sup></span> · (0,2<sup>8</sup> + 0,7<sup>8</sup>)', sub: '0,05⁻² vor die Klammer', note: 'Jetzt berechnen wir 0,05⁻² = 1/0,05² und die beiden achten Potenzen in der Klammer.' },
+        { lbl: '3 · Bruch & Klammer', expr: `${fracHTML('1', '0,0025')} · (0,00000256 + 0,05764801)`, sub: '1 / 0,0025 = 400', note: '0,05² = 0,0025 (also 1/0,0025 = 400). In der Klammer addieren wir zu 0,05765057.' },
+        { lbl: '4 · Ergebnis', expr: '<span class="c-ok">= 400 · 0,05765057 = 23,060228</span>', sub: 'Exaktes Ergebnis!', note: '400 · 0,05765057 ergibt exakt 23,060228 — genau dein Ergebnis im Heft!' }
+      ],
+      check: '<strong>Kleiner Heft-Check:</strong> <span class="math">0,2⁸ = 0,00000256</span> hat 5 Nullen nach dem Komma. In der Zwischenzeile im Heft fehlte beim Abschreiben eine Null, aber deine Summe <span class="math">0,05765057</span> und das Endergebnis <span class="math">23,060228</span> stimmen perfekt!'
+    },
+    '4': {
+      title: 'Aufgabe 4 (Warm-up) Schritt für Schritt',
+      steps: [
+        { lbl: '1 · Aufgabe ansehen', expr: '3,2<sup>4</sup> · 8,5<sup>−1</sup> + 4,6<sup>−3</sup>', sub: 'Kein gemeinsamer Faktor', note: 'Hier gibt es keinen gemeinsamen Faktor zum Ausklammern — wir wenden direkt die Bruch-Regel aus 2.1 an.' },
+        { lbl: '2 · Negative Exponenten', expr: `3,2<sup>4</sup> · ${fracHTML('1', '8,5<sup>1</sup>')} + ${fracHTML('1', '4,6<sup>3</sup>')}`, sub: 'a⁻ⁿ = 1/aⁿ', note: 'Aus 8,5⁻¹ wird 1/8,5 und aus 4,6⁻³ wird 1/4,6³.' },
+        { lbl: '3 · Potenzen ausrechnen', expr: `104,8576 · ${fracHTML('1', '8,5')} + ${fracHTML('1', '97,336')}`, sub: 'Punkt vor Strich', note: '3,2⁴ = 104,8576 und 4,6³ = 97,336. Erst den ersten Summanden ausrechnen (≈ 12,3362), dann den zweiten (≈ 0,0103).' },
+        { lbl: '4 · Ergebnis', expr: '<span class="c-ok">≈ 12,3362 + 0,0103 ≈ 12,3465</span>', sub: 'Gerundet auf 4 Stellen', note: 'Zusammen ergibt das ≈ 12,3465 — genauso wie in deinem Heft!' }
+      ],
+      check: ''
+    }
+  };
+
+  let curHeft = 'a';
+  let curStep = 0;
+
+  function renderHeftStepper() {
+    const task = HEFT_DATA[curHeft];
+    el('stepper-heading').textContent = task.title;
+    el('stepper-progress').textContent = `Schritt ${curStep + 1} von 4`;
+    for (let i = 0; i < 4; i++) {
+      const s = task.steps[i];
+      el(`ch-lbl-${i}`).textContent = s.lbl;
+      el(`ch-expr-${i}`).innerHTML = s.expr;
+      el(`ch-sub-${i}`).textContent = s.sub;
+    }
+    el('stepper-note').textContent = task.steps[curStep].note;
+
+    const chk = el('stepper-check');
+    if (task.check && curStep >= 1) {
+      chk.innerHTML = task.check;
+      chk.hidden = false;
+    } else {
+      chk.hidden = true;
+    }
+
+    for (const card of el('stepper-chain').querySelectorAll('.chain-card')) {
+      const idx = Number(card.dataset.step);
+      card.classList.toggle('is-hidden-step', idx > curStep);
+      card.classList.toggle('is-current', idx === curStep);
+    }
+    el('step-prev').disabled = curStep === 0;
+    el('step-next').disabled = curStep === 3;
+    el('step-next').textContent = curStep === 3 ? 'Fertig ✓' : 'Nächster Schritt →';
+
+    for (const btn of el('heft-tabs').querySelectorAll('button')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.heft === curHeft));
+    }
+  }
+
+  for (const btn of el('heft-tabs').querySelectorAll('button')) {
+    btn.addEventListener('click', () => {
+      curHeft = btn.dataset.heft;
+      curStep = 0;
+      renderHeftStepper();
+    });
+  }
+  el('step-prev').addEventListener('click', () => { if (curStep > 0) { curStep--; renderHeftStepper(); } });
+  el('step-next').addEventListener('click', () => { if (curStep < 3) { curStep++; renderHeftStepper(); } });
+  el('step-all').addEventListener('click', () => { curStep = 3; renderHeftStepper(); });
+  renderHeftStepper();
+
+  // =========================================================================
+  // 4. PRACTICE EXERCISES (9 CALCULATOR-FREE TASKS)
+  // =========================================================================
+  function gcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a || 1n;
+  }
+
+  function parseDecimalToFrac(str) {
+    const clean = str.replace(/\s+/g, '');
+    if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(clean)) return null;
+    const neg = clean.startsWith('-');
+    const body = clean.replace(/^[+-]/, '');
+    const parts = body.split('.');
+    const intPart = parts[0] || '0';
+    const fracPart = parts[1] || '';
+    const digits = BigInt(intPart + fracPart);
+    const den = powBigInt(10, fracPart.length);
+    return [neg ? -digits : digits, den];
+  }
+
+  function parseExactRational(raw) {
+    const norm = raw.trim()
+      .replace(/[−–]/g, '-')
+      .replace(/,/g, '.')
+      .replace(/:/g, '/');
+    if (!norm) return { empty: true };
+    if (norm.includes('/')) {
+      const parts = norm.split('/');
+      if (parts.length !== 2) return null;
+      const left = parseDecimalToFrac(parts[0]);
+      const right = parseDecimalToFrac(parts[1]);
+      if (!left || !right) return null;
+      if (right[0] === 0n) return { zeroDiv: true };
+      let n = left[0] * right[1];
+      let d = left[1] * right[0];
+      if (d < 0n) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+    const single = parseDecimalToFrac(norm);
+    if (!single) return null;
+    const g = gcd(single[0], single[1]);
+    return { n: single[0] / g, d: single[1] / g };
+  }
+
+  function eqFrac(parsed, n, d) {
+    return parsed && !parsed.empty && !parsed.zeroDiv && parsed.n === BigInt(n) && parsed.d === BigInt(d);
+  }
+
+  const EXERCISES = {
+    u1: {
+      n: 7, d: 1,
+      okMsg: 'Richtig! 2³ · 2⁴ = 2³⁺⁴ = 2⁷.',
+      traps: [
+        { check: p => eqFrac(p, 12, 1), msg: 'Nicht multiplizieren! Wenn zwei Potenzen mit gleicher Basis malgenommen werden, addierst du die Exponenten: 3 + 4.' },
+        { check: p => eqFrac(p, 1, 1) || eqFrac(p, -1, 1), msg: 'Bei Mal (·) werden die Exponenten addiert, nicht subtrahiert!' },
+        { check: p => eqFrac(p, 128, 1), msg: '2⁷ = 128 stimmt zwar als Wert, aber hier ist nur der Exponent oben rechts gesucht!' }
+      ],
+      fallback: 'Gleiche Basis mit Mal (·) → Exponenten addieren: 3 + 4.'
+    },
+    u2: {
+      n: 4, d: 1,
+      okMsg: 'Super! 5⁶ · 5⁻² = 5⁶⁺⁽⁻²⁾ = 5⁴.',
+      traps: [
+        { check: p => eqFrac(p, 8, 1), msg: 'Achte auf das Minus bei −2! Rechne 6 + (−2) = 6 − 2.' },
+        { check: p => eqFrac(p, -12, 1) || eqFrac(p, 12, 1), msg: 'Nicht multiplizieren! Bei gleicher Basis mit Mal (·) werden die Exponenten addiert: 6 + (−2).' },
+        { check: p => eqFrac(p, -4, 1), msg: 'Vorzeichen prüfen: 6 ist größer als 2, also bleibt 6 + (−2) positiv!' }
+      ],
+      fallback: 'Addiere die beiden Exponenten: 6 + (−2).'
+    },
+    u3: {
+      n: 5, d: 1,
+      okMsg: 'Genau! 7⁸ : 7³ = 7⁸⁻³ = 7⁵.',
+      traps: [
+        { check: p => eqFrac(p, 11, 1), msg: '11 wäre für Mal (·)! Bei der Division (:) subtrahierst du die Exponenten: 8 − 3.' },
+        { check: p => eqFrac(p, 24, 1), msg: 'Nicht multiplizieren — bei der Division werden die Exponenten subtrahiert!' },
+        { check: p => eqFrac(p, -5, 1), msg: 'Reihenfolge beachten: erster minus zweiter Exponent (8 − 3).' }
+      ],
+      fallback: 'Gleiche Basis mit Geteilt (:) → Exponenten subtrahieren: 8 − 3.'
+    },
+    u4: {
+      custom(raw) {
+        const clean = raw.trim().toLowerCase().replace(/\s+/g, '');
+        if (!clean) return { type: 'hint', msg: 'Trag erst eine Zahl oder Potenz ein.' };
+        if (clean === 'a^0' || clean === 'a⁰' || clean === 'a0') {
+          return { type: 'ok', msg: 'Richtig! a⁵ / a⁵ = a⁵⁻⁵ = a⁰ — und nach Regel 2.1 ist a⁰ = 1!' };
+        }
+        const p = parseExactRational(raw);
+        if (eqFrac(p, 1, 1)) {
+          return { type: 'ok', msg: 'Perfekt! Alle 5 Faktoren kürzen sich weg: a⁵ / a⁵ = a⁰ = 1.' };
+        }
+        if (eqFrac(p, 0, 1)) {
+          return { type: 'hint', msg: 'Typische Falle! Beim Kürzen von a⁵ / a⁵ bleibt nicht 0, sondern a⁰ = 1 übrig!' };
+        }
+        if (clean === 'a' || clean === 'a^1' || clean === 'a¹') {
+          return { type: 'hint', msg: 'Es bleibt kein einzelnes a stehen — oben und unten kürzen sich alle fünf a komplett weg!' };
+        }
+        return { type: 'hint', msg: 'Tipp: Subtrahiere die Exponenten (5 − 5 = 0) — was ergibt a⁰ nach Abschnitt 2.1?' };
+      }
+    },
+    u5: {
+      n: -3, d: 1,
+      okMsg: 'Klasse! 4² : 4⁵ = 4²⁻⁵ = 4⁻³ (= 1/4³).',
+      traps: [
+        { check: p => eqFrac(p, 3, 1), msg: 'Achte auf die Reihenfolge! Immer erster minus zweiter Exponent: 2 − 5 ist negativ!' },
+        { check: p => eqFrac(p, 7, 1), msg: 'Bei der Division werden die Exponenten subtrahiert (2 − 5), nicht addiert!' },
+        { check: p => eqFrac(p, 10, 1) || eqFrac(p, -10, 1), msg: 'Nicht multiplizieren — bei der Division subtrahierst du: 2 − 5.' }
+      ],
+      fallback: 'Rechne erster minus zweiter Exponent: 2 − 5.'
+    },
+    u6: {
+      n: 8, d: 1,
+      okMsg: 'Stark! (3²)⁴ = 3²·⁴ = 3⁸.',
+      traps: [
+        { check: p => eqFrac(p, 6, 1), msg: 'Nicht addieren! Bei (3²)⁴ wird eine Potenz potenziert (4 Päckchen à 2 Faktoren) — Exponenten multiplizieren: 2 · 4.' },
+        { check: p => eqFrac(p, 16, 1), msg: 'Fast — rechne 2 · 4 (Exponenten multiplizieren), nicht 2⁴!' }
+      ],
+      fallback: 'Bei „Potenz hoch Potenz“ multiplizierst du die Exponenten: 2 · 4.'
+    },
+    u7: {
+      n: 15, d: 1,
+      okMsg: 'Top! (x⁵)³ = x⁵·³ = x¹⁵.',
+      traps: [
+        { check: p => eqFrac(p, 8, 1), msg: '8 wäre x⁵ · x³! Bei (x⁵)³ hast du 3 Päckchen mit je 5 Faktoren → Exponenten multiplizieren: 5 · 3.' },
+        { check: p => eqFrac(p, 125, 1), msg: 'Rechne 5 · 3, nicht 5³!' }
+      ],
+      fallback: 'Potenz potenzieren: Multipliziere die beiden Exponenten (5 · 3).'
+    },
+    u9: {
+      n: 3, d: 1,
+      okMsg: 'Volltreffer! 2⁻² · (7 + 5) = (1/4) · 12 = 3.',
+      traps: [
+        { check: p => eqFrac(p, 12, 1), msg: 'Die Klammer (7 + 5 = 12) stimmt schon! Jetzt noch mal 2⁻² (= 1/4) rechnen: 12 · 1/4.' },
+        { check: p => eqFrac(p, 48, 1), msg: 'Fast! 2⁻² ist 1/4 (geteilt durch 4), nicht mal 4!' },
+        { check: p => eqFrac(p, -3, 1) || eqFrac(p, -48, 1), msg: 'Achte auf das Vorzeichen: 2⁻² = +1/4 (positiver Bruch!).' }
+      ],
+      fallback: 'Klammere 2⁻² aus: 2⁻² · (7 + 5). Was ist 2⁻² als Bruch, und was ergibt das mal 12?'
+    }
+  };
+
+  const solvedSet = new Set();
+
+  function updateScore() {
+    el('score-read').textContent = `${solvedSet.size} von 9 gelöst`;
+  }
+
+  function markSolved(key) {
+    solvedSet.add(key);
+    const card = document.querySelector(`[data-ex="${key}"]`);
+    if (card) card.classList.add('is-solved');
+    const st = el('st-' + key);
+    if (st) st.textContent = '✓ Gelöst';
+    updateScore();
+  }
+
+  for (const form of document.querySelectorAll('form[data-check]')) {
+    const key = form.dataset.check;
+    const fb = el('fb-' + key);
+    const input = form.querySelector('input');
+
+    input.addEventListener('input', () => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const spec = EXERCISES[key];
+
+      if (spec.custom) {
+        const res = spec.custom(input.value);
+        fb.className = 'feedback ' + res.type;
+        fb.textContent = res.msg;
+        if (res.type === 'ok') markSolved(key);
+        return;
+      }
+
+      const parsed = parseExactRational(input.value);
+      if (!parsed || parsed.empty) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Trag erst eine Zahl ein.';
+        return;
+      }
+      if (parsed.zeroDiv) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Durch 0 darf man nicht teilen — prüfe deine Eingabe.';
+        return;
+      }
+      if (eqFrac(parsed, spec.n, spec.d)) {
+        fb.className = 'feedback ok';
+        fb.textContent = spec.okMsg;
+        markSolved(key);
+        return;
+      }
+      for (const trap of spec.traps) {
+        if (trap.check(parsed)) {
+          fb.className = 'feedback hint';
+          fb.textContent = trap.msg;
+          return;
+        }
+      }
+      fb.className = 'feedback hint';
+      fb.textContent = spec.fallback;
+    });
+  }
+
+  // Ü8 multiple choice (+ vs · trap)
+  const u8Buttons = [...el('u8-choices').querySelectorAll('button')];
+  const fb8 = el('fb-u8');
+  for (const btn of u8Buttons) {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.choice;
+      const ok = choice === 'ok';
+      for (const other of u8Buttons) {
+        other.setAttribute('aria-pressed', String(other === btn));
+        other.removeAttribute('data-state');
+      }
+      btn.setAttribute('data-state', ok ? 'ok' : 'bad');
+      if (ok) {
+        fb8.className = 'feedback ok';
+        fb8.textContent = 'Volltreffer! Bei Plus (+) gelten die Exponentengesetze nicht — erst einzeln rechnen: 9 + 81 = 90.';
+        markSolved('u8');
+      } else if (choice === 'add') {
+        fb8.className = 'feedback hint';
+        fb8.textContent = 'Falle! Zwischen den Potenzen steht ein Plus (+), kein Mal (·) — da darf man Exponenten nicht addieren (3⁶ wäre 729)!';
+      } else {
+        fb8.className = 'feedback hint';
+        fb8.textContent = 'Bei Plus (+) gilt keines der Exponentengesetze — rechne 3² und 3⁴ erst einzeln aus!';
+      }
+    });
+  }
+
+  // =========================================================================
+  // 5. HAUSAUFGABEN (H1-H9) & LÖSUNGSWORT (KEINE LÖSUNGEN / KEINE SPOILER)
+  // =========================================================================
+  const HW_ORDER = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9'];
+  const HW_EXERCISES = {
+    h1: {
+      pos: 1, letter: 'C', n: 7, d: 1,
+      okMsg: 'Richtig! → Buchstabe C für Feld 1.',
+      traps: [
+        { check: p => eqFrac(p, 11, 1), msg: 'Achte genau auf das Minuszeichen beim mittleren Exponenten!' },
+        { check: p => eqFrac(p, -40, 1) || eqFrac(p, 40, 1), msg: 'Bei Mal (·) mit gleicher Basis werden die Exponenten addiert, nicht multipliziert.' },
+        { check: p => eqFrac(p, -3, 1) || eqFrac(p, 3, 1), msg: 'Rechne Schritt für Schritt von links nach rechts und achte auf alle Vorzeichen.' }
+      ],
+      fallback: 'Gleiche Basis mit Mal (·): Addiere alle drei Exponenten sorgfältig mit ihren Vorzeichen.'
+    },
+    h2: {
+      pos: 2, letter: 'Y', n: 6, d: 1,
+      okMsg: 'Richtig! → Buchstabe Y für Feld 2.',
+      traps: [
+        { check: p => eqFrac(p, 2, 1), msg: 'Achtung Vorzeichen: Beim Teilen wird subtrahiert — und „minus eine negative Zahl“ wird zu Plus!' },
+        { check: p => eqFrac(p, -2, 1), msg: 'Prüfe die Reihenfolge und das Vorzeichen: „minus eine negative Zahl“ wird zu Plus!' },
+        { check: p => eqFrac(p, -8, 1) || eqFrac(p, 8, 1), msg: 'Bei der Division (:) werden die Exponenten subtrahiert, nicht multipliziert.' }
+      ],
+      fallback: 'Bei der Division subtrahierst du den zweiten Exponenten vom ersten — achte auf das doppelte Minus!'
+    },
+    h3: {
+      pos: 3, letter: 'B', n: 5, d: 1,
+      okMsg: 'Richtig! → Buchstabe B für Feld 3.',
+      traps: [
+        { check: p => eqFrac(p, 13, 1), msg: 'Der Bruchstrich bedeutet Teilen — der untere Exponent wird subtrahiert, nicht addiert!' },
+        { check: p => eqFrac(p, 14, 1), msg: 'Im Zähler steht ein Mal (·) zwischen zwei Potenzen: Dort werden die Exponenten addiert, nicht multipliziert!' },
+        { check: p => eqFrac(p, 9, 1), msg: 'Den Zähler hast du schon zusammengefasst — vergiss den Bruchstrich (Nenner abziehen) nicht!' }
+      ],
+      fallback: 'Fasse zuerst oben im Zähler zusammen (Exponenten addieren) und subtrahiere dann den Exponenten aus dem Nenner.'
+    },
+    h4: {
+      pos: 4, letter: 'E', n: -8, d: 1,
+      okMsg: 'Richtig! → Buchstabe E für Feld 4.',
+      traps: [
+        { check: p => eqFrac(p, 8, 1), msg: 'Fast! Achte genau auf das Vorzeichen: Minus mal Plus bleibt negativ.' },
+        { check: p => eqFrac(p, 2, 1), msg: 'Bei „Potenz hoch Potenz“ werden die Exponenten multipliziert, nicht addiert!' },
+        { check: p => eqFrac(p, -6, 1) || eqFrac(p, 6, 1), msg: 'Nicht addieren oder subtrahieren — bei einer Klammer hoch Potenz multiplizierst du die Exponenten.' }
+      ],
+      fallback: 'Potenz potenzieren heißt: Exponenten multiplizieren — und auf das Vorzeichen achten!'
+    },
+    h5: {
+      pos: 5, letter: 'R', n: 10, d: 1,
+      okMsg: 'Richtig! → Buchstabe R für Feld 5.',
+      traps: [
+        { check: p => eqFrac(p, 9, 1), msg: 'Erst Potenz potenzieren (Exponenten multiplizieren), dann beim Malrechnen addieren!' },
+        { check: p => eqFrac(p, 24, 1), msg: 'In der Klammer wird multipliziert, beim Malpunkt dahinter werden die Exponenten aber addiert!' },
+        { check: p => eqFrac(p, 2, 1), msg: 'Zwischen den Potenzen steht ein Mal (·) — dort werden die Exponenten addiert, nicht subtrahiert.' }
+      ],
+      fallback: 'Rechne in zwei Schritten: Löse zuerst die Klammer (Exponenten malnehmen) und addiere danach den letzten Exponenten.'
+    },
+    h6: {
+      pos: 6, letter: 'P', n: 3, d: 1,
+      okMsg: 'Richtig! → Buchstabe P für Feld 6.',
+      traps: [
+        { check: p => eqFrac(p, 0, 1), msg: 'Löse erst die Klammer mit der Potenzieren-Regel (Exponenten multiplizieren), nicht addieren!' },
+        { check: p => eqFrac(p, 17, 1), msg: 'Hinter der Klammer steht ein Geteilt (:) — dort werden die Exponenten subtrahiert, nicht addiert!' },
+        { check: p => eqFrac(p, -3, 1), msg: 'Achte auf die Reihenfolge beim Subtrahieren: erst der vordere Exponent, minus der hintere.' }
+      ],
+      fallback: 'Löse zuerst die Klammer (Exponenten multiplizieren) und subtrahiere danach wegen des Geteiltzeichens.'
+    },
+    h7: {
+      pos: 7, letter: 'U', n: 4, d: 1,
+      okMsg: 'Richtig! → Buchstabe U für Feld 7.',
+      traps: [
+        { check: p => eqFrac(p, 9, 1), msg: 'Bei „Potenz hoch Potenz“ werden die Exponenten multipliziert, nicht addiert!' },
+        { check: p => eqFrac(p, 36, 1), msg: 'Rückwärts denken: Welche Zahl mal den inneren Exponenten ergibt das Ergebnis rechts?' },
+        { check: p => eqFrac(p, -4, 1), msg: 'Beide Exponenten sind positiv — das Vorzeichen muss positiv sein.' }
+      ],
+      fallback: 'Überlege rückwärts: Beim Potenzieren einer Potenz werden die Exponenten miteinander multipliziert.'
+    },
+    h8: {
+      pos: 8, letter: 'N', n: -3, d: 1,
+      okMsg: 'Richtig! → Buchstabe N für Feld 8.',
+      traps: [
+        { check: p => eqFrac(p, 3, 1), msg: 'Ganz knapp! Der Exponent wird kleiner — dafür muss der gesuchte Exponent negativ sein!' },
+        { check: p => eqFrac(p, 7, 1), msg: 'Der gesuchte Exponent steht links beim Malpunkt — beim Addieren soll das Ergebnis rechts herauskommen.' },
+        { check: p => eqFrac(p, -7, 1), msg: 'Prüfe, was du zum ersten Exponenten addieren musst, um genau den rechten Exponenten zu treffen.' }
+      ],
+      fallback: 'Überlege rückwärts: Beim Multiplizieren werden Exponenten addiert — welcher (negative) Exponent passt?'
+    },
+    h9: {
+      pos: 9, letter: 'K', n: 2, d: 1,
+      okMsg: 'Richtig! → Buchstabe K für Feld 9.',
+      traps: [
+        { check: p => eqFrac(p, 18, 1), msg: 'Du hast die Klammer schon super zusammengefasst — vergiss den gemeinsamen Potenzfaktor davor nicht!' },
+        { check: p => eqFrac(p, 162, 1), msg: 'Achte auf das Minus im Exponenten: Das ergibt einen Bruch (teilen statt malnehmen)!' },
+        { check: p => eqFrac(p, -2, 1) || eqFrac(p, -162, 1), msg: 'Ein negativer Exponent macht den Wert nicht negativ, sondern zu einem positiven Bruch.' }
+      ],
+      fallback: 'Zieh die gemeinsame Potenz erst vor die Klammer, rechne die Klammer aus und wende dann die Bruch-Regel aus 2.1 an!'
+    }
+  };
+
+  const hwSolved = new Set();
+
+  function updateHwRibbon(justSolvedKey) {
+    const count = hwSolved.size;
+    el('hw-score-read').textContent = `${count} von 9 Aufgaben gelöst`;
+    const status = el('hw-ribbon-status');
+    if (count === 9) {
+      status.textContent = 'Alle 9 Buchstaben sind aufgedeckt! Trag das Lösungswort unten ein und prüfe es.';
+    } else if (justSolvedKey) {
+      const info = HW_EXERCISES[justSolvedKey];
+      status.textContent = `Aufgabe ${justSolvedKey.toUpperCase()} gelöst — Buchstabe ${info.letter} an Position ${info.pos} aufgedeckt (${9 - count} noch offen).`;
+    }
+  }
+
+  function markHwSolved(key) {
+    const info = HW_EXERCISES[key];
+    hwSolved.add(key);
+    const card = document.querySelector(`[data-hw="${key}"]`);
+    if (card) card.classList.add('is-solved');
+    const st = el('st-' + key);
+    if (st) {
+      st.textContent = `✓ ${info.letter}`;
+      st.setAttribute('aria-label', `Gelöst, Buchstabe ${info.letter}`);
+    }
+    const slot = el('hw-slot-' + key);
+    if (slot) {
+      slot.classList.add('is-unlocked');
+      const ch = slot.querySelector('.hw-slot-char');
+      if (ch) ch.textContent = info.letter;
+    }
+    const tile = document.querySelector(`[data-lookup="${key}"]`);
+    if (tile) tile.classList.add('is-used');
+    updateHwRibbon(key);
+  }
+
+  for (const form of document.querySelectorAll('form[data-hw-check]')) {
+    const key = form.dataset.hwCheck;
+    const fb = el('fb-' + key);
+    const input = form.querySelector('input');
+
+    input.addEventListener('input', () => {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const spec = HW_EXERCISES[key];
+      const parsed = parseExactRational(input.value);
+
+      if (!parsed || parsed.empty) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Trag erst eine Zahl ein.';
+        return;
+      }
+      if (parsed.zeroDiv) {
+        fb.className = 'feedback hint';
+        fb.textContent = 'Durch 0 darf man nicht teilen — prüfe deine Eingabe.';
+        return;
+      }
+      if (eqFrac(parsed, spec.n, spec.d)) {
+        fb.className = 'feedback ok';
+        fb.textContent = spec.okMsg;
+        markHwSolved(key);
+        return;
+      }
+      for (const trap of spec.traps) {
+        if (trap.check(parsed)) {
+          fb.className = 'feedback hint';
+          fb.textContent = trap.msg;
+          return;
+        }
+      }
+      fb.className = 'feedback hint';
+      fb.textContent = spec.fallback;
+    });
+  }
+
+  // Lösungswort check (assembled dynamically from HW_ORDER letters — zero literal spoiler)
+  const hwWordForm = el('hw-word-form');
+  const hwWordInput = el('in-hw-word');
+  const hwWordFb = el('fb-hw-word');
+
+  hwWordInput.addEventListener('input', () => {
+    hwWordFb.textContent = '';
+    hwWordFb.className = 'feedback';
+  });
+
+  hwWordForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const expected = HW_ORDER.map(k => HW_EXERCISES[k].letter).join('');
+    const guess = hwWordInput.value.trim().replace(/\s+/g, '').toUpperCase();
+
+    if (!guess) {
+      hwWordFb.className = 'feedback hint';
+      hwWordFb.textContent = 'Tippe zuerst dein Lösungswort ein (9 Buchstaben aus H1 bis H9).';
+      return;
+    }
+    if (guess.length !== expected.length) {
+      hwWordFb.className = 'feedback hint';
+      hwWordFb.textContent = `Das Lösungswort hat genau ${expected.length} Buchstaben — du hast gerade ${guess.length} eingegeben.`;
+      return;
+    }
+    if (guess === expected) {
+      hwWordFb.className = 'feedback ok';
+      hwWordFb.textContent = 'Volltreffer! Lösungswort geknackt — du hast die Potenzgesetze sicher drauf!';
+      el('word-check-box').classList.add('is-cracked');
+      el('hw-ribbon').classList.add('is-cracked');
+      return;
+    }
+    let matches = 0;
+    for (let i = 0; i < expected.length; i++) {
+      if (guess[i] === expected[i]) matches++;
+    }
+    hwWordFb.className = 'feedback hint';
+    hwWordFb.textContent = matches > 0
+      ? `Noch nicht ganz — ${matches} von ${expected.length} Buchstaben stehen schon an der richtigen Stelle. Prüfe die übrigen Aufgaben noch einmal!`
+      : 'Noch nicht ganz. Vergleiche deine Ergebnisse von H1 bis H9 noch einmal mit der Zuordnungstabelle.';
+  });
+
+  // Print button
+  el('print-btn').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
