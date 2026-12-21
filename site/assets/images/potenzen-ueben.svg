@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 768 512" font-family="'Avenir Next','Segoe UI',sans-serif" font-weight="700">
+  <title>Potenzen üben</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ded8ee"/>
+    </pattern>
+    <g id="row">
+      <rect x="70" y="-44" width="606" height="96" rx="18" fill="#74638e" opacity=".12"/>
+      <rect x="66" y="-48" width="606" height="96" rx="18" fill="white" stroke="#d6cde8" stroke-width="1.5"/>
+      <circle cx="125" cy="0" r="30" fill="currentColor" opacity=".12"/>
+      <path d="M185 0H210M185 10H210M185 -10H210" fill="none" stroke="#e8e4ef" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="768" height="512" fill="#f3f1fa"/>
+  <rect width="768" height="512" fill="url(#grid)"/>
+  <path d="M39 0V512" stroke="#d6b3cb" stroke-width="1.5"/>
+  <g text-anchor="middle" fill="#2c2844" font-size="46">
+    <g transform="translate(0 120)">
+      <use href="#row" color="#156543"/>
+      <text x="125" y="10" font-size="28" fill="#156543">1</text>
+      <text x="355" y="19" fill="#2459c4">4</text>
+      <text x="382" y="-5" font-size="28" fill="#b54828">2</text>
+      <text x="435" y="17">=</text>
+      <text x="491" y="19" fill="#6244ba">?</text>
+    </g>
+    <g transform="translate(0 239)">
+      <use href="#row" color="#2851a3"/>
+      <text x="125" y="10" font-size="28" fill="#2851a3">8</text>
+      <text x="292" y="19" fill="#2459c4">3</text>
+      <text x="327" y="-5" font-size="28" fill="#b54828">−2</text>
+      <text x="365" y="14">:</text>
+      <text x="400" y="19" fill="#2459c4">3</text>
+      <text x="435" y="-5" font-size="28" fill="#b54828">−4</text>
+      <text x="488" y="17">=</text>
+      <text x="544" y="19" fill="#6244ba">?</text>
+    </g>
+    <g transform="translate(0 374)">
+      <rect x="70" y="-54" width="606" height="124" rx="18" fill="#74638e" opacity=".12"/>
+      <rect x="66" y="-58" width="606" height="124" rx="18" fill="white" stroke="#d6cde8" stroke-width="1.5"/>
+      <circle cx="125" cy="4" r="30" fill="#fcece1"/>
+      <text x="125" y="14" font-size="28" fill="#99401d">17</text>
+      <path d="M185 4H210M185 14H210M185 -6H210" fill="none" stroke="#e8e4ef" stroke-width="3" stroke-linecap="round"/>
+      <g font-size="36">
+        <text x="282" y="-7">(</text>
+        <text x="301" y="-7" fill="#2459c4">2</text>
+        <text x="323" y="-24" fill="#6244ba" font-size="25">?</text>
+        <text x="340" y="-7">)</text>
+        <text x="358" y="-24" fill="#b54828" font-size="23">3</text>
+        <text x="387" y="-7">·</text>
+        <text x="415" y="-7" fill="#2459c4">4</text>
+        <text x="437" y="-24" fill="#b54828" font-size="23">2</text>
+        <text x="360" y="45">8</text>
+        <text x="485" y="16">=</text>
+        <text x="543" y="-7">1</text>
+        <text x="543" y="45">32</text>
+        <path d="M270 5H450M515 5H571" stroke="#2c2844" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(570 342) rotate(-60)">
+    <path d="M0 5 47 -14H268Q283 -14 283 2V10Q283 24 268 24H47Z" fill="#36204d" opacity=".12"/>
+    <path d="M0 0 47 -19V19Z" fill="#f4c38b"/>
+    <path d="M0 0 14 -6V6Z" fill="#373052"/>
+    <path d="M47 -19H239V19H47L53 7 47 0 53 -8Z" fill="#7655c6"/>
+    <path d="M47 -19H239V-8H53Z" fill="#ab95e5"/>
+    <path d="M47 19H239V7H53Z" fill="#503697"/>
+    <path d="M257 -19H272Q283 -19 283 -8V8Q283 19 272 19H257Z" fill="#ee9c8b"/>
+    <path d="M235 -19H257V19H235Z" fill="#c6bfd7"/>
+    <path d="M241 -19V19M251 -19V19" stroke="#948aa6" stroke-width="2"/>
+  </g>
+</svg>

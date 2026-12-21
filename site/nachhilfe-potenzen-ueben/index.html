@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4fa">
+  <title>Potenzen üben · Nachhilfe 2.3 · school</title>
+  <meta name="description" content="18 Aufgaben zu Potenzgesetzen und negativen Exponenten. Rechne ohne Taschenrechner, prüfe dein Ergebnis und klappe bei Bedarf einen Tipp oder den Rechenweg auf.">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="runde.css">
+  <script src="runde.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><span aria-hidden="true">s</span>school.logge.top</a>
+    <a class="subject" href="/#mathematik">Mathematik</a>
+    <button id="print" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+      <span>Arbeitsblatt </span>drucken
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <header class="intro">
+    <p class="kicker">Mathematik · Nachhilfe 2.3</p>
+    <h1>Potenzen <em>üben<svg viewBox="0 0 106 11" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8Q49 0 103 5"/></svg></em></h1>
+    <p>18 Aufgaben ohne Taschenrechner. Schreib die Zwischenschritte ins Heft.</p>
+  </header>
+
+  <div id="desk" hidden>
+    <section class="exercise" aria-label="Aktuelle Aufgabe">
+      <header class="task-head">
+        <h2 tabindex="-1" id="counter"></h2>
+        <span class="level" id="level"></span>
+      </header>
+      <div id="question"></div>
+      <form id="check" autocomplete="off">
+        <div class="entry">
+          <label class="sr-only" for="answer"></label>
+          <input type="text" id="answer" aria-describedby="format feedback" maxlength="40" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+          <button type="submit" class="primary">Prüfen</button>
+        </div>
+        <p id="format"></p>
+        <p id="feedback" role="status"></p>
+      </form>
+      <div id="help"></div>
+      <nav class="step" aria-label="Aufgabe wechseln">
+        <button id="previous"><span aria-hidden="true">←</span> Zurück</button>
+        <button id="next"><span></span> <span aria-hidden="true">→</span></button>
+      </nav>
+    </section>
+    <aside aria-label="Aufgabenauswahl">
+      <div class="overview">
+        <div class="score">
+          <h2>Dein Fortschritt</h2>
+          <strong id="count" aria-live="polite"></strong>
+        </div>
+        <progress id="progress" value="0" max="18" aria-label="Gelöste Aufgaben"></progress>
+        <nav id="picker" aria-label="Direkt zu einer Aufgabe"></nav>
+        <div class="storage">
+          <span id="save-note"></span>
+          <button id="reset" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.2 7"/></svg>Neu starten
+          </button>
+        </div>
+      </div>
+      <div class="review">
+        <h2>Zum Nachschlagen</h2>
+        <a href="/nachhilfe-potenzen/#spickzettel"><span>2.1</span> Negative Exponenten</a>
+        <a href="/nachhilfe-potenzen-gleiche-basis/#spickzettel"><span>2.2</span> Gleiche Basis</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- The same questions form the printable worksheet and the no-script version. -->
+  <div id="sheet">
+    <section>
+      <h2>Warm werden</h2>
+      <article data-answer="16" data-trap="8" data-note="Die 2 gibt an, wie oft die 4 als Faktor vorkommt.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Vier hoch zwei"><b>4</b><sup>2</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Schreib die Potenz als Malaufgabe mit zwei gleichen Faktoren.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Die Basis ist 4. Der Exponent 2 sagt dir, dass du zwei Vieren als Faktoren brauchst.</li>
+          <li>4² = 4 · 4 = <strong>16</strong></li></ol>
+        </details>
+      </article>
+      <article data-answer="1" data-trap="0" data-note="Geh von 13¹ eine Stufe nach unten. Dabei teilst du durch 13.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Dreizehn hoch null"><b>13</b><sup>0</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Starte bei 13¹. Was passiert auf der Potenzleiter, wenn der Exponent um eins kleiner wird?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>13¹ = 13. Für eine Stufe nach unten teilst du durch 13.</li>
+          <li>13⁰ = 13 : 13 = <strong>1</strong>. Allgemein gilt a⁰ = 1 für a ≠ 0.</li></ol>
+        </details>
+      </article>
+      <article data-answer="1/16" data-trap="-16" data-note="Die Basis ist positiv. Bilde wegen des Minuszeichens im Exponenten den Kehrwert.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Zwei hoch minus vier"><b>2</b><sup>−4</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Schreib eine 1 über den Bruchstrich und die Potenz mit positivem Exponenten darunter.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>2⁻⁴ = 1/2⁴</li><li>2⁴ = 2 · 2 · 2 · 2 = 16</li>
+          <li>Der Kehrwert ist <strong>1/16</strong>, also 0,0625.</li></ol>
+        </details>
+      </article>
+      <article data-answer="7" data-trap="10" data-note="Zwischen den Potenzen steht ein Malpunkt. Zähl die Faktoren zusammen.">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt?</h3>
+          <p class="formula" role="img" aria-label="Drei hoch zwei mal drei hoch fünf gleich drei hoch Fragezeichen"><b>3</b><sup>2</sup> · <b>3</b><sup>5</sup> = <b>3</b><sup><i>?</i></sup></p>
+        </div>
+        <details><summary>Tipp</summary><p>Links stehen zwei Dreien als Faktoren, rechts fünf weitere. Wie viele sind es zusammen?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Bei gleicher Basis addierst du beim Multiplizieren die Exponenten.</li>
+          <li>3² · 3⁵ = 3<sup>2+5</sup> = 3⁷. Gesucht ist die <strong>7</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="2" data-trap="14" data-note="Hier wird geteilt. Denk daran, wie viele Sechsen du kürzen kannst.">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt?</h3>
+          <p class="formula" role="img" aria-label="Sechs hoch acht geteilt durch sechs hoch sechs gleich sechs hoch Fragezeichen"><b>6</b><sup>8</sup> : <b>6</b><sup>6</sup> = <b>6</b><sup><i>?</i></sup></p>
+        </div>
+        <details><summary>Tipp</summary><p>Stell dir den Ausdruck als Bruch vor. Oben stehen acht Sechsen als Faktoren. Wie viele kannst du mit dem Nenner kürzen?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Du kürzt sechs der acht Faktoren. Beim Teilen ziehst du also die Exponenten voneinander ab.</li>
+          <li>6⁸ : 6⁶ = 6<sup>8−6</sup> = 6². Es fehlt die <strong>2</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="6" data-trap="5" data-note="Die äußere 2 gilt für die ganze Klammer. Schreib 5³ zweimal als Faktor hin.">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt?</h3>
+          <p class="formula" role="img" aria-label="Fünf hoch drei in Klammern hoch zwei gleich fünf hoch Fragezeichen">(<b>5</b><sup>3</sup>)<sup>2</sup> = <b>5</b><sup><i>?</i></sup></p>
+        </div>
+        <details><summary>Tipp</summary><p>Die Klammer kommt zweimal vor. Wie viele Fünfen stecken in jeder Klammer?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>(5³)² = 5³ · 5³ = 5<sup>3+3</sup></li>
+          <li>Du kannst die Exponenten direkt multiplizieren. 3 · 2 = <strong>6</strong>, also (5³)² = 5⁶.</li></ol>
+        </details>
+      </article>
+    </section>
+
+    <section>
+      <h2>Gemischt</h2>
+      <article data-answer="1/4" data-trap="-1/4" data-note="Das Minus steht mit in der Klammer. Welches Vorzeichen hat (−2) · (−2)?">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Minus zwei in Klammern hoch minus zwei"><b>(−2)</b><sup>−2</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Behalte beim Bilden des Kehrwerts die Klammer um die negative Basis bei.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>(−2)⁻² = 1/(−2)²</li><li>Im Nenner steht (−2) · (−2) = 4.</li>
+          <li>Der Bruch ist positiv. Sein Wert ist <strong>1/4</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="9" data-trap="2" data-note="Den Exponenten hast du schon. Berechne jetzt noch den Wert der Potenz.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Drei hoch minus zwei geteilt durch drei hoch minus vier"><b>3</b><sup>−2</sup> : <b>3</b><sup>−4</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Zieh den zweiten Exponenten ab. Setze ihn dafür mit seinem Minuszeichen in Klammern.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Der neue Exponent ist −2 − (−4).</li><li>Eine negative Zahl abzuziehen heißt, ihren Betrag zu addieren. −2 + 4 = 2.</li>
+          <li>3⁻² : 3⁻⁴ = 3² = <strong>9</strong></li></ol>
+        </details>
+      </article>
+      <article data-answer="-2" data-trap="-3" data-note="Schau zuerst auf die Klammer. Wie oft kommt x² als Faktor vor?">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt? <small>Für alle x ≠ 0</small></h3>
+          <p class="formula" role="img" aria-label="x hoch zwei in Klammern hoch drei mal x hoch minus acht gleich x hoch Fragezeichen">(<b>x</b><sup>2</sup>)<sup>3</sup> · <b>x</b><sup>−8</sup> = <b>x</b><sup><i>?</i></sup></p>
+        </div>
+        <details><summary>Tipp</summary><p>Fasse zuerst (x²)³ zu einer Potenz zusammen. Dann hast du zwei Faktoren mit derselben Basis.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>(x²)³ = x<sup>2·3</sup> = x⁶</li><li>x⁶ · x⁻⁸ = x<sup>6+(−8)</sup> = x⁻²</li>
+          <li>Der Exponent ist <strong>−2</strong>. Die Einschränkung x ≠ 0 steht da, weil x⁻⁸ einen Nenner mit x enthält.</li></ol>
+        </details>
+      </article>
+      <article data-answer="17/2" data-trap="4" data-note="Zwischen den Potenzen steht ein Plus. Berechne beide Werte einzeln.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Zwei hoch drei plus zwei hoch minus eins"><b>2</b><sup>3</sup> + <b>2</b><sup>−1</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Welche Rechenart verbindet die Potenzen? Hier hilft es, die zweite Potenz als Bruch zu schreiben.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Du addierst die Werte der beiden Potenzen. 2³ = 8 und 2⁻¹ = 1/2.</li>
+          <li>8 + 1/2 = 16/2 + 1/2 = <strong>17/2</strong>, also 8,5.</li></ol>
+        </details>
+      </article>
+      <article data-answer="9/4" data-trap="4/9" data-note="Du hast den Bruch quadriert. Was bewirkt das Minus im Exponenten?">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Zwei Drittel in Klammern hoch minus zwei"><span class="bracket">(</span><b class="frac"><span>2</span><span>3</span></b><span class="bracket">)</span><sup class="high">−2</sup> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Der Kehrwert eines Bruchs entsteht, wenn du Zähler und Nenner vertauschst. Danach kannst du mit positivem Exponenten rechnen.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Kehrwert bilden und das Minus im Exponenten auflösen. (2/3)⁻² = (3/2)².</li>
+          <li>Multipliziere den Bruch mit sich selbst. (3/2) · (3/2) = (3 · 3)/(2 · 2) = <strong>9/4</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="1/7" data-trap="-1" data-note="−1 ist der Exponent. Welchen Wert hat die Potenz mit der Basis 7?">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Im Zähler sieben hoch zwei mal sieben hoch minus fünf, im Nenner sieben hoch minus zwei"><span class="frac"><span><b>7</b><sup>2</sup> · <b>7</b><sup>−5</sup></span><span><b>7</b><sup>−2</sup></span></span> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Fasse zuerst den Zähler zusammen. Welchen Exponenten musst du dann abziehen?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Im Zähler gilt 7² · 7⁻⁵ = 7<sup>2−5</sup> = 7⁻³.</li>
+          <li>Beim Teilen ziehst du −2 ab. Der Exponent wird −3 − (−2) = −1.</li>
+          <li>7⁻¹ = <strong>1/7</strong>. Lass das Ergebnis als Bruch stehen.</li></ol>
+        </details>
+      </article>
+      <article data-answer="3/4" data-trap="12" data-note="12 ist die Differenz in der Klammer. Welcher Faktor steht noch davor?">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula wide" role="img" aria-label="Vier hoch minus zwei mal 21 minus vier hoch minus zwei mal neun"><b>4</b><sup>−2</sup> · 21 − <b>4</b><sup>−2</sup> · 9 = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Links und rechts vom Minuszeichen steckt dieselbe Potenz. Klammere sie aus, bevor du mit Brüchen rechnest.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>4⁻² · 21 − 4⁻² · 9 = 4⁻² · (21 − 9)</li>
+          <li>4⁻² · 12 = 1/16 · 12 = 12/16</li><li>Kürze durch 4. Das ergibt <strong>3/4</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="-7" data-trap="-4" data-note="Die Basen sind verschieden. Schreib zuerst die 4 als Zweierpotenz.">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt?</h3>
+          <p class="formula" role="img" aria-label="Vier hoch drei mal zwei hoch Fragezeichen gleich ein Halb"><b>4</b><sup>3</sup> · <b>2</b><sup><i>?</i></sup> = <span class="frac"><span>1</span><span>2</span></span></p>
+        </div>
+        <details><summary>Tipp</summary><p>Schreib beide Seiten mit der Basis 2. Dafür brauchst du 4 = 2² und die Potenzschreibweise für 1/2.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>4³ = (2²)³ = 2⁶. Rechts steht 1/2 = 2⁻¹.</li><li>Die Exponenten müssen zusammen −1 ergeben. Also gilt 6 + ? = −1.</li>
+          <li>? = −1 − 6 = <strong>−7</strong>. Die Probe ergibt 64 · 1/128 = 1/2.</li></ol>
+        </details>
+      </article>
+    </section>
+
+    <section>
+      <h2>Knacknüsse</h2>
+      <article data-answer="1/3" data-trap="3" data-note="Prüfe beim letzten Schritt das Vorzeichen. Vom Exponenten im Zähler musst du −1 abziehen.">
+        <div class="problem">
+          <h3>Berechne den Wert.</h3>
+          <p class="formula" role="img" aria-label="Im Zähler drei hoch minus zwei in Klammern hoch minus zwei mal neun hoch minus drei, im Nenner drei hoch minus eins"><span class="frac"><span>(<b>3</b><sup>−2</sup>)<sup>−2</sup> · <b>9</b><sup>−3</sup></span><span><b>3</b><sup>−1</sup></span></span> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Ersetze 9 durch 3². Rechne zuerst die beiden Potenzen im Zähler getrennt aus. Achte auf die Vorzeichen, wenn du die Exponenten multiplizierst.</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Der erste Faktor ist (3⁻²)⁻² = 3<sup>(−2)·(−2)</sup> = 3⁴.</li>
+          <li>Der zweite Faktor ist 9⁻³ = (3²)⁻³ = 3⁻⁶.</li>
+          <li>Im Zähler bleibt 3⁴ · 3⁻⁶ = 3⁻².</li>
+          <li>3⁻² : 3⁻¹ = 3<sup>−2−(−1)</sup> = 3⁻¹ = <strong>1/3</strong>.</li></ol>
+        </details>
+      </article>
+      <article data-answer="10" data-trap="20" data-note="Vergiss den zweiten Summanden im Nenner nicht. Wie oft steht dort 5²⁰?">
+        <div class="problem">
+          <h3>Kürze, bevor du ausrechnest.</h3>
+          <p class="formula" role="img" aria-label="Im Zähler fünf hoch 22 minus fünf hoch 21, im Nenner fünf hoch 20 plus fünf hoch 20"><span class="frac"><span><b>5</b><sup>22</sup> − <b>5</b><sup>21</sup></span><span><b>5</b><sup>20</sup> + <b>5</b><sup>20</sup></span></span> = <i>?</i></p>
+        </div>
+        <details><summary>Tipp</summary><p>Die kleinste Potenz steckt in allen vier Termen. Klammere sie oben und unten aus. Was bleibt in der Klammer von 5²⁰ übrig?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Oben kannst du 5²⁰ ausklammern. 5²² − 5²¹ = 5²⁰ · (5² − 5).</li>
+          <li>Unten steht 5²⁰ + 5²⁰ = 5²⁰ · (1 + 1).</li>
+          <li>Jetzt ist 5²⁰ ein gemeinsamer Faktor von Zähler und Nenner. Du darfst ihn kürzen.</li>
+          <li>(25 − 5) / (1 + 1) = 20/2 = <strong>10</strong></li></ol>
+        </details>
+      </article>
+      <article data-answer="-2" data-trap="-6" data-note="Du hast schon den Exponenten der gesamten Klammerpotenz. Außen steht noch die 3.">
+        <div class="problem">
+          <h3>Welcher Exponent fehlt?</h3>
+          <p class="formula" role="img" aria-label="Im Zähler zwei hoch Fragezeichen in Klammern hoch drei mal vier hoch zwei, im Nenner acht. Der Bruch ergibt ein Zweiunddreißigstel."><span class="frac"><span>(<b>2</b><sup><i>?</i></sup>)<sup>3</sup> · <b>4</b><sup>2</sup></span><span>8</span></span> = <span class="frac"><span>1</span><span>32</span></span></p>
+        </div>
+        <details><summary>Tipp</summary><p>Schreib 4, 8 und 1/32 als Zweierpotenzen. Nenne die gesuchte Zahl n. Was wird dann aus (2<sup>n</sup>)³?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Nenne den fehlenden Exponenten n. Dann ist (2<sup>n</sup>)³ = 2<sup>3n</sup>.</li>
+          <li>4² = 2⁴, 8 = 2³ und 1/32 = 2⁻⁵.</li>
+          <li>Links erhältst du 2<sup>3n+4−3</sup> = 2<sup>3n+1</sup>. Vergleiche die Exponenten beider Seiten.</li>
+          <li>3n + 1 = −5. Zieh 1 ab und teile durch 3. Damit ist n = <strong>−2</strong>.</li>
+          <li>Die Probe ergibt (1/64 · 16) : 8 = 1/32.</li></ol>
+        </details>
+      </article>
+      <article data-target="n" data-answer="5" data-trap="3" data-note="Prüfe den Nenner. Der Exponent n − 1 gilt für die ganze 4, also für (2²).">
+        <div class="problem">
+          <h3>Für welche ganze Zahl n stimmt die Gleichung?</h3>
+          <p class="formula" role="img" aria-label="Im Zähler zwei hoch Klammer auf n plus eins Klammer zu, plus zwei hoch n. Im Nenner vier hoch Klammer auf n minus eins Klammer zu. Der Bruch ergibt drei Achtel."><span class="frac"><span><b>2</b><sup>n+1</sup> + <b>2</b><sup>n</sup></span><span><b>4</b><sup>n−1</sup></span></span> = <span class="frac"><span>3</span><span>8</span></span></p>
+        </div>
+        <details><summary>Tipp</summary><p>2<sup>n+1</sup> ist doppelt so groß wie 2<sup>n</sup>. Klammere oben 2<sup>n</sup> aus und schreibe unten die 4 als 2². Wo findest du die 3 von der rechten Seite wieder?</p></details>
+        <details><summary>Rechenweg</summary>
+          <ol><li>Im Zähler steht 2 · 2<sup>n</sup> + 2<sup>n</sup> = (2 + 1) · 2<sup>n</sup> = 3 · 2<sup>n</sup>.</li>
+          <li>Im Nenner gilt 4<sup>n−1</sup> = (2²)<sup>n−1</sup> = 2<sup>2n−2</sup>.</li>
+          <li>Zieh den ganzen Nennerexponenten ab. n − (2n − 2) = 2 − n. Links bleibt 3 · 2<sup>2−n</sup>.</li>
+          <li>Teile beide Seiten durch 3. Dann ist 2<sup>2−n</sup> = 1/8 = 2⁻³.</li>
+          <li>2 − n = −3, also n = <strong>5</strong>.</li>
+          <li>Setz 5 zur Probe ein. (2⁶ + 2⁵) / 4⁴ = (64 + 32) / 256 = 96/256 = 3/8.</li></ol>
+        </details>
+      </article>
+    </section>
+  </div>
+</main>
+</body>
+</html>
