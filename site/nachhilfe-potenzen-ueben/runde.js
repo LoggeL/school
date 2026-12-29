@@ -1,14 +1,10 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-const tasks = [...document.querySelectorAll('#sheet article')];
-const groups = [...document.querySelectorAll('#sheet section')];
-const storageKey = 'school.potenzen.2.3.v1';
 const answer = $('#answer');
 const check = $('#check');
 const feedback = $('#feedback');
 const next = $('#next');
-const drafts = [];
 const buttons = [];
 
 // Compare fractions exactly, even when pupils use decimal commas or leave them unreduced.
@@ -32,11 +28,23 @@ function matches(input, expected) {
   return a && b && a[0] * b[1] === b[0] * a[1];
 }
 
-function restore() {
+// The first release used positions for both saved answers and #aufgabe-N links.
+// Keep those positions tied to the original problems, even after regrouping.
+const legacyIds = [
+  'basis-1', 'basis-2', 'basis-3', 'basis-4', 'basis-5', 'basis-6',
+  'extra-1', 'extra-2', 'extra-3', 'extra-4', 'extra-5', 'extra-6',
+  'extra-7', 'extra-8', 'extra-9', 'extra-10', 'extra-11', 'extra-12'
+];
+
+function restore(storageKey, tasks) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    return tasks.map((task, i) => {
-      const value = saved?.[i];
+    let saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved === null) {
+      const legacy = JSON.parse(localStorage.getItem('school.potenzen.2.3.v1'));
+      saved = Object.fromEntries(legacyIds.map((id, i) => [id, legacy?.[i]]));
+    }
+    return tasks.map(task => {
+      const value = saved[task.id];
       return typeof value === 'string' && value.length <= answer.maxLength &&
         matches(value, task.dataset.answer) ? value : '';
     });
@@ -45,41 +53,66 @@ function restore() {
   }
 }
 
-const solved = restore();
+const rounds = [...document.querySelectorAll('#sheet .round')].map(sheet => {
+  const tasks = [...sheet.querySelectorAll('article')];
+  const storageKey = 'school.potenzen.2.3.' + sheet.id + '.v2';
+  const solved = restore(storageKey, tasks);
+  return {
+    sheet, tasks, storageKey, solved, drafts: [],
+    current: Math.max(0, solved.findIndex(value => !value)),
+    note: solved.some(Boolean) ? 'Auf diesem Gerät gespeichert' : ''
+  };
+});
+let round;
+
 function save() {
+  const values = round.tasks.map((task, i) => [task.id, round.solved[i]]);
   try {
-    localStorage.setItem(storageKey, JSON.stringify(solved));
-    $('#save-note').textContent = 'Auf diesem Gerät gespeichert';
+    localStorage.setItem(round.storageKey, JSON.stringify(Object.fromEntries(values)));
+    round.note = 'Auf diesem Gerät gespeichert';
   } catch {
-    $('#save-note').textContent = 'Nur in diesem Tab gespeichert';
+    round.note = 'Nur in diesem Tab gespeichert';
   }
+  $('#save-note').textContent = round.note;
 }
 
-for (const [level, group] of groups.entries()) {
-  const section = document.createElement('section');
-  section.dataset.level = level;
-  const title = group.querySelector('h2').cloneNode(true);
-  section.append(title);
-  for (const task of group.querySelectorAll('article')) {
-    const index = buttons.length;
-    const button = document.createElement('button');
-    button.textContent = index + 1;
-    button.addEventListener('click', () => show(index));
-    buttons.push(button);
-    section.append(button);
+function selectRound(selected) {
+  round = selected;
+  for (const option of rounds) option.sheet.hidden = option !== round;
+  for (const link of document.querySelectorAll('#rounds a')) {
+    if (link.hash === '#' + round.sheet.id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
   }
-  $('#picker').append(section);
+  $('#save-note').textContent = round.note;
+  $('#progress').max = round.tasks.length;
+  $('#picker').replaceChildren();
+  buttons.length = 0;
+  for (const group of round.sheet.querySelectorAll('section')) {
+    const section = document.createElement('section');
+    section.dataset.level = group.dataset.level;
+    section.append(group.querySelector('h2').cloneNode(true));
+    for (const task of group.querySelectorAll('article')) {
+      const index = buttons.length;
+      const button = document.createElement('button');
+      button.textContent = index + 1;
+      button.addEventListener('click', () => show(index));
+      buttons.push(button);
+      section.append(button);
+    }
+    $('#picker').append(section);
+  }
 }
 
 function nextIndex() {
+  const {current, tasks, solved} = round;
   if (current + 1 < tasks.length) return current + 1;
   const firstOpen = solved.findIndex(value => !value);
   return firstOpen >= 0 && firstOpen < current ? firstOpen : 0;
 }
 
 function progress() {
+  const {current, tasks, solved, drafts} = round;
   const count = solved.filter(Boolean).length;
-  $('#progress').max = tasks.length;
   $('#progress').value = count;
   $('#count').textContent = count === tasks.length ? 'Alle ' + count + ' gelöst!' : count + ' von ' + tasks.length + ' gelöst';
   $('#reset').disabled = count === 0 && !drafts.some(Boolean);
@@ -96,6 +129,7 @@ function progress() {
 }
 
 function markCorrect() {
+  const {tasks, solved} = round;
   answer.readOnly = true;
   check.querySelector('button').disabled = true;
   check.querySelector('button').textContent = '✓ Richtig';
@@ -107,12 +141,13 @@ function markCorrect() {
 }
 
 function show(index, initial = false) {
-  current = index;
+  round.current = index;
+  const {tasks, solved, drafts} = round;
   const task = tasks[index];
-  const level = groups.indexOf(task.parentElement);
+  const group = task.parentElement;
   $('#counter').textContent = 'Aufgabe ' + (index + 1) + ' von ' + tasks.length;
-  $('#level').dataset.level = level;
-  $('#level').textContent = groups[level].querySelector('h2').textContent;
+  $('#level').dataset.level = group.dataset.level;
+  $('#level').textContent = group.querySelector('h2').textContent;
   $('#question').replaceChildren(task.querySelector('.problem').cloneNode(true));
   $('#help').replaceChildren(...Array.from(task.querySelectorAll('details'), d => d.cloneNode(true)));
 
@@ -131,7 +166,7 @@ function show(index, initial = false) {
   if (solved[index]) markCorrect();
   progress();
   if (!initial) {
-    history.replaceState(null, '', '#aufgabe-' + (current + 1));
+    history.replaceState(null, '', '#' + task.id);
     $('#counter').focus({preventScroll: true});
     const card = $('.exercise').getBoundingClientRect();
     if (card.top < 0 || card.bottom > innerHeight) $('.exercise').scrollIntoView();
@@ -139,6 +174,7 @@ function show(index, initial = false) {
 }
 
 answer.addEventListener('input', () => {
+  const {drafts, solved, current} = round;
   drafts[current] = answer.value;
   feedback.textContent = '';
   answer.removeAttribute('aria-invalid');
@@ -147,6 +183,7 @@ answer.addEventListener('input', () => {
 
 check.addEventListener('submit', event => {
   event.preventDefault();
+  const {solved, tasks, current} = round;
   if (solved[current]) return;
   const value = answer.value.trim();
   const task = tasks[current].dataset;
@@ -167,29 +204,33 @@ check.addEventListener('submit', event => {
   answer.select();
 });
 
-$('#previous').addEventListener('click', () => show(current - 1));
+$('#previous').addEventListener('click', () => show(round.current - 1));
 next.addEventListener('click', () => show(nextIndex()));
 $('#reset').addEventListener('click', () => {
-  if (!confirm('Alle Antworten dieser Übungsrunde auf diesem Gerät löschen und von vorn anfangen?')) return;
-  drafts.length = 0;
-  solved.fill('');
+  const name = round.sheet.querySelector('.sheet-title').textContent;
+  if (!confirm('Alle Antworten der Runde "' + name + '" auf diesem Gerät löschen und von vorn anfangen?')) return;
+  round.drafts.length = 0;
+  round.solved.fill('');
   save();
   show(0);
 });
 $('#print').addEventListener('click', () => window.print());
 
-function linkedTask() {
-  const number = Number(/^#aufgabe-(\d+)$/.exec(location.hash)?.[1]);
-  return number >= 1 && number <= tasks.length ? number - 1 : null;
+function openLink(initial = false) {
+  const hash = location.hash.slice(1);
+  const old = /^aufgabe-(\d+)$/.exec(hash);
+  const id = old ? legacyIds[Number(old[1]) - 1] : hash;
+  const target = document.getElementById(id);
+  const selected = rounds.find(option => option.sheet === target || option.tasks.includes(target));
+  if (!initial && !selected && hash) return;
+  const active = selected ?? rounds[0];
+  if (active !== round) selectRound(active);
+  const index = round.tasks.indexOf(target);
+  show(index < 0 ? round.current : index, initial);
 }
 
-let current = linkedTask() ?? Math.max(0, solved.findIndex(value => !value));
-show(current, true);
+openLink(true);
 $('#desk').hidden = false;
 $('#print').hidden = false;
 $('#sheet').classList.add('print-only');
-if (solved.some(Boolean)) $('#save-note').textContent = 'Auf diesem Gerät gespeichert';
-window.addEventListener('hashchange', () => {
-  const index = linkedTask();
-  if (index !== null) show(index);
-});
+window.addEventListener('hashchange', () => openLink());
